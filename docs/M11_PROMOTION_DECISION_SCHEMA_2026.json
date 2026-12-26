@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mobls.invalid/schemas/m11-promotion-decision-2026.json",
+  "title": "MOBLS M11 human promotion decision",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "decision_id",
+    "campaign_id",
+    "decided_day",
+    "cohort",
+    "feature",
+    "verdict",
+    "decision_owner_role",
+    "human_confirmed",
+    "evidence_record_ids",
+    "incident_ids",
+    "gates_confirmed"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "decision_id": { "type": "string", "pattern": "^D[0-9]{4}$" },
+    "campaign_id": { "type": "string", "pattern": "^C[0-9]{4}-[0-9]{3}$" },
+    "decided_day": { "type": "string", "format": "date" },
+    "cohort": {
+      "enum": [
+        "reading-dyslexia",
+        "low-vision",
+        "motion-sensitivity",
+        "motor",
+        "braille",
+        "aac"
+      ]
+    },
+    "feature": {
+      "enum": [
+        "reading-layout",
+        "speech-tracking",
+        "reader-view",
+        "motion-reduction",
+        "color-distinction",
+        "control-sizing",
+        "braille-external",
+        "aac-author-metadata"
+      ]
+    },
+    "verdict": {
+      "enum": ["promote", "revise", "experimental", "remove"]
+    },
+    "decision_owner_role": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 80
+    },
+    "human_confirmed": { "const": true },
+    "evidence_record_ids": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^R[0-9]{4}$" }
+    },
+    "incident_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^I[0-9]{4}$" }
+    },
+    "gates_confirmed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["technical", "safety", "privacy_legal", "cohort_scope"],
+      "properties": {
+        "technical": { "const": true },
+        "safety": { "const": true },
+        "privacy_legal": { "const": true },
+        "cohort_scope": { "const": true }
+      }
+    }
+  }
+}

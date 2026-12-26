@@ -1,0 +1,1 @@
+{"schema_version":"1.0","incident_id":"I0001","participant_id":"P005","study_day":"2026-07-05","cohort":"motion-sensitivity","feature":"motion-reduction","task_id":"navigate-safe-motion","condition":"original","type":"safety","severity":"moderate","action":"stop-task","resolved":true}

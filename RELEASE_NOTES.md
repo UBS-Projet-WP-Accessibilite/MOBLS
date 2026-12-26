@@ -1,5 +1,161 @@
 # Release notes — A11y Widget MOBLS 2025-2026
 
+## Version 1.9.1 - Terra UX candidate (source packaged, human gates pending)
+
+Package identity for the Terra UX wave. Automated local packaging may be green; WordPress real runtime, G4 and publication remain pending.
+
+### Public UX
+
+- Separated **Turn off active settings** from **Erase all my preferences**, with confirmation on the full wipe and reversible transactions.
+- Progressive first screen: **Frequent needs → Adjustments → Advanced tools**.
+- Enriched need-based search results: category, short effect, active/inactive state, result count, and **Back to results**.
+- Mobile sheet contract for 320/390 px: near full-screen panel, sticky chrome, one primary close action, safe-area padding.
+
+### Administration
+
+- Preview widths labelled for 320/390/1440 and aligned with the progressive first screen / mobile sheet contract.
+- RGAA_Audit integration copy reinforced: comfort resets never mutate audit data.
+
+### Laboratoire auteur mouvement et flash
+
+- Inventaire local des animations CSS, GIF/APNG, autoplay, boucle, parallaxe et composants de mouvement à partir des attributs Gutenberg et du balisage en ligne.
+- Résultats séparés en problèmes source, éléments à vérifier et surfaces non analysables, avec indices, limites, correction proposée et sélection du bloc.
+- Vidéo, embed, iframe, canvas et WebGL/WebGPU restent explicitement hors analyse des pixels rendus ; aucune absence de signalement ne vaut résultat sans risque.
+- Corpus permanent avec faux positif GIF et faux négatif CSS externe conservés ; preuve Gutenberg réelle WordPress 7.0/PHP 8.3 à 320/390/768/1440.
+- La promotion de cette fonction reste bloquée sans revue spécialisée en photosensibilité.
+
+### Diagnostics auteur structure et reflow
+
+- Diagnostics bornés pour balise de langue explicite mal formée, titre vide, repères principaux/navigation répétés, contrôles HTML sans indice local de libellé et classes de statut sans sémantique live locale.
+- Inventaire des largeurs fixes au-delà de 320 px, texte sans retour à la ligne, position fixe/adhérente, défilement horizontal déclaré, colonnes non empilables, tables à layout fixe, cibles sous 24 px et interactions par glisser.
+- Les constats qui dépendent du rendu restent « à vérifier » et exposent les exceptions : CSS/DOM final, breakpoints, contenu bidimensionnel, boîtes et espacements, commande équivalente, focus et annonces dynamiques.
+- Corpus positif/négatif avec faux positif de classe de statut et faux négatif de CSS externe explicitement conservés.
+
+### Diagnostics auteur médias et graphiques
+
+- Inventaire déclaratif des pistes et indices de transcription/description, contrôles natifs désactivés, audio automatique, SVG sans nom local et canvas sans alternative locale.
+- Constats « à vérifier » pour graphiques sans table ou description détaillée, séries reposant uniquement sur une couleur et interactions suggérées uniquement au survol.
+- Aucune piste, transcription, table ou nom déclaré n’est certifié exact ou équivalent ; les pixels, scripts, contrastes et comportements clavier/toucher restent hors de l’analyse statique.
+- Corpus WordPress natif, HTML et bloc tiers synthétique, avec faux positif décoratif et faux négatif de script externe conservés.
+
+### Espace Lecteur cohérent
+
+- Les modes texte seul, masquage des images et réduction des distractions partagent désormais un propriétaire ESM et un modèle d’état borné.
+- Chaque image ou vidéo non interactive masquée conserve une commande locale de révélation ; aucun média n’est classé décoratif automatiquement.
+- Les graphiques liés, icônes de contrôles, canvas interactifs, formulaires, statuts, tableaux, iframes, contenus éditables et exemptions restent visibles.
+- L’ancien estompage à 42 % des zones de navigation et de pied de page est retiré ; le mode met en valeur la surface principale sans dégrader les contrôles périphériques.
+
+### Laboratoire langue et glossaire
+
+- Inventaire local, sans réseau, des formes développées déclarées, des liens de glossaire et de la première occurrence des termes courts en majuscules.
+- Les abréviations non développées et termes possibles restent « à vérifier » ; ils ne produisent aucun score ni statut de conformité.
+- Le corpus conserve explicitement un faux positif de marque et un faux négatif de jargon en minuscules.
+- Aucune simplification IA, réécriture du contenu, validation de définition ou revendication de compréhension n’est incluse.
+- Fixture Chromium permanente pour sélection de champ, ancre de lecture, mutation dynamique, restauration concurrente et reflow 320/390/768/1440.
+
+### Delivery boundary
+
+- Historical `dist/a11y-widget-1.9.0.zip` remains the previous technical candidate artifact.
+- `1.9.1` is a new package identity for Terra UX source packaging.
+- No G4 PASS, no WordPress.org publication claim.
+
+## Terra UX source wave (post-1.9.0, not a publication GO)
+
+Source-only UX hardening after the 1.9.0 technical candidate. This wave does **not** claim WordPress real runtime validation, G4, or WordPress.org publication.
+
+### Public UX
+
+- Separated **Turn off active settings** from **Erase all my preferences**, with confirmation on the full wipe and reversible transactions.
+- Progressive first screen: **Frequent needs → Adjustments → Advanced tools**.
+- Enriched need-based search results: category, short effect, active/inactive state, result count, and **Back to results**.
+- Mobile sheet contract for 320/390 px: near full-screen panel, sticky chrome, one primary close action, safe-area padding.
+
+### Administration
+
+- Preview widths labelled for 320/390/1440 and aligned with the progressive first screen / mobile sheet contract.
+- RGAA_Audit integration copy reinforced: comfort resets never mutate audit data.
+
+### Proof available in source
+
+- Targeted Node runtime tests for shell/search/reset/profile contracts.
+- Static regressions for progressive tiers.
+- Visual fixture checks for mobile sheet occupancy.
+- Packaging/preflight remain separate release gates and are not implied by this source wave.
+
+## Version 1.9.0 - onboarding, administration opérationnelle et gates du candidat
+
+### Onboarding et aperçu
+
+- Invitation d’onboarding locale au site courant, réservée aux administrateurs et fermable sans redirection forcée ni boucle multisite.
+- Assistant dynamique avec récapitulatif des choix et champs dépendants qui conservent leurs valeurs lorsqu’ils sont temporairement désactivés.
+- Action **Enregistrer et prévisualiser** vers une page authentifiée qui réutilise le renderer et les assets publics, avec vues isolées à 320, 390 et 1440 px.
+
+### Réglages et périmètre
+
+- Navigation des réglages en panneaux persistants utilisables sans JavaScript puis enrichis au clavier.
+- Recherche et filtres Actif/Inactif sur les fonctionnalités sans mutation des cases à cocher.
+- Assistant de périmètre enrichi d’un sélecteur de page borné et d’un snapshot réversible pour ajouter, retirer ou réinitialiser les règles avant enregistrement.
+- Import de configuration préparé sous forme de diff explicite, lié à l’utilisateur, temporaire et consommable une seule fois, avec confirmation, annulation et action d’export préalable.
+
+### Retours et aide éditoriale
+
+- Liste des retours bornée et paginée, recherche et filtres conservés, badge de nouveaux retours, archivage en lot et suppression explicite des archives.
+- Panneau Gutenberg local pour des constats éditoriaux bornés et la sélection du bloc concerné, sans score, persistance, blocage de publication ni substitution à `RGAA_Audit`.
+
+### Candidat de livraison
+
+- Métadonnées, exemple G4 générique, préflight macOS, gate manuel, préflight de publication et workflow `G4 release readiness` alignés sur le candidat 1.9.0.
+- Les gates automatisés vérifient l’identité attendue ; ils ne constituent ni une exécution WordPress réelle, ni une validation NVDA/Firefox, ni une décision de publication.
+
+## Version 1.8.0 - première vue progressive et transactions utilisateur
+
+- Première vue du panneau allégée et liste initiale limitée à trois profils, avec conservation visible du profil actif ou partiel et commande pour afficher les autres.
+- Libellés et états de profils synchronisés avec les fonctionnalités réellement actives.
+- Favoris, historique, profils et réglages regroupés dans des transactions réversibles pour les changements de profil et la réinitialisation globale.
+- Actions concurrentes bloquées pendant une transaction, rollback en cas d’échec et restauration de contrôles frais après reset des groupes différés.
+- États de chargement, erreur et nouvelle tentative pour les sections lazy, avec rejet des initialisations tardives après nettoyage.
+- Divulgation et recherche du shell affinées ; action Retours/Informations maintenue visible avec un libellé adapté lorsque sa section est configurée.
+
+## Version 1.7.1 - parité du shell ESM et ergonomie de sauvegarde
+
+- Aide, Raccourcis, placement du panneau et Retours/Informations pris en charge par le shell ESM nominal.
+- États ARIA, focus, fermeture du sous-dialogue supérieur par `Échap`, restauration exacte de la section Retours et persistance du côté du panneau couverts par contrat.
+- Interactions prises en charge maintenues sur `widget-core.js` sans chargement du runtime historique `widget.js`.
+- Réordonnancement des sections, fonctionnalités et sous-fonctionnalités disponible par boutons clavier, avec annonce de position.
+- Barre de sauvegarde responsive signalant les changements non enregistrés.
+- Assertions statiques, tests de shell et recette WordPress réelle étendus aux commandes visibles et aux largeurs 320/390/1440 px.
+
+## Version 1.7.0 - personnalisation adaptative et aide à la création
+
+- Préférences système proposées ponctuellement, avec confirmation et restauration transactionnelle.
+- Assistant sécurisé de périmètre et d’exclusions, sans modification des contenus WordPress.
+- Aide éditoriale Gutenberg limitée, sans score ni calcul de conformité.
+- Configuration exportée en schéma 3 et préparation de l’interface publique bilingue.
+- Transformations globales bornées au périmètre configuré et aux exemptions, y compris pour le contenu dynamique.
+
+## Version 1.6.0 - architecture modulaire et performance
+
+- Ajout d'un gate manuel de publication G4 lié au nom et au SHA-256 du ZIP exact ; les cinq cas requis doivent être PASS, documentés et signés.
+- Ajout d'un préflight macOS non intrusif et d'une procédure de passation VoiceOver/Safari, sans automatisation des gestes ni déclaration de résultat fictif.
+
+- Noyau public chargé comme Script Module et runtime fonctionnel différé avec état `aria-busy` et annonce de statut.
+- Groupe Structure / glossaire extrait dans un chunk ESM dédié ; vision, lecture, mouvement/moteur, audio et braille restent à extraire avant le GO de publication.
+- Services PHP isolés pour l’intention de rendu, le manifeste d’assets et le cycle cron, avec façades publiques compatibles.
+- `PreferenceStore`, `ContentScope` et registre de modules testés indépendamment.
+- Périmètre configurable et export schéma 2, avec migration transparente des exports schéma 1 vers `body`.
+- Prise en charge uniforme de `data-a11y-exempt`, de Windows Forced Colors et de `prefers-reduced-motion`.
+- Budget initial public inférieur à 250 Kio non compressés, contrôlé sur l’artefact de distribution.
+
+## Version 1.5.1 - durcissement production
+
+Cette version intermédiaire prépare la distribution privée et WordPress.org sans ajouter de nouvelle promesse fonctionnelle.
+
+- Cible minimale WordPress 6.6 et PHP 8.1, avec métadonnées alignées sur WordPress 7.0.
+- Licence et informations de build normalisées, contrôles statiques et packaging reproductible.
+- Désinstallation non destructive par défaut et suppression complète uniquement après consentement administrateur explicite.
+- Information de confidentialité pour la collecte optionnelle des retours.
+- Centralisation progressive des textes publics et premiers garde-fous pour les couleurs forcées et le zoom élevé.
+
 ## Version 1.5.0 - stabilisation UX/RGAA du panneau
 
 Cette version stabilise le panneau public, renforce l'administration WordPress et clarifie le fonctionnement en combo avec `RGAA_Audit`, sans fusionner les deux périmètres.
@@ -26,12 +182,14 @@ Cette version stabilise le panneau public, renforce l'administration WordPress e
 - Ancrage de la fenêtre **Raccourcis clavier** au bord du panneau : elle s’ouvre à gauche quand le panneau est à droite, à droite quand le panneau est à gauche, et ne se referme plus à cause d’un état de transition précédent.
 - Correction des débordements invisibles du haut du panneau : les infobulles et libellés masqués des boutons icône ne créent plus de largeur scrollable.
 - Correction des débordements internes des switches et des réglages avancés de luminosité sur mobile étroit.
+- Ajout d’un état compact mobile en accordéon pour les cartes détaillées Daltonisme, Braille et Lecture audio, avec résumé de valeur et ouverture automatique après activation directe, afin de réduire la hauteur initiale du panneau sur petits écrans sans masquer l’état utile.
 - Restauration du contenu des catégories Mouvement et Audio / vidéo après reclassement : réduction des déclencheurs visuels et lecture à voix haute restent disponibles.
 - Raccourcissement du titre visible `Mouvement / sécurité visuelle` en `Mouvement`, avec le détail de réduction des déclencheurs conservé dans les descriptions.
 - Compactage typographique de la carte `Retour utilisateur` : choix radio, champ commentaire, note de confidentialité et textes secondaires moins lourds visuellement.
 - Remplacement de l’accent latéral du statut de lecture audio par une bordure complète plus sobre.
 - Ajout d’un résumé des réglages actifs, d’un raccourci de réinitialisation contextuel et de compteurs par catégorie pour mieux situer l’état du panneau.
-- Ajout de favoris utilisateur : jusqu’à cinq réglages peuvent être épinglés en haut du panneau et restent synchronisés avec les cartes d’origine.
+- Ajout d’un historique local compact des derniers changements de réglages actifs, replié dans le résumé et supprimé par la réinitialisation globale.
+- Ajout de favoris utilisateur : jusqu’à cinq réglages peuvent être épinglés en haut du panneau, réordonnés avec des boutons Monter/Descendre et restent synchronisés avec les cartes d’origine.
 - Ajout d’une action **Annuler** pour revenir sur le dernier réglage activé ou désactivé sans lancer une réinitialisation globale.
 - Extension de la recherche par synonymes et formulations d’usage : fatigue visuelle, texte trop petit, lecture difficile, écouter, curseur invisible, flashs, braille, etc.
 - Suppression du bloc **Démarrer avec**, redondant avec les profils, et clarification de la catégorie **Profils rapides** avec des profils présentés comme points de départ.
@@ -68,7 +226,7 @@ Cette version stabilise le panneau public, renforce l'administration WordPress e
 - Amélioration de l’admin **Retours utilisateurs** : vue détail par retour, note interne privée, statut modifiable depuis le détail, export CSV enrichi et lien manuel vers `RGAA_Audit` sans création automatique d’anomalie.
 - Ajout d’un import/export JSON de configuration dans l’admin : fonctionnalités visibles, ordre, sous-ordre, apparence, logo, mode d’arrière-plan, guide de lecture, profils de confort, déclaration synthétique et collecte feedback.
 - L’import/export de configuration exclut explicitement les retours utilisateurs, notes de retour, notes internes d’audit et données détaillées `RGAA_Audit`; les notes internes d’audit existantes sont conservées à l’import.
-- Ajout d’un sous-menu admin **Santé du widget** : diagnostic local des assets, fonctionnalités visibles, mode d’arrière-plan, injection automatique, feedback, déclaration et liaison `RGAA_Audit`, sans télémétrie externe.
+- Ajout d’un sous-menu admin **Santé du widget** : diagnostic local des assets, budget performance public non compressé, fonctionnalités visibles, mode d’arrière-plan, injection automatique, feedback, déclaration et liaison `RGAA_Audit`, sans télémétrie externe.
 - Densification responsive du panneau front : raccourcis guidés en rangée défilante sur largeur ou hauteur contrainte, scroll interne mieux contenu, `100dvh` mobile et infobulles d’icônes stabilisées.
 - Ajout d’un sous-menu admin **Assistant de configuration** : parcours guidé pour choisir le mode d’ouverture, le périmètre visible, la déclaration publique et les retours utilisateurs, avec `RGAA_Audit` limité à un statut de liaison en lecture.
 - Ajout d’un sous-menu admin **Profils de confort** : activation, libellés, aides courtes et composition des profils rapides, exportés avec la configuration sans intégrer les données détaillées `RGAA_Audit`.

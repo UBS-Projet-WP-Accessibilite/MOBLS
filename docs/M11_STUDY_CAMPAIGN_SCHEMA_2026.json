@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mobls.invalid/schemas/m11-study-campaign-2026.json",
+  "title": "MOBLS M11 bounded study campaign",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "campaign_id",
+    "protocol_version",
+    "candidate_version",
+    "synthetic_only",
+    "status",
+    "scopes",
+    "gates",
+    "retention",
+    "human_roles"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "campaign_id": { "type": "string", "pattern": "^C[0-9]{4}-[0-9]{3}$" },
+    "protocol_version": { "const": "M11-2026-07-29" },
+    "candidate_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "synthetic_only": { "type": "boolean" },
+    "status": {
+      "enum": ["synthetic-exercise", "draft", "approved-for-collection", "closed"]
+    },
+    "scopes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["cohort", "feature", "task_ids", "prototype_authorized"],
+        "properties": {
+          "cohort": {
+            "enum": [
+              "reading-dyslexia",
+              "low-vision",
+              "motion-sensitivity",
+              "motor",
+              "braille",
+              "aac"
+            ]
+          },
+          "feature": {
+            "enum": [
+              "reading-layout",
+              "speech-tracking",
+              "reader-view",
+              "motion-reduction",
+              "color-distinction",
+              "control-sizing",
+              "braille-external",
+              "aac-author-metadata"
+            ]
+          },
+          "task_ids": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "type": "string", "pattern": "^[a-z0-9-]{3,40}$" }
+          },
+          "prototype_authorized": { "type": "boolean" }
+        }
+      }
+    },
+    "gates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "technical_review",
+        "privacy_legal_review",
+        "safety_review",
+        "accessible_consent_materials",
+        "analysis_plan_frozen"
+      ],
+      "properties": {
+        "technical_review": { "type": "boolean" },
+        "privacy_legal_review": { "type": "boolean" },
+        "safety_review": { "type": "boolean" },
+        "accessible_consent_materials": { "type": "boolean" },
+        "analysis_plan_frozen": { "type": "boolean" }
+      }
+    },
+    "retention": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["analytical_delete_after", "contact_mapping_separate"],
+      "properties": {
+        "analytical_delete_after": {
+          "type": "string",
+          "format": "date"
+        },
+        "contact_mapping_separate": { "const": true }
+      }
+    },
+    "human_roles": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "facilitator_assigned",
+        "decision_owner_assigned",
+        "incident_owner_assigned",
+        "data_owner_assigned"
+      ],
+      "properties": {
+        "facilitator_assigned": { "type": "boolean" },
+        "decision_owner_assigned": { "type": "boolean" },
+        "incident_owner_assigned": { "type": "boolean" },
+        "data_owner_assigned": { "type": "boolean" }
+      }
+    }
+  }
+}

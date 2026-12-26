@@ -1,0 +1,629 @@
+{
+  "translation-revision-date": "2026-07-13 00:00+0200",
+  "generator": "A11y Widget deterministic i18n pipeline",
+  "domain": "messages",
+  "locale_data": {
+    "messages": {
+      "": {
+        "domain": "messages",
+        "lang": "fr_FR",
+        "plural-forms": "nplurals=2; plural=(n > 1);"
+      },
+      "A class name suggests a motion component.": [
+        "Un nom de classe suggère un composant animé."
+      ],
+      "A CSS animation declares a rapid cycle that requires specialist review.": [
+        "Une animation CSS déclare un cycle rapide qui nécessite une vérification spécialisée."
+      ],
+      "A CSS animation is declared in this block.": [
+        "Une animation CSS est déclarée dans ce bloc."
+      ],
+      "A CSS cycle rate does not reveal the number of flashes, luminance change, saturated-red transition, visible area or final composited output.": [
+        "La fréquence d’un cycle CSS ne révèle ni le nombre de flashs, ni la variation de luminance, ni les transitions de rouge saturé, ni la surface visible, ni le rendu composite final."
+      ],
+      "A CSS transition is declared in this block.": [
+        "Une transition CSS est déclarée dans ce bloc."
+      ],
+      "A parallax class or fixed background declaration is present.": [
+        "Une classe de parallaxe ou une déclaration d’arrière-plan fixe est présente."
+      ],
+      "A parallax or fixed-background effect is declared.": [
+        "Un effet de parallaxe ou d’arrière-plan fixe est déclaré."
+      ],
+      "An animation declaration is present, but its duration is not available in the block source.": [
+        "Une déclaration d’animation est présente, mais sa durée n’est pas disponible dans la source du bloc."
+      ],
+      "An image URL uses a format that can contain animation.": [
+        "L’URL d’une image utilise un format susceptible de contenir une animation."
+      ],
+      "An obsolete automatic movement element is present in this block.": [
+        "Un élément obsolète de mouvement automatique est présent dans ce bloc."
+      ],
+      "Animated image pixels are not decoded by this source-only check.": [
+        "Les pixels de l’image animée ne sont pas décodés par cette vérification limitée à la source."
+      ],
+      "Block attributes cannot expose every rendered frame, cross-origin resource, shader result or final display-level transition.": [
+        "Les attributs des blocs ne peuvent pas exposer chaque image rendue, ressource inter-origines, résultat de shader ou transition finale à l’écran."
+      ],
+      "Candidate file: %s": [
+        "Fichier candidat : %s"
+      ],
+      "canvas pixels": [
+        "pixels du canevas"
+      ],
+      "Class name: %s": [
+        "Nom de classe : %s"
+      ],
+      "Class names are only a heuristic; the associated theme or plugin stylesheet is outside the block attributes.": [
+        "Les noms de classes ne sont qu’un indice ; la feuille de style associée au thème ou à l’extension ne fait pas partie des attributs du bloc."
+      ],
+      "Declared element: <%s>.": [
+        "Élément déclaré : <%s>."
+      ],
+      "Disable autoplay when it is not essential. Otherwise provide an accessible pause or stop control and review the final media for flashes.": [
+        "Désactivez la lecture automatique lorsqu’elle n’est pas essentielle. Sinon, fournissez une commande accessible de pause ou d’arrêt et vérifiez la présence de flashs dans le média final."
+      ],
+      "Duration and rendered frames are not available to this block-source check.": [
+        "La durée et les images rendues ne sont pas accessibles à cette vérification de la source du bloc."
+      ],
+      "embedded or cross-origin content": [
+        "contenu intégré ou inter-origines"
+      ],
+      "External CSS and scripts are not analyzed.": [
+        "Les feuilles de style et scripts externes ne sont pas analysés."
+      ],
+      "Inline or block-level transition declaration detected.": [
+        "Déclaration de transition en ligne ou au niveau du bloc détectée."
+      ],
+      "Inspect the original file and its looping playback. Replace unnecessary animation and analyze any flashing frames before publication.": [
+        "Inspectez le fichier d’origine et sa lecture en boucle. Remplacez les animations inutiles et analysez toute image produisant des flashs avant publication."
+      ],
+      "Inspect the rendered component and its external styles, including autoplay, controls and reduced-motion behavior.": [
+        "Inspectez le composant rendu et ses styles externes, notamment la lecture automatique, les commandes et le comportement de réduction des animations."
+      ],
+      "Limit: %s": [
+        "Limite : %s"
+      ],
+      "Locate animated image": [
+        "Localiser l’image potentiellement animée"
+      ],
+      "Locate animation": [
+        "Localiser l’animation"
+      ],
+      "Locate autoplay media": [
+        "Localiser le média en lecture automatique"
+      ],
+      "Locate motion component": [
+        "Localiser le composant animé"
+      ],
+      "Locate moving element": [
+        "Localiser l’élément en mouvement"
+      ],
+      "Locate parallax effect": [
+        "Localiser l’effet de parallaxe"
+      ],
+      "Locate transition": [
+        "Localiser la transition"
+      ],
+      "Locate unsupported surface": [
+        "Localiser la surface non analysable"
+      ],
+      "Looping is declared.": [
+        "La lecture en boucle est déclarée."
+      ],
+      "Looping is not declared in the block attributes.": [
+        "La lecture en boucle n’est pas déclarée dans les attributs du bloc."
+      ],
+      "Media is configured to start automatically.": [
+        "Le média est configuré pour démarrer automatiquement."
+      ],
+      "Media kind: %s.": [
+        "Type de média : %s."
+      ],
+      "Motion and flash laboratory: block attributes and inline markup only. It cannot certify rendered pixels, external CSS, video frames, cross-origin content, canvas, WebGL/WebGPU or display output.": [
+        "Laboratoire mouvement et flash : attributs des blocs et balisage en ligne uniquement. Il ne peut pas certifier les pixels rendus, le CSS externe, les images vidéo, le contenu inter-origines, les canevas, le WebGL/WebGPU ou l’affichage final."
+      ],
+      "No pass or fail conclusion is produced for rendered pixels.": [
+        "Aucune conclusion de réussite ou d’échec n’est produite pour les pixels rendus."
+      ],
+      "Reference scope: %s": [
+        "Périmètre de référence : %s"
+      ],
+      "Remove non-essential motion, honor reduced-motion preferences, provide a pause or stop control when required, and test the final rendering with an appropriate flash-analysis process.": [
+        "Supprimez les mouvements non essentiels, respectez les préférences de réduction des animations, fournissez une commande de pause ou d’arrêt lorsque nécessaire et testez le rendu final avec un processus approprié d’analyse des flashs."
+      ],
+      "Remove non-essential parallax or provide a reduced-motion alternative that is active before the effect starts.": [
+        "Supprimez la parallaxe non essentielle ou fournissez une alternative avec mouvements réduits, active avant le démarrage de l’effet."
+      ],
+      "Remove the moving element. Present the information statically, or use an intentional animation with a visible pause or stop control.": [
+        "Supprimez l’élément en mouvement. Présentez l’information de façon statique ou utilisez une animation intentionnelle munie d’une commande visible de pause ou d’arrêt."
+      ],
+      "Rendered flash analysis is unavailable for this surface.": [
+        "L’analyse des flashs rendus n’est pas disponible pour cette surface."
+      ],
+      "Review the final rendered content with an appropriate specialist process before publication. Do not treat the absence of another finding as a safe result.": [
+        "Vérifiez le contenu rendu final avec un processus spécialisé approprié avant publication. Ne considérez pas l’absence d’un autre signalement comme un résultat sans risque."
+      ],
+      "Review the interaction, keep it operable without motion and honor reduced-motion preferences.": [
+        "Vérifiez l’interaction, maintenez son utilisation sans mouvement et respectez les préférences de réduction des animations."
+      ],
+      "Shortest declared animation cycle: %1$d ms (about %2$s cycles/s, not a measured flash rate).": [
+        "Cycle d’animation déclaré le plus court : %1$d ms (environ %2$s cycles/s, et non une fréquence de flashs mesurée)."
+      ],
+      "Source evidence": [
+        "Indices dans la source"
+      ],
+      "The block attributes do not prove the playback duration, whether motion runs beside other content, whether it is essential, or whether visitors can stop it.": [
+        "Les attributs du bloc ne prouvent ni la durée de lecture, ni la présence d’un mouvement en parallèle d’un autre contenu, ni son caractère essentiel, ni la possibilité pour les visiteurs de l’arrêter."
+      ],
+      "The block source does not show whether the transition starts from an intentional action or creates essential or non-essential motion.": [
+        "La source du bloc n’indique pas si la transition démarre après une action intentionnelle ni si elle crée un mouvement essentiel ou non."
+      ],
+      "The declaration includes an infinite iteration.": [
+        "La déclaration comprend une répétition infinie."
+      ],
+      "The editor can identify the declaration but cannot determine the perceived motion or whether an equivalent reduced-motion presentation exists.": [
+        "L’éditeur peut identifier la déclaration, mais pas déterminer le mouvement perçu ni l’existence d’une présentation équivalente avec mouvements réduits."
+      ],
+      "The file extension alone does not prove that the image is animated or reveal its frames, loop duration or flash characteristics.": [
+        "L’extension du fichier ne suffit pas à prouver que l’image est animée ni à révéler ses images, sa durée de boucle ou les caractéristiques de ses flashs."
+      ],
+      "The source explicitly contains an element that moves or blinks without a reliable modern control contract.": [
+        "La source contient explicitement un élément qui bouge ou clignote sans mécanisme de commande moderne fiable."
+      ],
+      "This result inventories source declarations; it is not a flash-threshold measurement.": [
+        "Ce résultat inventorie les déclarations de la source ; il ne mesure pas les seuils de flash."
+      ],
+      "Unavailable surface: %s.": [
+        "Surface non analysable : %s."
+      ],
+      "Unsupported surfaces": [
+        "Surfaces non analysables"
+      ],
+      "video frames": [
+        "images vidéo"
+      ],
+      "WebGL or WebGPU output": [
+        "sortie WebGL ou WebGPU"
+      ],
+      "WordPress Cover attribute “hasParallax” is enabled.": [
+        "L’attribut WordPress « hasParallax » du bloc Bannière est activé."
+      ],
+      "%1$s (%2$d)": [
+        "%1$s (%2$d)"
+      ],
+      "A link has no perceptible text.": [
+        "Un lien n’a pas de texte perceptible."
+      ],
+      "Check that a relevant transcript is available for the audio content.": [
+        "Vérifier qu’une transcription pertinente est disponible pour le contenu audio."
+      ],
+      "Check the captions, transcript and, where necessary, audio description for the video.": [
+        "Vérifier les sous-titres, la transcription et, si nécessaire, l’audiodescription de la vidéo."
+      ],
+      "Check whether the image is decorative or requires a text alternative.": [
+        "Vérifier si l’image est décorative ou si elle nécessite une alternative textuelle."
+      ],
+      "Editorial checks": [
+        "Vérifications éditoriales"
+      ],
+      "Indicative editorial guidance. RGAA_Audit remains the source of truth for criteria, evidence, issues, and compliance statuses.": [
+        "Repérage éditorial indicatif. RGAA_Audit reste la source de vérité pour les critères, preuves, anomalies et statuts de conformité."
+      ],
+      "Needs review": [
+        "À vérifier"
+      ],
+      "No issues were found by these limited automated checks.": [
+        "Aucun point détecté par ces vérifications automatiques limitées."
+      ],
+      "Problems": [
+        "Problèmes"
+      ],
+      "The button has no perceptible label.": [
+        "Le bouton n’a pas de libellé perceptible."
+      ],
+      "The heading level jumps from h%1$d to h%2$d.": [
+        "Le niveau de titre passe de h%1$d à h%2$d."
+      ],
+      "The link “%s” lacks context.": [
+        "Le lien « %s » manque de contexte."
+      ],
+      "A button without a label cannot communicate the action it performs.": [
+        "Un bouton sans libellé ne permet pas de comprendre l’action qu’il réalise."
+      ],
+      "Add a short label that describes the button action.": [
+        "Ajoutez un libellé court qui décrit l’action du bouton."
+      ],
+      "If the image is informative, add concise alternative text. If it is decorative, keep its alternative text empty.": [
+        "Si l’image apporte une information, ajoutez un texte alternatif concis. Si elle est décorative, laissez son texte alternatif vide."
+      ],
+      "Locate block": [
+        "Localiser le bloc"
+      ],
+      "Locate button": [
+        "Localiser le bouton"
+      ],
+      "Locate heading": [
+        "Localiser le titre"
+      ],
+      "Locate image": [
+        "Localiser l’image"
+      ],
+      "Locate link": [
+        "Localiser le lien"
+      ],
+      "Locate media": [
+        "Localiser le média"
+      ],
+      "Locate the affected block: %s": [
+        "Localiser le bloc concerné : %s"
+      ],
+      "People scanning links may not know where this link leads.": [
+        "Les personnes qui parcourent les liens peuvent ne pas comprendre la destination de celui-ci."
+      ],
+      "Replace the link text with wording that states its destination or action.": [
+        "Remplacez le texte du lien par une formulation qui indique sa destination ou son action."
+      ],
+      "Skipping heading levels can make the document outline harder to follow.": [
+        "Sauter des niveaux de titre peut rendre la structure du document plus difficile à suivre."
+      ],
+      "The editor cannot determine whether this image conveys information.": [
+        "L’éditeur ne peut pas déterminer si cette image apporte une information."
+      ],
+      "Use an h%1$d heading here, or adjust the preceding heading level.": [
+        "Utilisez ici un titre h%1$d ou ajustez le niveau du titre précédent."
+      ],
+      "%d custom control(s) require label review.": [
+        "%d contrôle(s) HTML personnalisé(s) nécessitent une vérification du libellé."
+      ],
+      "%d status-like element(s) found without role or aria-live.": [
+        "%d élément(s) ressemblant à un statut ont été trouvés sans rôle ni aria-live."
+      ],
+      "A class name does not ensure that assistive technologies receive a dynamic status update.": [
+        "Un nom de classe ne garantit pas que les technologies d’assistance reçoivent une mise à jour dynamique du statut."
+      ],
+      "A class or identifier suggests a status message without local live-region semantics.": [
+        "Une classe ou un identifiant suggère un message de statut sans sémantique locale de région live."
+      ],
+      "A custom HTML form control has no local naming evidence.": [
+        "Un contrôle de formulaire HTML personnalisé ne présente aucun indice local de nom accessible."
+      ],
+      "A draggable source attribute is present.": [
+        "Un attribut source « draggable » est présent."
+      ],
+      "A heading has no perceptible text.": [
+        "Un titre ne contient aucun texte perceptible."
+      ],
+      "A small declared dimension requires review of the rendered target and the WCAG spacing, equivalent, inline, user-agent and essential exceptions.": [
+        "Une petite dimension déclarée nécessite de vérifier la cible rendue ainsi que les exceptions WCAG d’espacement, d’équivalence, de lien en ligne, de contrôle par l’agent utilisateur et de caractère essentiel."
+      ],
+      "A source declaration can constrain reflow or create horizontal scrolling.": [
+        "Une déclaration de la source peut contraindre le reflow ou créer un défilement horizontal."
+      ],
+      "Add a concise section heading or remove the empty heading block.": [
+        "Ajoutez un titre de section concis ou supprimez le bloc de titre vide."
+      ],
+      "An empty heading creates a structural stop without describing the section that follows.": [
+        "Un titre vide crée un arrêt structurel sans décrire la section qui suit."
+      ],
+      "An explicit language tag is empty or malformed.": [
+        "Une balise de langue explicite est vide ou mal formée."
+      ],
+      "An interactive target declares a dimension below 24 CSS pixels.": [
+        "Une cible interactive déclare une dimension inférieure à 24 pixels CSS."
+      ],
+      "Assistive technologies and browsers need a valid language tag to apply the intended pronunciation and language rules.": [
+        "Les technologies d’assistance et les navigateurs ont besoin d’une balise de langue valide pour appliquer la prononciation et les règles linguistiques prévues."
+      ],
+      "Associate a visible label with each control and verify the final accessible name in the rendered form.": [
+        "Associez un libellé visible à chaque contrôle et vérifiez le nom accessible final dans le formulaire rendu."
+      ],
+      "Class name suggests dragging: %s.": [
+        "Le nom de classe suggère une interaction par glisser : %s."
+      ],
+      "Cross-block labels, scripts and the final accessibility tree are not analyzed.": [
+        "Les libellés situés dans d’autres blocs, les scripts et l’arbre d’accessibilité final ne sont pas analysés."
+      ],
+      "Declared language: “%s”.": [
+        "Langue déclarée : « %s »."
+      ],
+      "Declared layout evidence: %s.": [
+        "Indice de mise en page déclaré : %s."
+      ],
+      "Declared target evidence: %s.": [
+        "Indice de cible déclaré : %s."
+      ],
+      "Empty heading source detected.": [
+        "Source de titre vide détectée."
+      ],
+      "Fixed sizing, no-wrap text, sticky positioning or a horizontal scroll container may be intentional, but requires testing at a 320 CSS pixel equivalent width.": [
+        "Une taille fixe, un texte sans retour à la ligne, un positionnement adhérent ou un conteneur à défilement horizontal peut être intentionnel, mais nécessite un test à une largeur équivalente à 320 pixels CSS."
+      ],
+      "Give each navigation landmark a distinct accessible label that describes its purpose.": [
+        "Donnez à chaque repère de navigation un libellé accessible distinct qui décrit sa fonction."
+      ],
+      "Keep one visible main landmark for the page, or verify that additional main landmarks are not exposed at the same time.": [
+        "Conservez un seul repère principal visible pour la page ou vérifiez que les repères principaux supplémentaires ne sont pas exposés simultanément."
+      ],
+      "Locate additional main landmark": [
+        "Localiser le repère principal supplémentaire"
+      ],
+      "Locate dragging interaction": [
+        "Localiser l’interaction par glisser"
+      ],
+      "Locate empty heading": [
+        "Localiser le titre vide"
+      ],
+      "Locate form control": [
+        "Localiser le contrôle de formulaire"
+      ],
+      "Locate language declaration": [
+        "Localiser la déclaration de langue"
+      ],
+      "Locate navigation landmark": [
+        "Localiser le repère de navigation"
+      ],
+      "Locate reflow declaration": [
+        "Localiser la déclaration de reflow"
+      ],
+      "Locate small target": [
+        "Localiser la petite cible"
+      ],
+      "Locate status message": [
+        "Localiser le message de statut"
+      ],
+      "Main landmarks encountered so far: %d.": [
+        "Repères principaux rencontrés jusqu’ici : %d."
+      ],
+      "Measure the rendered target and adjacent targets. Enlarge it or provide enough spacing or an equivalent control when no exception applies.": [
+        "Mesurez la cible rendue et les cibles adjacentes. Agrandissez-la ou prévoyez un espacement suffisant ou un contrôle équivalent lorsqu’aucune exception ne s’applique."
+      ],
+      "More than one main landmark is declared in the document.": [
+        "Plus d’un repère principal est déclaré dans le document."
+      ],
+      "Multiple navigation landmarks are declared without distinct labels.": [
+        "Plusieurs repères de navigation sont déclarés sans libellés distincts."
+      ],
+      "Navigation emitted by the theme is outside this block-source inventory.": [
+        "La navigation produite par le thème se situe hors de cet inventaire de la source des blocs."
+      ],
+      "Provide and test a click, tap or keyboard-operable alternative unless dragging is essential or controlled by the user agent.": [
+        "Fournissez et testez une alternative utilisable par clic, toucher ou clavier, sauf si le glisser est essentiel ou contrôlé par l’agent utilisateur."
+      ],
+      "Rendered bounding boxes, spacing, overlap and exceptions cannot be decided from inline source alone.": [
+        "Les boîtes englobantes rendues, l’espacement, le chevauchement et les exceptions ne peuvent pas être déterminés à partir de la seule source en ligne."
+      ],
+      "Repeated navigation landmarks are easier to distinguish when each exposes a concise purpose.": [
+        "Les repères de navigation répétés sont plus faciles à distinguer lorsque chacun expose une fonction concise."
+      ],
+      "Runtime event handlers and equivalent controls elsewhere on the page are not analyzed.": [
+        "Les gestionnaires d’événements à l’exécution et les contrôles équivalents situés ailleurs dans la page ne sont pas analysés."
+      ],
+      "Structure and reflow laboratory: explicit block source only. It cannot inspect theme CSS, final DOM, responsive breakpoints, rendered target boxes or spacing, focus order, runtime status announcements, or actual overflow.": [
+        "Laboratoire structure et reflow : source explicite des blocs uniquement. Il ne peut pas inspecter le CSS du thème, le DOM final, les points de rupture responsive, les boîtes ou espacements rendus des cibles, l’ordre du focus, les annonces de statut à l’exécution ni le débordement réel."
+      ],
+      "Test the rendered block at 400% zoom and 320 CSS pixels. Prefer flexible sizing, allow text to wrap, and keep horizontal scrolling inside genuinely two-dimensional content.": [
+        "Testez le bloc rendu avec un zoom à 400 % et à 320 pixels CSS. Préférez des dimensions flexibles, autorisez le retour à la ligne et limitez le défilement horizontal aux contenus véritablement bidimensionnels."
+      ],
+      "The block source declares or suggests a dragging interaction.": [
+        "La source du bloc déclare ou suggère une interaction par glisser."
+      ],
+      "The control may rely on a label elsewhere, but no associated label or accessible-name attribute is present in this block source.": [
+        "Le contrôle peut dépendre d’un libellé situé ailleurs, mais aucun libellé associé ni attribut de nom accessible n’est présent dans la source de ce bloc."
+      ],
+      "The source does not show whether the same action is available through a single-pointer control without dragging.": [
+        "La source n’indique pas si la même action est disponible avec un contrôle à pointeur unique sans glisser."
+      ],
+      "The source inventory cannot determine whether another main landmark is hidden or belongs to a separate rendered context.": [
+        "L’inventaire de la source ne peut pas déterminer si un autre repère principal est masqué ou appartient à un contexte de rendu distinct."
+      ],
+      "Theme CSS, responsive overrides, rendered overflow and two-dimensional-content exceptions are not resolved here.": [
+        "Le CSS du thème, les surcharges responsive, le débordement rendu et les exceptions pour contenus bidimensionnels ne sont pas résolus ici."
+      ],
+      "Theme landmarks and final visibility are not available in block attributes.": [
+        "Les repères produits par le thème et la visibilité finale ne sont pas disponibles dans les attributs des blocs."
+      ],
+      "This check does not infer the language of the text or verify the page-level language emitted by the theme.": [
+        "Cette vérification ne déduit pas la langue du texte et ne vérifie pas la langue de la page produite par le thème."
+      ],
+      "This heuristic cannot observe dynamic updates, focus changes or semantics added by scripts.": [
+        "Cet indice heuristique ne peut pas observer les mises à jour dynamiques, les changements de focus ni la sémantique ajoutée par les scripts."
+      ],
+      "Unlabelled navigation landmarks encountered so far: %d.": [
+        "Repères de navigation sans libellé rencontrés jusqu’ici : %d."
+      ],
+      "Use a valid BCP 47 language tag such as “fr” or “fr-FR”, or remove the invalid override so the page language can be inherited.": [
+        "Utilisez une balise de langue BCP 47 valide telle que « fr » ou « fr-FR », ou retirez la surcharge invalide afin d’hériter de la langue de la page."
+      ],
+      "Verify the runtime behavior and expose an appropriate status role or live region without moving focus unnecessarily.": [
+        "Vérifiez le comportement à l’exécution et exposez un rôle de statut ou une région live appropriée sans déplacer inutilement le focus."
+      ],
+      "%1$d colored series; %2$d lack a declared non-color cue.": [
+        "%1$d séries colorées ; %2$d ne déclarent aucun repère non chromatique."
+      ],
+      "%d canvas element(s) lack local fallback or naming evidence.": [
+        "%d élément(s) canvas ne présentent ni contenu de remplacement local ni indice de nom accessible."
+      ],
+      "%d inline SVG element(s) require purpose review.": [
+        "%d élément(s) SVG en ligne nécessitent une vérification de leur fonction."
+      ],
+      "A canvas element has no local fallback text or accessible name.": [
+        "Un élément canvas ne possède ni texte de remplacement local ni nom accessible."
+      ],
+      "A chart-like block has no local data-table or extended-description evidence.": [
+        "Un bloc ressemblant à un graphique ne présente aucun indice local de tableau de données ou de description détaillée."
+      ],
+      "A local transcript or description indicator is declared.": [
+        "Un indice local de transcription ou de description est déclaré."
+      ],
+      "A short name may identify a graphic without conveying its relationships, values, trends or interactive state.": [
+        "Un nom court peut identifier un graphique sans en restituer les relations, les valeurs, les tendances ni l’état interactif."
+      ],
+      "Add direct labels and a non-color visual cue for each series, then verify the chart without relying on color differences.": [
+        "Ajoutez des libellés directs et un repère visuel non chromatique pour chaque série, puis vérifiez le graphique sans vous appuyer sur les différences de couleur."
+      ],
+      "An inline SVG has no local title or accessible-name attribute.": [
+        "Un SVG en ligne ne possède ni titre local ni attribut de nom accessible."
+      ],
+      "Audio is configured to start automatically without native controls.": [
+        "L’audio est configuré pour démarrer automatiquement sans contrôles natifs."
+      ],
+      "Autoplay is declared and native controls are disabled.": [
+        "La lecture automatique est déclarée et les contrôles natifs sont désactivés."
+      ],
+      "Canvas pixels and scripted semantics are not available to assistive technologies unless an equivalent alternative is provided.": [
+        "Les pixels du canvas et sa sémantique programmée ne sont pas disponibles pour les technologies d’assistance sans alternative équivalente."
+      ],
+      "Canvas pixels, drawing commands, scripts and alternatives elsewhere on the page are not analyzed.": [
+        "Les pixels du canvas, les commandes de dessin, les scripts et les alternatives situées ailleurs dans la page ne sont pas analysés."
+      ],
+      "Chart series declare color without a local non-color cue for every series.": [
+        "Les séries du graphique déclarent des couleurs sans repère local non chromatique pour chacune d’elles."
+      ],
+      "Chart-like source: %s.": [
+        "Source ressemblant à un graphique : %s."
+      ],
+      "Custom controls may exist elsewhere, but their accessible names, keyboard operation, states and timing controls are not visible in this block source.": [
+        "Des contrôles personnalisés peuvent exister ailleurs, mais leurs noms accessibles, leur utilisation au clavier, leurs états et leurs réglages temporels ne sont pas visibles dans la source de ce bloc."
+      ],
+      "Custom player scripts and controls outside this block are not analyzed.": [
+        "Les scripts et contrôles de lecteur personnalisés situés hors de ce bloc ne sont pas analysés."
+      ],
+      "Declared track kinds: %s.": [
+        "Types de pistes déclarés : %s."
+      ],
+      "Declared tracks and links do not prove that the alternatives are complete, synchronized, accurate or equivalent to the final media.": [
+        "Les pistes et liens déclarés ne prouvent pas que les alternatives sont complètes, synchronisées, exactes ou équivalentes au média final."
+      ],
+      "Expose the same information on keyboard focus and through persistent text or controls; test dismissible, hoverable and persistent behavior.": [
+        "Exposez la même information au focus clavier ainsi que par un texte ou des contrôles persistants ; testez les comportements masquable, survolable et persistant."
+      ],
+      "Hover-oriented source attributes or class names are present without a local focus or click cue.": [
+        "Des attributs ou classes orientés survol sont présents sans indice local de focus ou de clic."
+      ],
+      "If informative, provide an accessible name and an equivalent description. If decorative, hide it from assistive technologies.": [
+        "S’il est informatif, fournissez un nom accessible et une description équivalente. S’il est décoratif, masquez-le aux technologies d’assistance."
+      ],
+      "Locate canvas": [
+        "Localiser le canvas"
+      ],
+      "Locate chart": [
+        "Localiser le graphique"
+      ],
+      "Locate chart colors": [
+        "Localiser les couleurs du graphique"
+      ],
+      "Locate hover interaction": [
+        "Localiser l’interaction au survol"
+      ],
+      "Locate media controls": [
+        "Localiser les contrôles du média"
+      ],
+      "Locate SVG": [
+        "Localiser le SVG"
+      ],
+      "Media and chart laboratory: declared block evidence only. It cannot decode media, judge captions or descriptions, infer chart meaning from pixels, inspect canvas drawing code, or prove keyboard, touch, color, contrast, or hover behavior.": [
+        "Laboratoire médias et graphiques : indices déclarés dans les blocs uniquement. Il ne peut ni décoder les médias, ni juger les sous-titres ou descriptions, ni déduire le sens d’un graphique à partir de pixels, ni inspecter le code de dessin d’un canvas, ni prouver les comportements au clavier, au toucher, liés à la couleur, au contraste ou au survol."
+      ],
+      "Language and glossary laboratory: explicit block text and markup only. It inventories abbreviations and author-provided definitions but cannot decide whether a term is jargon, whether a definition is correct, or whether readers understand it.": [
+        "Laboratoire langue et glossaire : texte et balisage explicites des blocs uniquement. Il inventorie les abréviations et les définitions fournies par l’auteur, mais ne peut déterminer si un terme relève du jargon, si une définition est correcte ni si les lecteurs la comprennent."
+      ],
+      "The abbreviation “%s” has no declared expansion.": [
+        "L’abréviation « %s » n’a pas de forme développée déclarée."
+      ],
+      "An abbr element identifies a shortened form, but this source does not provide its expansion.": [
+        "Un élément abbr identifie une forme abrégée, mais cette source ne fournit pas sa forme développée."
+      ],
+      "Provide the author-reviewed expansion in nearby text or link the abbreviation to a glossary definition.": [
+        "Fournissez la forme développée validée par l’auteur dans un texte proche ou reliez l’abréviation à une définition du glossaire."
+      ],
+      "Source abbreviation: %s": [
+        "Abréviation dans la source : %s"
+      ],
+      "A title attribute alone may not be exposed to keyboard, touch, or assistive-technology users; review the rendered mechanism.": [
+        "Un attribut title seul peut ne pas être exposé aux utilisateurs du clavier, du tactile ou de technologies d’assistance ; vérifiez le mécanisme rendu."
+      ],
+      "WCAG 2.2 3.1.4 (AAA); G97, G102; H28 advisory.": [
+        "WCAG 2.2 3.1.4 (AAA) ; G97, G102 ; H28 consultative."
+      ],
+      "Locate abbreviation": [
+        "Localiser l’abréviation"
+      ],
+      "Check whether “%s” needs an expansion or definition.": [
+        "Vérifiez si « %s » nécessite une forme développée ou une définition."
+      ],
+      "The source uses an uppercase term that can be an abbreviation, brand, code, or ordinary domain language.": [
+        "La source utilise un terme en majuscules qui peut être une abréviation, une marque, un code ou un terme courant du domaine."
+      ],
+      "If readers may not know this term, expand it at first use or link it to an author-reviewed definition.": [
+        "Si les lecteurs peuvent ne pas connaître ce terme, développez-le à sa première occurrence ou reliez-le à une définition validée par l’auteur."
+      ],
+      "First source occurrence: %s": [
+        "Première occurrence dans la source : %s"
+      ],
+      "Static source analysis cannot determine the intended audience, meaning, pronunciation, or whether the term is already common.": [
+        "L’analyse statique de la source ne peut déterminer le public visé, le sens, la prononciation ni si le terme est déjà courant."
+      ],
+      "WCAG 2.2 3.1.3 and 3.1.4 (AAA); G97, G101, G102 and G62.": [
+        "WCAG 2.2 3.1.3 et 3.1.4 (AAA) ; G97, G101, G102 et G62."
+      ],
+      "Locate term": [
+        "Localiser le terme"
+      ],
+      "Native media controls are explicitly disabled.": [
+        "Les contrôles natifs du média sont explicitement désactivés."
+      ],
+      "No caption, subtitle or description track is declared in this block source.": [
+        "Aucune piste de sous-titres ou de description n’est déclarée dans la source de ce bloc."
+      ],
+      "No local transcript or description indicator is declared.": [
+        "Aucun indice local de transcription ou de description n’est déclaré."
+      ],
+      "People who do not distinguish the declared colors still need text labels, patterns, shapes, symbols, line styles or another cue.": [
+        "Les personnes qui ne distinguent pas les couleurs déclarées ont encore besoin de libellés textuels, motifs, formes, symboles, styles de ligne ou d’un autre repère."
+      ],
+      "Pointer hover alone does not expose the same content to keyboard, touch or many assistive-technology users.": [
+        "Le seul survol au pointeur ne donne pas accès au même contenu au clavier, au toucher ni à de nombreux utilisateurs de technologies d’assistance."
+      ],
+      "Provide a concise summary plus an equivalent data table or extended description, and keep both synchronized with the chart.": [
+        "Fournissez un résumé concis ainsi qu’un tableau de données équivalent ou une description détaillée, et maintenez-les synchronisés avec le graphique."
+      ],
+      "Provide a transcript that conveys speech and relevant sounds, unless the audio is clearly identified as an alternative for equivalent text.": [
+        "Fournissez une transcription qui restitue la parole et les sons pertinents, sauf si l’audio est clairement identifié comme l’alternative d’un texte équivalent."
+      ],
+      "Provide accessible play, pause, stop, volume and seek controls as appropriate, and test them with keyboard and assistive technologies.": [
+        "Fournissez selon le besoin des contrôles accessibles de lecture, pause, arrêt, volume et navigation temporelle, puis testez-les au clavier et avec des technologies d’assistance."
+      ],
+      "Provide an equivalent text or data-table alternative and expose accessible controls for any canvas interaction.": [
+        "Fournissez une alternative équivalente sous forme de texte ou de tableau de données et exposez des contrôles accessibles pour toute interaction avec le canvas."
+      ],
+      "Provide synchronized captions and a transcript; add audio description or a media alternative when visual information is essential.": [
+        "Fournissez des sous-titres synchronisés et une transcription ; ajoutez une audiodescription ou une alternative au média lorsque l’information visuelle est essentielle."
+      ],
+      "Referenced SVG symbols, external files and the final accessibility tree are not analyzed.": [
+        "Les symboles SVG référencés, les fichiers externes et l’arbre d’accessibilité final ne sont pas analysés."
+      ],
+      "Rendered labels, patterns, contours, contrast and series meaning are not inspected.": [
+        "Les libellés, motifs, contours et contrastes rendus ainsi que le sens des séries ne sont pas inspectés."
+      ],
+      "Runtime handlers, focus behavior and equivalent interactions elsewhere on the page are not analyzed.": [
+        "Les gestionnaires à l’exécution, le comportement du focus et les interactions équivalentes situées ailleurs dans la page ne sont pas analysés."
+      ],
+      "The editor does not decode the media, classify it as live or prerecorded, or assess the quality of declared alternatives.": [
+        "L’éditeur ne décode pas le média, ne détermine pas s’il est en direct ou préenregistré et n’évalue pas la qualité des alternatives déclarées."
+      ],
+      "The meaning of a chart is never inferred from pixels or drawing code.": [
+        "Le sens d’un graphique n’est jamais déduit des pixels ni du code de dessin."
+      ],
+      "The media controls attribute is disabled or absent from custom HTML.": [
+        "L’attribut de contrôles du média est désactivé ou absent du HTML personnalisé."
+      ],
+      "The source suggests information or interaction that is available on hover only.": [
+        "La source suggère une information ou une interaction disponible uniquement au survol."
+      ],
+      "The SVG may be decorative, but the source does not explicitly hide it or provide a local name.": [
+        "Le SVG peut être décoratif, mais la source ne le masque pas explicitement et ne fournit aucun nom local."
+      ]
+    }
+  }
+}

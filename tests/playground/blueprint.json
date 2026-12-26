@@ -1,0 +1,41 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "landingPage": "/",
+  "meta": {
+    "title": "MOBLS A11Y Widget real WordPress smoke",
+    "author": "MOBLS",
+    "description": "Disposable WordPress 7.0 site for the plugin release gate.",
+    "categories": ["Testing", "Accessibility"]
+  },
+  "preferredVersions": {
+    "php": "8.3",
+    "wp": "7.0"
+  },
+  "features": {
+    "networking": true,
+    "intl": true
+  },
+  "steps": [
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "bundled",
+        "path": "/a11y-widget.zip"
+      },
+      "options": {
+        "activate": true,
+        "targetFolderName": "a11y-widget"
+      },
+      "ifAlreadyInstalled": "overwrite"
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php require '/wordpress/wp-load.php'; update_option('a11y_widget_content_scope', 'main'); $page_id = wp_insert_post(array('post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'A11Y Widget E2E', 'post_name' => 'a11y-widget-e2e', 'post_content' => '<main><h2>Contenu de test</h2><p>Un contenu réel à transformer.</p><img id=\"a11y-regular-image\" src=\"data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==\" alt=\"Pixel de test\"><section data-a11y-exempt><h2>Zone exemptée</h2><img id=\"a11y-exempt-image\" src=\"data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==\" alt=\"Pixel exempté\"><video id=\"a11y-exempt-video\" style=\"max-width:100%;height:auto\" controls></video></section>[a11y_widget]</main>')); update_option('show_on_front', 'page'); update_option('page_on_front', $page_id);"
+    },
+    {
+      "step": "login",
+      "username": "admin",
+      "password": "password"
+    }
+  ]
+}

@@ -137,6 +137,139 @@
         });
     }
 
+    function initSetupAssistant(form) {
+        if (!form) {
+            return;
+        }
+
+        var modeSummary = form.querySelector('[data-setup-summary-mode]');
+        var scopeSummary = form.querySelector('[data-setup-summary-scope]');
+        var statementSummary = form.querySelector('[data-setup-summary-statement]');
+        var feedbackSummary = form.querySelector('[data-setup-summary-feedback]');
+        var statementToggle = form.querySelector('#a11y-widget-setup-statement-enabled');
+        var feedbackToggle = form.querySelector('#a11y-widget-setup-feedback-enabled');
+
+        function checkedInput(name) {
+            return form.querySelector('input[name="' + name + '"]:checked');
+        }
+
+        function summaryLabel(input) {
+            return input ? (input.getAttribute('data-setup-summary-label') || input.value || '') : '';
+        }
+
+        function syncDependent(toggle) {
+            if (!toggle) {
+                return;
+            }
+
+            var selector = toggle.getAttribute('data-setup-dependent');
+            var control = selector ? form.querySelector(selector) : null;
+
+            if (!control) {
+                return;
+            }
+
+            control.disabled = !toggle.checked;
+            control.setAttribute('aria-disabled', toggle.checked ? 'false' : 'true');
+
+            var group = control.closest('.a11y-widget-admin-setup-field-group');
+            if (group) {
+                group.classList.toggle('is-dependent-disabled', !toggle.checked);
+            }
+        }
+
+        function stateLabel(toggle) {
+            if (!toggle) {
+                return '';
+            }
+
+            return toggle.getAttribute(toggle.checked ? 'data-setup-enabled-label' : 'data-setup-disabled-label') || '';
+        }
+
+        function sync() {
+            if (modeSummary) {
+                modeSummary.textContent = summaryLabel(checkedInput('a11y_widget_setup_background_mode'));
+            }
+            if (scopeSummary) {
+                scopeSummary.textContent = summaryLabel(checkedInput('a11y_widget_setup_feature_scope'));
+            }
+            if (statementSummary) {
+                statementSummary.textContent = stateLabel(statementToggle);
+            }
+            if (feedbackSummary) {
+                feedbackSummary.textContent = stateLabel(feedbackToggle);
+            }
+
+            syncDependent(statementToggle);
+            syncDependent(feedbackToggle);
+        }
+
+        form.addEventListener('change', sync);
+        form.addEventListener('submit', function () {
+            toArray(form.querySelectorAll('[data-setup-dependent]')).forEach(function (toggle) {
+                var selector = toggle.getAttribute('data-setup-dependent');
+                var control = selector ? form.querySelector(selector) : null;
+                if (control) {
+                    control.disabled = false;
+                }
+            });
+        });
+        sync();
+    }
+
+    function initAdminPreview(root) {
+        if (!root) {
+            return;
+        }
+
+        var stage = root.querySelector('[data-a11y-preview-stage]');
+        var frame = root.querySelector('[data-a11y-preview-frame]');
+        var buttons = toArray(root.querySelectorAll('[data-a11y-preview-width]'));
+        var hint = root.querySelector('[data-a11y-preview-hint]');
+
+        if (!stage || !frame || !buttons.length) {
+            return;
+        }
+
+        function selectWidth(button) {
+            var width = parseInt(button.getAttribute('data-a11y-preview-width'), 10);
+            if ([320, 390, 1440].indexOf(width) === -1) {
+                return;
+            }
+
+            stage.setAttribute('data-preview-width', String(width));
+            frame.setAttribute('width', String(width));
+            frame.style.width = width + 'px';
+            frame.style.maxWidth = '100%';
+
+            buttons.forEach(function (candidate) {
+                var selected = candidate === button;
+                candidate.setAttribute('aria-pressed', selected ? 'true' : 'false');
+                candidate.classList.toggle('button-primary', selected);
+            });
+
+            if (hint) {
+                if (width <= 390) {
+                    hint.textContent = hint.getAttribute('data-mobile-text') || hint.textContent;
+                }
+            }
+        }
+
+        buttons.forEach(function (button) {
+            button.addEventListener('click', function () {
+                selectWidth(button);
+            });
+        });
+
+        // Keep initial 390 selection visually consistent after load.
+        var initial = buttons.find(function (button) {
+            return button.getAttribute('aria-pressed') === 'true';
+        }) || buttons[1] || buttons[0];
+        if (initial) {
+            selectWidth(initial);
+        }
+    }
+
     function closestContainer(element) {
         while (element && element !== document) {
             if (element.classList && element.classList.contains('a11y-widget-admin-section__content')) {
@@ -255,6 +388,206 @@
         return closest.element;
     }
 
+    function initSettingsTabs(tablist, settingsForm) {
+        if (!tablist) {
+            return;
+        }
+
+        var tabs = toArray(tablist.querySelectorAll('[data-a11y-settings-tab]'));
+        var ownedNodes = settingsForm ? toArray(settingsForm.querySelectorAll(':scope > [data-a11y-settings-panel-owner]')) : [];
+        var panelSpecs = tabs.map(function (tab) {
+            var owner = tab.getAttribute('data-a11y-settings-owner') || '';
+            var targetId = (tab.getAttribute('href') || '').replace(/^#/, '');
+            var nodes = ownedNodes.filter(function (node) {
+                return node.getAttribute('data-a11y-settings-panel-owner') === owner;
+            });
+
+            return {
+                tab: tab,
+                targetId: targetId,
+                nodes: nodes,
+                panel: nodes.length ? null : document.getElementById(targetId)
+            };
+        });
+
+        if (!tabs.length || panelSpecs.some(function (spec) {
+            return !spec.targetId || (!spec.nodes.length && !spec.panel);
+        })) {
+            return;
+        }
+
+        var panels = panelSpecs.map(function (spec) {
+            var panel = spec.panel;
+
+            if (spec.nodes.length) {
+                panel = document.createElement('div');
+                panel.id = spec.targetId;
+                panel.className = 'a11y-widget-admin-settings-panel';
+                spec.nodes[0].parentElement.insertBefore(panel, spec.nodes[0]);
+                spec.nodes.forEach(function (node) {
+                    if (node.id === spec.targetId) {
+                        node.removeAttribute('id');
+                    }
+                    panel.appendChild(node);
+                });
+            }
+
+            spec.tab.setAttribute('role', 'tab');
+            spec.tab.setAttribute('aria-controls', spec.targetId);
+            spec.tab.setAttribute('aria-selected', 'false');
+            spec.tab.setAttribute('tabindex', '-1');
+            panel.setAttribute('role', 'tabpanel');
+            panel.setAttribute('aria-labelledby', spec.tab.id);
+            panel.setAttribute('data-a11y-settings-panel', '');
+
+            return panel;
+        });
+
+        tablist.setAttribute('role', 'tablist');
+
+        function activate(tab, moveFocus, updateHash) {
+            tabs.forEach(function (candidate, index) {
+                var selected = candidate === tab;
+                candidate.setAttribute('aria-selected', selected ? 'true' : 'false');
+                candidate.setAttribute('tabindex', selected ? '0' : '-1');
+                candidate.classList.toggle('nav-tab-active', selected);
+                panels[index].hidden = !selected;
+            });
+
+            if (moveFocus) {
+                tab.focus();
+            }
+
+            if (updateHash && window.history && window.history.replaceState) {
+                window.history.replaceState(null, '', '#' + tab.getAttribute('aria-controls'));
+            }
+        }
+
+        tabs.forEach(function (tab, index) {
+            tab.addEventListener('click', function (event) {
+                event.preventDefault();
+                activate(tab, false, true);
+            });
+            tab.addEventListener('keydown', function (event) {
+                var nextIndex = index;
+
+                if ('ArrowRight' === event.key) {
+                    nextIndex = (index + 1) % tabs.length;
+                } else if ('ArrowLeft' === event.key) {
+                    nextIndex = (index - 1 + tabs.length) % tabs.length;
+                } else if ('Home' === event.key) {
+                    nextIndex = 0;
+                } else if ('End' === event.key) {
+                    nextIndex = tabs.length - 1;
+                } else {
+                    return;
+                }
+
+                event.preventDefault();
+                activate(tabs[nextIndex], true, true);
+            });
+        });
+
+        var hash = window.location.hash ? window.location.hash.slice(1) : '';
+        var initial = tabs.find(function (tab) {
+            return tab.getAttribute('aria-controls') === hash;
+        }) || tabs[0];
+
+        tablist.classList.add('is-enhanced');
+        activate(initial, false, false);
+    }
+
+    function initFeatureFilters(root, forceAllToggle) {
+        if (!root) {
+            return;
+        }
+
+        var search = root.querySelector('[data-a11y-feature-search]');
+        var buttons = toArray(root.querySelectorAll('[data-a11y-feature-filter]'));
+        var cards = toArray(document.querySelectorAll('.a11y-widget-admin-feature'));
+        var status = root.querySelector('[data-a11y-feature-filter-status]');
+        var empty = document.querySelector('[data-a11y-feature-filter-empty]');
+        var filter = 'all';
+
+        if (!search || !buttons.length || !cards.length) {
+            return;
+        }
+
+        function isActive(card) {
+            var toggles = toArray(card.querySelectorAll('[data-a11y-feature-toggle]'));
+
+            return Boolean(forceAllToggle && forceAllToggle.checked) || toggles.some(function (toggle) {
+                return !toggle.checked;
+            });
+        }
+
+        function sync() {
+            var query = search.value.trim().toLocaleLowerCase();
+            var activeCount = 0;
+            var visibleCount = 0;
+
+            cards.forEach(function (card) {
+                var active = isActive(card);
+                var matchesQuery = !query || card.textContent.toLocaleLowerCase().indexOf(query) !== -1;
+                var matchesFilter = 'all' === filter || ('active' === filter ? active : !active);
+                var visible = matchesQuery && matchesFilter;
+
+                activeCount += active ? 1 : 0;
+                visibleCount += visible ? 1 : 0;
+                card.hidden = !visible;
+            });
+
+            toArray(document.querySelectorAll('.a11y-widget-admin-section')).forEach(function (section) {
+                var sectionCards = toArray(section.querySelectorAll('.a11y-widget-admin-feature'));
+                section.hidden = Boolean(sectionCards.length) && sectionCards.every(function (card) { return card.hidden; });
+            });
+
+            buttons.forEach(function (button) {
+                var value = button.getAttribute('data-a11y-feature-filter');
+                var selected = value === filter;
+                var count = cards.length;
+                var countTarget = button.querySelector('[data-a11y-feature-count]');
+
+                if ('active' === value) {
+                    count = activeCount;
+                } else if ('inactive' === value) {
+                    count = cards.length - activeCount;
+                }
+                if (countTarget) {
+                    countTarget.textContent = String(count);
+                }
+                button.setAttribute('aria-pressed', selected ? 'true' : 'false');
+                button.classList.toggle('button-primary', selected);
+            });
+
+            if (empty) {
+                empty.hidden = visibleCount !== 0;
+            }
+            if (status) {
+                status.textContent = visibleCount + ' / ' + cards.length;
+            }
+        }
+
+        buttons.forEach(function (button) {
+            button.addEventListener('click', function () {
+                filter = button.getAttribute('data-a11y-feature-filter') || 'all';
+                sync();
+            });
+        });
+        search.addEventListener('input', sync);
+        toArray(document.querySelectorAll('[data-a11y-feature-toggle]')).forEach(function (toggle) {
+            toggle.addEventListener('change', sync);
+        });
+        if (forceAllToggle) {
+            forceAllToggle.addEventListener('change', sync);
+        }
+        sync();
+    }
+
+    window.A11yWidgetAdminInternals = Object.freeze({
+        initSettingsTabs: initSettingsTabs
+    });
+
     document.addEventListener('DOMContentLoaded', function () {
         var containers = toArray(document.querySelectorAll('.a11y-widget-admin-section__content'));
         var subfeatureContainers = toArray(document.querySelectorAll('.a11y-widget-admin-subfeatures'));
@@ -266,8 +599,22 @@
         var featureToggles = toArray(document.querySelectorAll('[data-a11y-feature-toggle]'));
         var colorControls = toArray(document.querySelectorAll('.a11y-widget-admin-appearance__color-control input[type="color"]'));
         var profileConfigCards = toArray(document.querySelectorAll('[data-profile-config-card]'));
+        var setupForm = document.querySelector('[data-a11y-widget-setup-form]');
+        var previewRoot = document.querySelector('[data-a11y-widget-preview]');
+        var settingsForm = document.querySelector('[data-a11y-widget-settings-form]');
+        var saveBar = document.querySelector('[data-a11y-widget-save-bar]');
+        var saveStatus = document.querySelector('[data-a11y-widget-save-status]');
+        var reorderStatus = document.querySelector('[data-a11y-widget-reorder-status]');
+        var settingsTabs = document.querySelector('[data-a11y-settings-tabs]');
+        var featureTools = document.querySelector('[data-a11y-feature-tools]');
+        var initialFormState = '';
+        var isSubmitting = false;
 
         initProfileConfigCards(profileConfigCards);
+        initSetupAssistant(setupForm);
+        initAdminPreview(previewRoot);
+        initSettingsTabs(settingsTabs, settingsForm);
+        initFeatureFilters(featureTools, forceAllToggle);
 
         colorControls.forEach(function (input) {
             var code = input.parentElement ? input.parentElement.querySelector('code') : null;
@@ -357,6 +704,143 @@
                     }
                 }
             });
+        });
+
+        function getFormState() {
+            if (!settingsForm || !window.FormData) {
+                return '';
+            }
+
+            var values = [];
+            var formData = new window.FormData(settingsForm);
+
+            formData.forEach(function (value, key) {
+                values.push(key + '\u001f' + value);
+            });
+
+            return values.join('\u001e');
+        }
+
+        function updateSaveState() {
+            if (!settingsForm || !saveBar) {
+                return;
+            }
+
+            var isDirty = getFormState() !== initialFormState;
+
+            saveBar.hidden = !isDirty;
+            saveBar.setAttribute('aria-hidden', isDirty ? 'false' : 'true');
+
+            if (saveStatus) {
+                saveStatus.textContent = isDirty
+                    ? (saveBar.getAttribute('data-unsaved-text') || '')
+                    : (saveBar.getAttribute('data-saved-text') || '');
+            }
+        }
+
+        function announceReorder(item, selector) {
+            if (!reorderStatus || !item || !item.parentElement) {
+                return;
+            }
+
+            var items = toArray(item.parentElement.children).filter(function (child) {
+                return child.matches && child.matches(selector);
+            });
+            var position = items.indexOf(item) + 1;
+            var label = item.getAttribute('data-reorder-label') || '';
+            var movedToPosition = reorderStatus.getAttribute('data-moved-to-position') || '';
+            var of = reorderStatus.getAttribute('data-of') || '';
+
+            if (position > 0 && label) {
+                reorderStatus.textContent = label + ' ' + movedToPosition + ' ' + position + ' ' + of + ' ' + items.length + '.';
+            }
+        }
+
+        function updateReorderControls(selector) {
+            toArray(document.querySelectorAll(selector)).forEach(function (item) {
+                var siblings = toArray(item.parentElement.children).filter(function (child) {
+                    return child.matches && child.matches(selector);
+                });
+                var position = siblings.indexOf(item);
+                var up = item.querySelector('[data-a11y-widget-reorder-action="up"]');
+                var down = item.querySelector('[data-a11y-widget-reorder-action="down"]');
+
+                if (up) {
+                    up.disabled = position <= 0;
+                }
+
+                if (down) {
+                    down.disabled = position === -1 || position >= siblings.length - 1;
+                }
+            });
+        }
+
+        function updateAllReorderControls() {
+            updateReorderControls('.a11y-widget-admin-section');
+            updateReorderControls('.a11y-widget-admin-feature');
+            updateReorderControls('.a11y-widget-admin-subfeature:not(.a11y-widget-admin-subfeature--static)');
+        }
+
+        function syncReorderState() {
+            refreshAll(containers);
+            refreshSubfeatureContainers(subfeatureContainers);
+            if (sectionGrid && sectionOrderInput) {
+                updateSectionOrder(sectionGrid, sectionOrderInput);
+            }
+            updateAllReorderControls();
+            updateSaveState();
+        }
+
+        function moveWithButtons(button) {
+            var kind = button.getAttribute('data-a11y-widget-reorder-kind');
+            var direction = button.getAttribute('data-a11y-widget-reorder-action');
+            var selectors = {
+                section: '.a11y-widget-admin-section',
+                feature: '.a11y-widget-admin-feature',
+                subfeature: '.a11y-widget-admin-subfeature:not(.a11y-widget-admin-subfeature--static)'
+            };
+            var selector = selectors[kind];
+            var item;
+            var siblings;
+            var position;
+            var target;
+
+            if (!selector || !direction) {
+                return;
+            }
+
+            item = button.closest(selector);
+            if (!item || !item.parentElement) {
+                return;
+            }
+
+            siblings = toArray(item.parentElement.children).filter(function (child) {
+                return child.matches && child.matches(selector);
+            });
+            position = siblings.indexOf(item);
+            target = 'up' === direction ? siblings[position - 1] : siblings[position + 1];
+
+            if (!target) {
+                return;
+            }
+
+            if ('up' === direction) {
+                item.parentElement.insertBefore(item, target);
+            } else {
+                item.parentElement.insertBefore(target, item);
+            }
+
+            syncReorderState();
+            announceReorder(item, selector);
+            button.focus();
+        }
+
+        document.addEventListener('click', function (event) {
+            var button = event.target.closest('[data-a11y-widget-reorder-action]');
+
+            if (button) {
+                moveWithButtons(button);
+            }
         });
 
         var draggedFeature = null;
@@ -465,6 +949,7 @@
 
             refreshAll(containers);
             refreshSubfeatureContainers(subfeatureContainers);
+            syncReorderState();
             cleanupFeatureDrag();
         }
 
@@ -544,6 +1029,7 @@
                 }
 
                 refreshSubfeatureContainers(subfeatureContainers);
+                syncReorderState();
                 cleanupSubfeatureDrag();
             });
         }
@@ -778,6 +1264,7 @@
                     }
 
                     updateSectionOrder(sectionGrid, sectionOrderInput);
+                    syncReorderState();
                     cleanupSectionDrag();
                 });
             });
@@ -832,15 +1319,55 @@
         if (sectionGrid && sectionOrderInput) {
             updateSectionOrder(sectionGrid, sectionOrderInput);
         }
+        updateAllReorderControls();
 
-        var form = document.querySelector('.a11y-widget-admin form');
-        if (form) {
-            form.addEventListener('submit', function () {
+        var feedbackSelectAll = document.querySelector('[data-feedback-select-all]');
+        var feedbackSelections = Array.prototype.slice.call(document.querySelectorAll('[data-feedback-selection]'));
+
+        if (feedbackSelectAll && feedbackSelections.length) {
+            var syncFeedbackSelection = function () {
+                var selectedCount = feedbackSelections.filter(function (input) {
+                    return input.checked;
+                }).length;
+
+                feedbackSelectAll.checked = selectedCount === feedbackSelections.length;
+                feedbackSelectAll.indeterminate = selectedCount > 0 && selectedCount < feedbackSelections.length;
+            };
+
+            feedbackSelectAll.addEventListener('change', function () {
+                feedbackSelections.forEach(function (input) {
+                    input.checked = feedbackSelectAll.checked;
+                });
+                feedbackSelectAll.indeterminate = false;
+            });
+
+            feedbackSelections.forEach(function (input) {
+                input.addEventListener('change', syncFeedbackSelection);
+            });
+        }
+
+        if (settingsForm) {
+            initialFormState = getFormState();
+
+            settingsForm.addEventListener('input', updateSaveState);
+            settingsForm.addEventListener('change', updateSaveState);
+            settingsForm.addEventListener('submit', function () {
                 refreshAll(containers);
                 refreshSubfeatureContainers(subfeatureContainers);
                 if (sectionGrid && sectionOrderInput) {
                     updateSectionOrder(sectionGrid, sectionOrderInput);
                 }
+                isSubmitting = true;
+                updateSaveState();
+            });
+
+            window.addEventListener('beforeunload', function (event) {
+                if (isSubmitting || getFormState() === initialFormState) {
+                    return;
+                }
+
+                event.preventDefault();
+                event.returnValue = '';
             });
         }
     });

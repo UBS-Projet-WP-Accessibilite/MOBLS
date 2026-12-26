@@ -1,161 +1,157 @@
-=== A11y Widget – Module d’accessibilité ===
-Contributors: Amandine Bouteloup, Marie Le Bout, Noémie Masclef, Miranda Oger, Gaëlle Sing Ling (année 2025-2026)
-
-
-
-Tags: accessibility, a11y, widget, comfort, reading
-Requires at least: 5.0
-Tested up to: 6.6
-Stable tag: 1.5.0
+=== MOBLS A11Y Widget — Personnalisation et confort de lecture ===
+Tags: accessibility, a11y, widget, reading, usability
+Requires at least: 6.6
+Tested up to: 7.0
+Requires PHP: 8.1
+Stable tag: 1.9.1
 License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Un bouton flottant ouvre un module de personnalisation d’accessibilité et de confort de lecture. Le widget propose des réglages visuels, cognitifs, moteurs, de lecture audio et de démonstration braille visuelle. Il ne remplace pas un audit RGAA/WCAG, un lecteur d’écran, une plage braille ni une correction structurelle du site.
+An accessibility and reading comfort widget with visual, cognitive, motor, audio, and navigation preferences.
 
-== Avertissement important ==
-Ce plugin aide les utilisateurs à adapter l’affichage et certains comportements de la page. Il ne garantit pas la conformité RGAA/WCAG d’un site. La conformité dépend du contenu, de la structure HTML, des contrastes, des alternatives textuelles, de la navigation clavier, des formulaires, des médias et des tests réalisés sur les pages réelles.
+== Description ==
 
-== Nouveautés 1.5.0 ==
-- Ajout d’une carte d’état d’intégration `RGAA_Audit` dans l’administration du widget.
-- La carte indique si l’application compagnon est détectée, sa version si disponible, le lien administrateur et le mode de liaison.
-- Le périmètre reste séparé : `RGAA_Audit` conserve les critères, preuves, anomalies, rapports et statuts de conformité ; le widget reste une aide de confort et de suivi synthétique.
-- Amélioration du suivi des retours utilisateurs : vue détail, note interne privée, lien manuel vers `RGAA_Audit` et export CSV avec colonne de note.
-- Stabilisation des profils : état actif lié aux réglages réellement actifs, état partiel, désactivation ciblée du profil courant et nettoyage du profil mémorisé lors du reset global.
-- Ajout d’un import/export JSON de configuration admin, sans retours utilisateurs ni données détaillées `RGAA_Audit`.
-- Ajout d’un diagnostic local `Santé du widget`, sans télémétrie externe ni lecture des critères `RGAA_Audit`.
-- Ajout d’une page admin `Crédits`, liée depuis `Audit et suivi`, pour afficher les créatrices et le cadre du projet MOBLS.
-- Densification responsive du panneau : raccourcis guidés plus compacts sur écrans étroits ou peu hauts, scroll interne contenu et infobulles d’icônes stabilisées.
-- Passage des raccourcis clavier en fenêtre superposée ancrée au côté du panneau, et rangement du glossaire dans `Aide et tutoriels`.
-- Ajout d’une fermeture explicite à la vue `Structure de page` pour revenir au panneau principal.
-- Ajout d’un assistant de configuration admin pour régler le mode d’ouverture, le périmètre visible, la déclaration publique et les retours sans mélanger le widget avec `RGAA_Audit`.
-- Ajout d’un sous-menu `Profils de confort` pour activer, renommer et composer les profils rapides affichés dans le panneau.
-- Ajout de la recherche dans `Aide et tutoriels`, suppression du bloc redondant `Démarrer avec` et clarification des profils rapides comme points de départ.
-- Regroupement de `Retour utilisateur` et des informations publiques dans une icône de pied de panneau, avec fermeture par croix nommée et infobulles non coupées.
-- Ajout de favoris utilisateur limités à cinq réglages, d’une action `Annuler` pour le dernier changement et d’une recherche enrichie par synonymes d’usage.
-- Ajout d’une visionneuse Braille d’exemple améliorée dans les cartes de braille visuel : copie, points agrandis et fenêtre détachable, sans support de plage braille matérielle.
-- Affichage des créatrices de l’application dans une carte dédiée de `Retours et informations`, séparée de la déclaration publique.
-- Ajout d’un test visuel Playwright optionnel couvrant le panneau, les favoris et la visionneuse braille sur plusieurs tailles d’écran.
+MOBLS A11Y Widget lets visitors adjust the presentation and selected behaviours of a WordPress page to suit their reading and interaction preferences.
 
-== Nouveautés 1.4.6 ==
-- Remplacement de la fenêtre didactique centrée sur la luminosité par une fenêtre « Aide et tutoriels » structurée.
-- Ajout de six rubriques pédagogiques : prise en main, choix selon le besoin, catégories du module, clavier et raccourcis, données et limites, démo et administration.
-- Ajout de cartes de besoins fréquents pour aider l’utilisateur à choisir un réglage sans diagnostic ni promesse excessive.
-- Ouverture par défaut de la première rubrique et du premier panneau pour donner un point d’entrée immédiat.
-- Clarification des raccourcis : ils sont contextualisés au panneau ouvert pour limiter les conflits avec le navigateur et les technologies d’assistance.
-- Ajout d’explications sur ce que le widget peut modifier et sur ce qu’il ne peut pas corriger : conformité RGAA/WCAG, structure HTML, lecteur d’écran, plage braille, sécurité visuelle.
-- Les textes du guide privilégient des formulations de confort, de personnalisation et de réduction d’exposition, sans promesse de correction automatique.
+The widget includes visual, cognitive, movement, reading, audio, page structure, and visual braille demonstration tools. Preferences are stored in the visitor's browser. Optional feedback is sent only when the site administrator enables the feature and the visitor submits the form.
 
-== Nouveautés 1.4.5 ==
-- Alignement de l’administration avec une interface plus sobre, plus proche de l’esprit WordPress 7.0 : cartes neutres, couleurs d’administration WordPress, bordures simplifiées, moins de gradients et moins d’ombres.
-- Ajout d’un bloc « Personnalisation visuelle » dans les options du widget : thème MOBLS, thème WordPress neutre ou couleurs personnalisées.
-- Les couleurs configurables couvrent la couleur principale, le texte sur couleur principale, les surfaces, le texte, le texte secondaire et les bordures.
-- Ajout d’un réglage de rayon des coins du panneau, limité pour préserver la lisibilité.
-- Le nom de l’application et le menu principal restent inchangés.
-- Renommage prudent de la catégorie « Épilepsie » en « Mouvement et flashs », tout en conservant les slugs techniques existants pour éviter les ruptures de compatibilité.
-- Ajout d’une prise en compte explicite de `prefers-reduced-motion` dans l’administration.
+The plugin does not audit a website, calculate accessibility conformance, replace assistive technology, or correct structural problems in site content. WCAG or RGAA conformance still depends on the theme, content, semantic structure, keyboard support, forms, media, and testing of the actual pages.
 
-== Nouveautés 1.4.4 ==
-- Ajout d’un protocole de recette complet dans `TESTING.md` : installation, clavier, modal, lecteur d’écran, responsive, reset, shortcode, modules et critères de blocage release.
-- Ajout d’un guide de démo WordPress dans `docs/DEMO_WORDPRESS.md`, pensé pour le kit de démonstration séparé.
-- Ajout d’un document de positionnement dans `docs/POSITIONNEMENT_ACCESSIBILITE.md` afin d’éviter les formulations trompeuses ou redondantes avec les technologies d’assistance.
-- Aucun ajout IA : la version reste centrée sur la recette, la démonstration et la stabilisation.
-- Cette version ne modifie pas la logique front du widget ; elle prépare la recette WordPress réelle et le peuplement de démonstration.
+The public interface is available through automatic injection or the `[a11y_widget]` shortcode. Page builders can call `a11y_widget_enqueue_assets()` before rendering the widget. Developers can extend the widget through its documented PHP hooks and `window.A11yWidget` JavaScript API.
 
-== Nouveautés 1.4.3 ==
-- Renforcement du comportement modal : isolement des contenus hors widget, restauration de l’état `overflow` du document et récupération du focus si celui-ci sort du panneau en mode modal.
-- Suppression du gestionnaire de clic global redondant qui doublonnait les actions d’ouverture/fermeture du panneau.
-- Clarification des libellés du module migraine : vocabulaire de confort visuel et d’atténuation, sans promesse de soulagement ou de protection.
-- Renommage de l’aide « Aria » en « Raccourcis » pour éviter de confondre ARIA et raccourcis clavier.
-- Raccourcis clavier limités au panneau ouvert afin de réduire les conflits avec le navigateur et les technologies d’assistance.
-- Correction sémantique dans l’administration : le choix du logo du lanceur utilise des boutons radio, car une seule variante peut être active.
-- Ajout explicite de `type="button"` sur les boutons front qui ne soumettent aucun formulaire.
+== Installation ==
 
-== Nouveautés 1.4.2 ==
-- Correction du bouton « Réinitialiser » : toutes les préférences de modules sont désormais effacées ou remises à leur état par défaut, y compris épilepsie, braille, synthèse vocale, migraine, dyslexie, luminosité, curseur, boutons, guide de lecture, daltonisme, position du lanceur et position de la fenêtre d’information.
-- Correction du clic sur l’overlay en mode modal : l’arrière-plan peut de nouveau fermer le panneau lorsque ce comportement est attendu.
-- Correction du shortcode `[a11y_widget]` : il passe par le même garde-fou que l’injection automatique afin d’éviter deux instances du widget sur une même page.
-- Correction de la recherche interne : le résultat « Daltonisme » conserve maintenant son interface spécialisée au lieu de retomber sur un groupe générique.
-- Correction de la fenêtre d’information : les préférences sont décrites comme stockées en `localStorage`, et non dans des cookies.
-- Reformulation du module épilepsie : suppression des promesses de protection et du vocabulaire de danger garanti au profit d’un vocabulaire de réduction de déclencheurs visuels potentiels.
-- Repositionnement de la synthèse vocale : le module est présenté comme une lecture audio de confort, pas comme un lecteur d’écran.
-- Repositionnement du braille : le module est présenté comme une démonstration visuelle en caractères braille Unicode, pas comme un support de plage braille.
-- Renommage de l’administration : retrait de l’intitulé « Accessibilité RGAA » pour éviter de suggérer une conformité automatique.
-- Réduction des valeurs de `z-index` extrêmes pour limiter les conflits avec les thèmes et extensions.
+1. Upload the plugin folder to `/wp-content/plugins/` or install the release ZIP from the WordPress Plugins screen.
+2. Activate MOBLS A11Y Widget.
+3. Open Settings > MOBLS A11Y to configure display, feedback, profiles, and data retention.
+4. Use Settings > MOBLS A11Y > Scope and exclusions to define one transformable root and protected areas without changing page content.
+5. Keep automatic injection enabled, add `[a11y_widget]` to a page, or use the explicit enqueue function for a page builder integration.
 
-== Nouveautés 1.4.1 ==
-- Retrait du mode « Monophtalmie » du widget a11y.
+== Frequently Asked Questions ==
 
-== Nouveautés 1.4.0 ==
-- Arrivée du mode « Monophtalmie » intégrant une loupe activable, des indicateurs de profondeur, un champ visuel adaptable et un mode vision basse dédié.
+= Does this plugin make a website WCAG or RGAA compliant? =
 
-== Nouveautés 1.3.0 ==
-- Nouveau mode « Soulagement migraines » avec filtre ambré, suppression des motifs répétitifs, espacement augmenté et 4 presets rapides.
+No. It provides visitor preferences and comfort tools. It does not audit, certify, or automatically repair a website.
 
-== Nouveautés 1.2.0 ==
-- Nouvelle page d’administration « Accessibilité » permettant de masquer certaines fonctionnalités du module pour les utilisateurs finaux.
-- Interrupteurs désactivés côté admin retirés automatiquement du widget côté visiteurs.
+= Does the plugin send telemetry? =
 
-== Nouveautés 1.1.0 ==
-- Sections du widget générées dynamiquement.
-- Ajout d’un répertoire `features/` qui accepte des fichiers Markdown (`.md`). Chaque fichier peut définir une section et des interrupteurs supplémentaires sans écraser ceux fournis par défaut.
-- Les slugs déjà utilisés sont ignorés pour éviter les collisions avec les fonctionnalités existantes.
+No. The plugin includes no telemetry. Optional visitor feedback is stored on the WordPress site only when the administrator enables feedback and a visitor submits it.
 
-== Utilisation ==
-1. Uploadez le dossier `a11y-widget` dans `wp-content/plugins/`.
-2. Activez le plugin.
-3. Par défaut, le widget s’affiche en bas à droite de toutes les pages via `wp_footer`.
+= What happens to data when the plugin is removed? =
 
-- Shortcode : `[a11y_widget]` pour l’afficher à un emplacement précis.
-- Désactiver l’injection automatique dans `functions.php` :
-  `add_filter( 'a11y_widget_enable_auto', '__return_false' );`
+By default, uninstalling removes scheduled tasks but preserves settings and feedback. Administrators can explicitly enable data removal before uninstalling. This destructive preference is excluded from configuration exports.
 
-== Personnalisation visuelle ==
-Dans l’administration WordPress, le menu « Accessibilité » contient maintenant un bloc « Personnalisation visuelle ». Il permet de conserver l’identité MOBLS, de basculer vers un rendu WordPress neutre ou de définir des couleurs personnalisées. Ces réglages modifient uniquement les variables CSS du widget côté site ; ils ne corrigent pas les contrastes ou défauts structurels du thème WordPress.
+= Can I prevent page transformations in a sensitive area? =
 
-== Documentation de recette et de démonstration ==
-- `TESTING.md` : protocole de recette complet.
-- `docs/DEMO_WORDPRESS.md` : création et peuplement d’un WordPress de démonstration avec le kit séparé.
-- `docs/POSITIONNEMENT_ACCESSIBILITE.md` : formulations recommandées, limites et redondances avec les technologies d’assistance.
-- `docs/ARCHITECTURE_COMBO_RGAA_AUDIT.md` : séparation des responsabilités entre le widget et l’application compagnon RGAA_Audit.
+Yes. Add the public `data-a11y-exempt` attribute to payment, consent, CAPTCHA, media player, embedded, or other critical interface containers that must not be transformed.
 
-== Ajouter des fonctionnalités via Markdown ==
-1. Créez si besoin le dossier `wp-content/plugins/a11y-widget/features/`.
-2. Ajoutez un fichier `mon-profil.md` en respectant le format suivant :
+= Are existing version 1 preferences supported? =
 
-```
-# Titre de ma section
-- `mon-slug` **Nom lisible** : Indice/description optionnel.
-- `autre-slug` **Autre fonctionnalité** : Texte d’aide.
-```
+Yes. Version 1 local-storage keys and public APIs remain supported. Configuration imports accept schemas 1, 2, and 3.
 
-Chaque fichier peut contenir plusieurs sections (`#`). Les slugs déjà utilisés par le widget de base ou par un autre fichier sont ignorés pour éviter les doublons. Vous pouvez ensuite brancher vos scripts/styles sur les attributs `data-*`, l’API JavaScript ou les CustomEvents.
+= Does the block-editor panel replace an accessibility audit? =
 
-== API ==
-- `window.A11yWidget.registerFeature('mode-nuit', fn)` – écoute les bascules.
-- `window.A11yWidget.get('mode-nuit')` – lit l’état.
-- `window.A11yWidget.set('mode-nuit', true)` – définit l’état et persiste la préférence.
+No. It only highlights a short, local list of source-level authoring problems, items to verify, and rendered surfaces it cannot analyze. Its motion/flash inventory cannot certify pixels, video frames, external CSS, canvas, WebGL/WebGPU, or WCAG flash thresholds. Its structure/reflow inventory cannot inspect theme CSS, the final DOM or accessibility tree, responsive breakpoints, rendered target spacing, focus order, dynamic status announcements, or actual overflow. Its media/chart inventory cannot judge captions, transcripts or descriptions, infer chart meaning from pixels, inspect drawing scripts, or prove keyboard, touch, color, contrast or hover behavior. Its language/glossary inventory can only recognize declared expansions and typographic candidates; it cannot decide what is jargon, validate a definition, or prove understanding. It does not score content, block publication, store results, send text to a service, or replace the audit and evidence managed in `RGAA_Audit`.
 
-Chaque toggle applique ou retire un attribut `data-*` sur `<html>`, par exemple `data-a11y-mode-nuit="on"`. Branchez vos règles CSS globales selon ces attributs, ou réagissez en JavaScript.
+= Does Reader view remove page content? =
 
-== Données et préférences ==
-Les préférences utilisateur sont enregistrées dans le navigateur via `localStorage`. Elles ne sont pas envoyées au serveur par ce module. Le bouton « Réinitialiser » supprime les préférences enregistrées par le widget.
+No. It keeps the source DOM and critical controls in place. Non-interactive images and videos may be hidden temporarily, but each hidden visual receives a local reveal control. Linked graphics, control icons, interactive canvas, forms, status messages, tables, embedded applications, editable content, and `data-a11y-exempt` branches remain available. The view is reversible and does not decide that an image is decorative.
 
-== Sécurité et accessibilité du widget ==
-- Panneau avec rôle `dialog`, `aria-modal`, fermeture par Échap, piège du focus, isolement des contenus hors widget et restauration du focus en mode modal. Les raccourcis de fonctionnalités ne sont actifs que lorsque le panneau est ouvert.
-- Mode interactif possible si l’administrateur souhaite laisser la page manipulable derrière le panneau.
-- Les fonctions de confort ne remplacent pas les technologies d’assistance natives ni un site correctement balisé.
+== Privacy ==
 
-== Limitations connues ==
-- La lecture à voix haute repose sur la synthèse vocale du navigateur. Elle ne fournit pas les rôles, états, landmarks, tableaux, formulaires ou erreurs comme le fait un lecteur d’écran.
-- Le braille affiché est une transcription visuelle Unicode. Il ne pilote pas une plage braille matérielle.
-- Le module épilepsie réduit certains déclencheurs visuels potentiels, mais ne constitue pas un dispositif médical.
-- Le module migraine/confort visuel propose des réglages d’atténuation. Il ne constitue pas un avis médical et ne garantit pas de soulagement.
-- Les polices spécialisées ne sont plus chargées automatiquement depuis des sources distantes. Si elles ne sont pas disponibles localement sur le poste utilisateur, le navigateur utilise les polices de repli.
+Public preferences are stored locally in the visitor's browser. The plugin does not transmit them to MOBLS or any external service.
 
-== Documentation intégrée ==
-- `TESTING.md` : protocole de recette.
-- `docs/DEMO_WORDPRESS.md` : guide de démo WordPress.
-- `docs/POSITIONNEMENT_ACCESSIBILITE.md` : limites et formulations recommandées.
-- `docs/ARCHITECTURE_COMBO_RGAA_AUDIT.md` : contrat de liaison avec RGAA_Audit.
-- `docs/WORDPRESS_UI_EXPERIMENT.md` : piste expérimentale `@wordpress/ui` / `@wordpress/admin-ui`.
-- `docs/WORDPRESS_ACCESSIBILITY_INTEGRATIONS.md` : pistes d’intégration WordPress autour de l’accessibilité.
-- `docs/GUIDE_UTILISATION_WIDGET.md` : contenu pédagogique du guide intégré au module.
+When optional feedback is enabled, a submitted rating, comment, page URL, browser user agent, and submission date may be stored in the site's WordPress database. Site administrators control retention and deletion. The plugin registers suggested privacy-policy text in WordPress.
+
+== Developer Notes ==
+
+The plugin retains the `[a11y_widget]` shortcode, the `window.A11yWidget.registerFeature/get/set` methods, the `a11y:toggle` event, existing `data-a11y-*` attributes, and established PHP hooks.
+
+Version 1.6 adds the `a11y_widget_should_load_assets` and `a11y_widget_content_scope` filters, the `a11y_widget_enqueue_assets()` function, configuration export schema 2, and the `data-a11y-exempt` attribute.
+
+Version 1.7 adds the `a11y_widget_scope_rules` and `a11y_widget_public_locale` filters and configuration export schema 3. Contextual rules are stored in `a11y_widget_scope_rules`; the public language setting is stored in `a11y_widget_public_locale`. Custom scope selectors fail closed when they do not match exactly one element. French linguistic aids remain explicitly French and are not restored automatically on non-French documents.
+
+The integration with `RGAA_Audit` remains read-only and separate. The widget does not read audit criteria or findings and does not calculate a conformance status.
+
+Third-party adapted icon paths, their provenance, and their applicable licences are documented in `THIRD_PARTY_LICENSES.txt`, which is included in every release archive.
+
+== Changelog ==
+
+= 1.9.1 =
+* Terra UX source candidate: separated active reset vs full preference wipe, progressive first screen, enriched need search, mobile sheet contract, admin preview/copy alignment.
+* Added a bounded motion/flash authoring inventory with explicit source evidence, unsupported rendered surfaces, block localization, and no flash-safety certification.
+* Added bounded structure/reflow authoring diagnostics for explicit language, headings, landmarks, HTML labels, status heuristics, fixed sizing, small declared targets, and dragging, with rendered-output limits.
+* Added review-only media/chart authoring diagnostics for declared alternatives, controls, SVG/canvas, tabular equivalents, color-only series, and hover-oriented interactions, without pixel or equivalence claims.
+* Reworked Reader view as a reversible ESM-owned model with per-visual reveal controls and explicit protection for interactive and structural content.
+* Added a local language/glossary authoring laboratory for declared expansions and first-occurrence review, with no generated simplification or network request.
+* Still requires real WordPress, G4 human gates, and publication rights before any release claim.
+
+= 1.9.0 =
+
+* Added a capability- and nonce-protected onboarding invitation without forced redirects, plus a saved-configuration preview that reuses the public renderer at 320, 390, and 1440 pixels.
+* Reorganized administration into persistent panels with progressive JavaScript enhancement, feature search and state filters, and safer scope staging.
+* Added a user-bound, expiring configuration-import preview with an explicit change list, confirmation, cancellation, and an export-first backup action.
+* Added bounded feedback pagination and search, a new-feedback menu badge, bulk archiving, and explicit deletion of archived feedback.
+* Added local block-editor guidance with bounded probable/review checks, block selection, no score, no persistence, and an explicit RGAA_Audit boundary.
+* Updated the current manual G4, macOS environment preflight, and publication preflight contracts for the 1.9.0 candidate without declaring the manual checks complete.
+
+= 1.8.0 =
+
+* Simplified the first panel view and limited the initial profile list to three choices while keeping an active or partial profile visible through progressive disclosure.
+* Synchronized profile, favourite, history, and feature states and made profile changes and global reset reversible as one bounded transaction.
+* Prevented concurrent profile/reset actions, rolled failed transactions back, and restored fresh controls after lazy-group reset.
+* Added visible loading, error, and retry states for deferred sections and discarded late group completions after cleanup.
+* Refined help, shortcuts, and search disclosure while keeping the feedback/information footer action visible and contextually labelled when configured.
+
+= 1.7.1 =
+
+* Moved Help, Keyboard Shortcuts, panel placement, and Feedback/Information commands into the nominal ESM shell with focus restoration and topmost Escape handling.
+* Kept supported public interactions on `widget-core.js` without downloading the legacy `widget.js` runtime.
+* Added keyboard-operable administration reordering controls and a responsive save bar that exposes unsaved changes.
+* Added focused static, shell, and real-WordPress contracts for the visible commands, module identity, focus, Escape, and 320/390/1440-pixel recipes.
+
+= 1.7.0 =
+
+* Added one-time suggestions based on supported system accessibility preferences, with explicit application and rollback.
+* Added contextual content scopes and managed exclusions with a secure visual administration assistant.
+* Added bounded authoring checks in the block editor without scoring or compliance claims.
+* Added a public interface locale setting, schema 3 configuration exports, and French/English localization foundations.
+* Hardened every global transformation to honor the configured scope, managed exemptions, and dynamically inserted content.
+
+= 1.6.0 =
+
+* Split the PHP runtime into focused services and keep administration code out of public requests.
+* Added a module-based JavaScript core with lazy feature groups and preserved the public JavaScript API.
+* Reduced initial uncompressed plugin resources below the 250 KiB release budget.
+* Added resilient preference storage with an in-memory fallback when local storage is unavailable.
+* Added configurable content scope, schema 2 exports, schema 1 imports, and public transformation exemptions.
+* Added conditional asset loading and an explicit enqueue function for page builders.
+* Added forced-colors, reduced-motion, loading-status, and reversible-transformation safeguards.
+* Added reproducible packaging, static analysis, real WordPress browser tests, and automated accessibility checks.
+
+= 1.5.1 =
+
+* Updated the minimum requirements to WordPress 6.6 and PHP 8.1.
+* Added reproducible build, translation, quality, and packaging tools.
+* Added opt-in destructive uninstall behaviour and WordPress privacy-policy guidance.
+* Centralized public translations and strengthened forced-colors and high-zoom presentation.
+
+= 1.5.0 =
+
+* Added the read-only `RGAA_Audit` integration status, feedback administration, comfort profiles, configuration import and export, local diagnostics, credits, favourites, tutorials, and responsive panel refinements.
+
+== Upgrade Notice ==
+
+= 1.9.0 =
+
+Version 1.9.1 keeps the 1.9 public APIs and preference contracts while hardening public UX (reset separation, progressive first screen, enriched search, mobile sheet). Publication still requires a newly completed manual G4 result for the exact 1.9.1 ZIP.
+
+Version 1.9 preserves existing public APIs, version 1 browser preferences, and configuration schema imports while adding onboarding and administration workflows. Publication still requires a newly completed manual G4 result for the exact 1.9.0 ZIP.
+
+= 1.7.0 =
+
+Configuration schema 3 preserves schema 1 and 2 imports while adding contextual scope rules and the public interface locale.
+
+= 1.6.0 =
+
+Version 1.6 keeps existing public APIs and version 1 browser preferences while introducing lazy feature modules and configuration schema 2.

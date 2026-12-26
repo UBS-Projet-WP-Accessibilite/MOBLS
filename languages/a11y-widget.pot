@@ -1,0 +1,4410 @@
+# Copyright (C) 2026 Amandine Bouteloup, Marie Le Bout, Noémie Masclef, Miranda Oger, Gaëlle Sing Ling
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: A11y Widget 1.9.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/a11y-widget\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: \n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: a11y-widget\n"
+
+#. Plugin Name of the plugin
+msgid "MOBLS A11Y Widget — Personnalisation et confort de lecture"
+msgstr ""
+
+#. Description of the plugin
+msgid "Display personalization, reading comfort, and orientation aids. Does not replace an RGAA/WCAG audit or assistive technologies."
+msgstr ""
+
+#. Author of the plugin
+msgid "Amandine Bouteloup, Marie Le Bout, Noémie Masclef, Miranda Oger, Gaëlle Sing Ling"
+msgstr ""
+
+msgid "Brightness and contrast"
+msgstr ""
+
+msgid "Vision"
+msgstr ""
+
+msgid "Visual comfort"
+msgstr ""
+
+msgid "Color blindness: deuteranopia"
+msgstr ""
+
+msgid "Color blindness: protanopia"
+msgstr ""
+
+msgid "Color blindness: tritanopia"
+msgstr ""
+
+msgid "Reading guide and structure"
+msgstr ""
+
+msgid "Reading"
+msgstr ""
+
+msgid "Reading layout and highlighting"
+msgstr ""
+
+msgid "Text only mode"
+msgstr ""
+
+msgid "Page structure"
+msgstr ""
+
+msgid "Hide images"
+msgstr ""
+
+msgid "Dictionary/glossary"
+msgstr ""
+
+msgid "Cognitive"
+msgstr ""
+
+msgid "Reduce distractions"
+msgstr ""
+
+msgid "More visible buttons"
+msgstr ""
+
+msgid "Engine"
+msgstr ""
+
+msgid "Custom cursor"
+msgstr ""
+
+msgid "Reduction of visual triggers"
+msgstr ""
+
+msgid "Movement"
+msgstr ""
+
+msgid "Reading aloud"
+msgstr ""
+
+msgid "Audio/video"
+msgstr ""
+
+msgid "Contracted visual braille"
+msgstr ""
+
+msgid "Visual Braille"
+msgstr ""
+
+msgid "Uncontracted visual braille"
+msgstr ""
+
+msgid "Comfortable reading"
+msgstr ""
+
+msgid "Reading guide, spacing, patterns and comfort audio playback."
+msgstr ""
+
+msgid "Enhanced contrast"
+msgstr ""
+
+msgid "Brightness, contrast and visual attenuation as a starting point."
+msgstr ""
+
+msgid "Concentration"
+msgstr ""
+
+msgid "Reduces distractions and helps with reading tracking."
+msgstr ""
+
+msgid "Text only"
+msgstr ""
+
+msgid "Page refocused on the text, with images and media hidden."
+msgstr ""
+
+msgid "Easy navigation"
+msgstr ""
+
+msgid "More visible buttons and reinforced slider."
+msgstr ""
+
+msgid "Visual security"
+msgstr ""
+
+msgid "Reduced animations, automatic videos and potential visual triggers."
+msgstr ""
+
+msgid "You do not have permission to export this configuration."
+msgstr ""
+
+msgid "The configuration could not be serialized."
+msgstr ""
+
+msgid "No valid JSON was provided for the import."
+msgstr ""
+
+msgid "The JSON provided is not compatible with this version of the export."
+msgstr ""
+
+msgid "The import contains unrecognized settings and was rejected."
+msgstr ""
+
+msgid "The import contains a setting that cannot be applied safely."
+msgstr ""
+
+msgid "The import contains an unrecognized value and was rejected."
+msgstr ""
+
+msgid "This configuration does not change any recognized setting."
+msgstr ""
+
+msgid "You do not have permission to import this configuration."
+msgstr ""
+
+msgid "Configure the MOBLS comfort widget"
+msgstr ""
+
+msgid "A guided setup is available. It does not redirect automatically and can be ignored."
+msgstr ""
+
+msgid "Configure"
+msgstr ""
+
+msgid "Ignore"
+msgstr ""
+
+msgid "You do not have permission to configure this widget."
+msgstr ""
+
+msgid "Keep current scope"
+msgstr ""
+
+msgid "Does not modify the list of visible features. Useful if the panel has already been finely adjusted."
+msgstr ""
+
+msgid "Complete"
+msgstr ""
+
+msgid "All features remain visible. Choose for a demo site or a complete recipe."
+msgstr ""
+
+msgid "Common use"
+msgstr ""
+
+msgid "Keeps the most useful everyday aids and hides very specialized demonstrations or adjustments."
+msgstr ""
+
+msgid "Reading and learning"
+msgstr ""
+
+msgid "Prioritizes location, text, comfort audio playback and reducing distractions."
+msgstr ""
+
+msgid "Accessibility widget settings"
+msgstr ""
+
+msgid "Accessibility"
+msgstr ""
+
+msgid "Widget Settings"
+msgstr ""
+
+msgid "Setup Wizard"
+msgstr ""
+
+msgid "Comfort profiles"
+msgstr ""
+
+msgid "Widget health"
+msgstr ""
+
+msgid "Audit and monitoring"
+msgstr ""
+
+msgid "Credits"
+msgstr ""
+
+msgid "User feedback"
+msgstr ""
+
+#. translators: %d: number of new feedback entries.
+#, php-format
+msgid "%d new return."
+msgid_plural "%d new returns."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Widget preview"
+msgstr ""
+
+msgid "You do not have permission to preview this widget."
+msgstr ""
+
+msgid "MOBLS widget preview"
+msgstr ""
+
+msgid "Extension detected"
+msgstr ""
+
+msgid "Link provided by filter or not detected"
+msgstr ""
+
+msgid "Action required"
+msgstr ""
+
+msgid "To watch"
+msgstr ""
+
+msgid "Information"
+msgstr ""
+
+msgid "Okay"
+msgstr ""
+
+msgid "Public JavaScript"
+msgstr ""
+
+msgid "Public CSS"
+msgstr ""
+
+msgid "In the budget"
+msgstr ""
+
+msgid "Close to budget"
+msgstr ""
+
+msgid "Over budget"
+msgstr ""
+
+#. translators: 1: current total size, 2: total budget, 3: JS size, 4: JS budget, 5: CSS size, 6: CSS budget
+#, php-format
+msgid "Uncompressed front weight: total %1$s / %2$s, JS %3$s / %4$s, CSS %5$s / %6$s."
+msgstr ""
+
+msgid "Widget front script"
+msgstr ""
+
+msgid "Widget front styles"
+msgstr ""
+
+msgid "Public widget template"
+msgstr ""
+
+msgid "Admin script"
+msgstr ""
+
+msgid "Admin Styles"
+msgstr ""
+
+msgid "Local assets present"
+msgstr ""
+
+msgid "The expected front, admin and template files are available in the plugin."
+msgstr ""
+
+msgid "Incomplete local assets"
+msgstr ""
+
+#. translators: %s: missing asset labels
+#, php-format
+msgid "Files missing or unreadable: %s."
+msgstr ""
+
+msgid "Check plugin files"
+msgstr ""
+
+msgid "Public performance budget"
+msgstr ""
+
+msgid "No features found"
+msgstr ""
+
+msgid "The sections template does not return any displayable functionality."
+msgstr ""
+
+msgid "Check settings"
+msgstr ""
+
+msgid "All features are hidden"
+msgstr ""
+
+msgid "The widget may open without useful action for users."
+msgstr ""
+
+msgid "Re-enable features"
+msgstr ""
+
+msgid "Very few visible features"
+msgstr ""
+
+#. translators: 1: visible feature count, 2: total feature count
+#, php-format
+msgid "%1$d feature(s) visible on %2$d. Check that this perimeter corresponds to the needs of the site."
+msgstr ""
+
+msgid "See features"
+msgstr ""
+
+msgid "Viewable Features"
+msgstr ""
+
+#. translators: 1: visible feature count, 2: total feature count
+#, php-format
+msgid "%1$d feature(s) visible on %2$d in the public panel."
+msgstr ""
+
+msgid "Modal"
+msgstr ""
+
+msgid "Interactive"
+msgstr ""
+
+msgid "Interactive background mode"
+msgstr ""
+
+msgid "The site can still be manipulated behind the panel. Validate this choice using the keyboard before putting it into production."
+msgstr ""
+
+msgid "Change behavior"
+msgstr ""
+
+msgid "Modal background mode"
+msgstr ""
+
+msgid "The panel isolates the focus and avoids accidental interactions with the page behind the widget."
+msgstr ""
+
+msgid "Active automatic injection"
+msgstr ""
+
+msgid "Automatic injection disabled"
+msgstr ""
+
+msgid "The widget is injected via the WordPress footer if the theme calls wp_footer()."
+msgstr ""
+
+msgid "The widget will have to be placed manually, for example with the shortcode [a11y_widget]."
+msgstr ""
+
+msgid "Open public site"
+msgstr ""
+
+msgid "Returns enabled without shelf life"
+msgstr ""
+
+msgid "Collection is active and retention is unlimited. Validate this choice with the team that processes returns."
+msgstr ""
+
+msgid "Set retention"
+msgstr ""
+
+msgid "Configured user feedback"
+msgstr ""
+
+#. translators: %d: retention duration in days
+#, php-format
+msgid "Collection is active with retention of %d days."
+msgstr ""
+
+msgid "User feedback disabled"
+msgstr ""
+
+msgid "No feedback cards are displayed in the public widget."
+msgstr ""
+
+msgid "Declaration enabled without URL"
+msgstr ""
+
+msgid "The widget should only display the declaration when a public verifiable page is populated."
+msgstr ""
+
+msgid "Configure the declaration"
+msgstr ""
+
+msgid "Related public statement"
+msgstr ""
+
+msgid "A declaration URL can be proposed from the public widget."
+msgstr ""
+
+msgid "Hidden declaration"
+msgstr ""
+
+msgid "The Accessibility Statement card is not displayed in the widget."
+msgstr ""
+
+msgid "RGAA_Audit detected"
+msgstr ""
+
+msgid "RGAA_Audit not detected"
+msgstr ""
+
+msgid "The admin connection is available, without reading the RGAA_Audit criteria, evidence or anomalies by the widget."
+msgstr ""
+
+msgid "The widget works in standalone mode. Audits, criteria, evidence and anomalies remain outside this diagnosis."
+msgstr ""
+
+msgid "Open RGAA_Audit"
+msgstr ""
+
+msgid "Local diagnosis only"
+msgstr ""
+
+msgid "This page does not transmit any data to an external service and does not create any additional user collection."
+msgstr ""
+
+msgid "No blocking points detected on the local configuration of the widget."
+msgstr ""
+
+msgid "The widget is usable, with at least one point to validate before putting it into production."
+msgstr ""
+
+msgid "A point blocks or seriously weakens the display of the public widget."
+msgstr ""
+
+msgid "Version"
+msgstr ""
+
+msgid "Not provided"
+msgstr ""
+
+msgid "Front weight"
+msgstr ""
+
+#. translators: 1: current asset size, 2: asset budget
+#, php-format
+msgid "%1$s / %2$s"
+msgstr ""
+
+msgid "Budget perf."
+msgstr ""
+
+msgid "Visible features"
+msgstr ""
+
+#. translators: 1: visible feature count, 2: total feature count
+#, php-format
+msgid "%1$d / %2$d"
+msgstr ""
+
+msgid "Background mode"
+msgstr ""
+
+msgid "Returns"
+msgstr ""
+
+msgid "Activated"
+msgstr ""
+
+msgid "Disabled"
+msgstr ""
+
+msgid "RGAA_Audit"
+msgstr ""
+
+msgid "Detected"
+msgstr ""
+
+msgid "Standalone mode"
+msgstr ""
+
+msgid "Declaration enabled without public URL"
+msgstr ""
+
+msgid "Unrelated audit data"
+msgstr ""
+
+msgid "Add a link to the report, audit tool, or verifiable summary before posting detailed status."
+msgstr ""
+
+msgid "Rate entered with an unassessed status"
+msgstr ""
+
+msgid "The rate should come from an actual audit and be consistent with the declared status."
+msgstr ""
+
+msgid "Audit date in the future"
+msgstr ""
+
+msgid "Check the date before displaying the information as audit data."
+msgstr ""
+
+msgid "Possibly old audit"
+msgstr ""
+
+msgid "Plan a review if the site, theme or content has evolved since this audit."
+msgstr ""
+
+msgid "No tracking alerts detected"
+msgstr ""
+
+msgid "The information provided is consistent for summary public display."
+msgstr ""
+
+msgid "You do not have permission to modify these returns."
+msgstr ""
+
+msgid "You do not have permission to delete these returns."
+msgstr ""
+
+msgid "You do not have permission to purge these returns."
+msgstr ""
+
+msgid "You do not have permission to export these returns."
+msgstr ""
+
+msgid "Not specified"
+msgstr ""
+
+msgid "Site language (automatic)"
+msgstr ""
+
+msgid "French"
+msgstr ""
+
+msgid "English"
+msgstr ""
+
+#. translators: %d: imported setting count
+#, php-format
+msgid "Configuration imported. %d setting updated."
+msgid_plural "Configuration imported. %d settings updated."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "This import preview has expired or has already been used. Start again."
+msgstr ""
+
+msgid "The pending import was cancelled without changing settings."
+msgstr ""
+
+msgid "Main color"
+msgstr ""
+
+msgid "Used for button, main actions and panel accents."
+msgstr ""
+
+msgid "Text on main color"
+msgstr ""
+
+msgid "Color of text or icons displayed on the main color."
+msgstr ""
+
+msgid "Panel surface"
+msgstr ""
+
+msgid "Main background of the widget panel."
+msgstr ""
+
+msgid "Secondary surface"
+msgstr ""
+
+msgid "Background of headers, panel footers and slightly highlighted areas."
+msgstr ""
+
+msgid "Main text"
+msgstr ""
+
+msgid "Main color of labels in the panel."
+msgstr ""
+
+msgid "Secondary text"
+msgstr ""
+
+msgid "Color of descriptions and less priority information."
+msgstr ""
+
+msgid "Borders"
+msgstr ""
+
+msgid "Color of separators, borders and internal cards."
+msgstr ""
+
+msgid "Modal mode (site in frozen background)"
+msgstr ""
+
+msgid "Hides the background, locks scrolling, and traps the focus in the module."
+msgstr ""
+
+msgid "Interactive mode (manipulatable site)"
+msgstr ""
+
+msgid "Leaves the page active: no mask, no scroll lock and no focus trap."
+msgstr ""
+
+msgid "All features are active by default. Uncheck the ones you want to hide from end users."
+msgstr ""
+
+msgid "Widget settings sections"
+msgstr ""
+
+msgid "Behavior"
+msgstr ""
+
+msgid "Personalization"
+msgstr ""
+
+msgid "Features"
+msgstr ""
+
+msgid "Statement"
+msgstr ""
+
+msgid "Configuration"
+msgstr ""
+
+msgid "moved to position"
+msgstr ""
+
+msgid "of"
+msgstr ""
+
+msgid "Background Site Behavior"
+msgstr ""
+
+msgid "Choose whether opening the module should freeze the site or leave it accessible."
+msgstr ""
+
+msgid "Scope of transformations"
+msgstr ""
+
+msgid "Editable content area"
+msgstr ""
+
+msgid "\"Whole Page\" preserves historical behavior. Limiting to main content reduces conflicts with header, footer, and third-party tools. Items marked data-a11y-exempt always remain excluded."
+msgstr ""
+
+msgid "Open the scope and exclusions wizard"
+msgstr ""
+
+msgid "Public widget language"
+msgstr ""
+
+msgid "Interface language"
+msgstr ""
+
+msgid "This choice only translates the widget interface. It never translates the content of the site."
+msgstr ""
+
+msgid "Launcher button logo"
+msgstr ""
+
+msgid "Choose the logo displayed on the floating button and in the module header."
+msgstr ""
+
+msgid "Logo size"
+msgstr ""
+
+#. translators: %s is the configured launcher logo scale.
+#, php-format
+msgid "×%s"
+msgstr ""
+
+msgid "No logo variations are available at this time."
+msgstr ""
+
+msgid "Visual customization"
+msgstr ""
+
+msgid "Customize the appearance of the widget on the site side. The name and positioning of the application remain unchanged."
+msgstr ""
+
+msgid "Widget visual theme"
+msgstr ""
+
+msgid "Corner radius"
+msgstr ""
+
+msgid "Value in pixels, limited to 32 to avoid shapes that are difficult to read."
+msgstr ""
+
+msgid "Feature View"
+msgstr ""
+
+msgid "Show all widget features"
+msgstr ""
+
+msgid "When this option is active, all features are displayed and the customization below is ignored."
+msgstr ""
+
+msgid "Reading guide: heading levels"
+msgstr ""
+
+msgid "Choose the heading levels included in the automatic reading guide summary."
+msgstr ""
+
+#. translators: %s is an HTML heading level such as H2.
+#, php-format
+msgid "Titles %s"
+msgstr ""
+
+msgid "Areas to syllable"
+msgstr ""
+
+msgid "Specify CSS selectors, separated by commas, to define the elements affected by syllabic separation."
+msgstr ""
+
+msgid "Accessibility statement"
+msgstr ""
+
+msgid "Keep here only what should remain visible in the widget. Detailed compliance monitoring remains on the RGAA_Audit side or in the Audit and monitoring submenu."
+msgstr ""
+
+msgid "Show declaration in widget"
+msgstr ""
+
+msgid "URL of published statement"
+msgstr ""
+
+msgid "Public link to the site's accessibility statement page."
+msgstr ""
+
+msgid "Open Audit and monitoring"
+msgstr ""
+
+msgid "The detailed audit information remains in the admin and does not load the widget menu."
+msgstr ""
+
+msgid "Activate this collection only if the site team actually processes the feedback received. Otherwise, no feedback card is displayed in the widget."
+msgstr ""
+
+msgid "Collect feedback in WordPress"
+msgstr ""
+
+msgid "Shelf life of returns"
+msgstr ""
+
+msgid "This duration powers the daily auto purge and the manual purge button for expired returns."
+msgstr ""
+
+msgid "Open received returns"
+msgstr ""
+
+msgid "Returns are stored privately in the administration. The widget asks for consent before sending."
+msgstr ""
+
+msgid "Retention during uninstallation"
+msgstr ""
+
+msgid "Permanently delete settings and returns during uninstallation"
+msgstr ""
+
+msgid "Option disabled by default. If checked, uninstallation removes plugin options and all private returns; this action is irreversible."
+msgstr ""
+
+msgid "Drag and drop categories and features to rearrange or move them. You can also use the Move up and Move down buttons."
+msgstr ""
+
+msgid "Search features"
+msgstr ""
+
+msgid "Filter features by state"
+msgstr ""
+
+msgid "All"
+msgstr ""
+
+msgid "Active"
+msgstr ""
+
+msgid "Inactive"
+msgstr ""
+
+msgid "No feature matches this search and filter."
+msgstr ""
+
+msgid "No features are available at the moment."
+msgstr ""
+
+#. translators: %s is the widget category label.
+#, php-format
+msgid "Reorder category %s"
+msgstr ""
+
+#. translators: %s is the widget category label.
+#, php-format
+msgid "Move category %s up"
+msgstr ""
+
+#. translators: %s is the widget category label.
+#, php-format
+msgid "Move category %s down"
+msgstr ""
+
+msgid "Move up"
+msgstr ""
+
+msgid "Move down"
+msgstr ""
+
+msgid "No features in this category."
+msgstr ""
+
+#. translators: %s is the widget feature label.
+#, php-format
+msgid "Reorder feature %s"
+msgstr ""
+
+#. translators: %s is the widget feature label.
+#, php-format
+msgid "Move feature %s up"
+msgstr ""
+
+#. translators: %s is the widget feature label.
+#, php-format
+msgid "Move feature %s down"
+msgstr ""
+
+#. translators: %s: feature label
+#, php-format
+msgid "Move feature “%s”"
+msgstr ""
+
+#. translators: %s: feature label
+#, php-format
+msgid "Hide “%s” functionality from users"
+msgstr ""
+
+msgctxt "feature state"
+msgid "Visible"
+msgstr ""
+
+msgctxt "feature state"
+msgid "Mask"
+msgstr ""
+
+#. translators: %s: sub-feature label
+#, php-format
+msgid "Move subfeature “%s”"
+msgstr ""
+
+#. translators: %s is the widget sub-feature label.
+#, php-format
+msgid "Move subfeature %s up"
+msgstr ""
+
+#. translators: %s is the widget sub-feature label.
+#, php-format
+msgid "Move subfeature %s down"
+msgstr ""
+
+msgid "Changes not saved."
+msgstr ""
+
+msgid "Changes saved."
+msgstr ""
+
+msgid "Save changes"
+msgstr ""
+
+msgid "Import/export configuration"
+msgstr ""
+
+msgid "Transfer widget configuration between environments without exporting user feedback, internal notes, or detailed RGAA_Audit data."
+msgstr ""
+
+msgid "Review changes before import"
+msgstr ""
+
+msgid "No setting has been changed yet. The preview is private, short-lived and can only be confirmed once."
+msgstr ""
+
+msgid "Configuration differences"
+msgstr ""
+
+msgid "Setting"
+msgstr ""
+
+msgid "Current value"
+msgstr ""
+
+msgid "Imported value"
+msgstr ""
+
+msgid "Export a backup first"
+msgstr ""
+
+msgid "Confirm import"
+msgstr ""
+
+msgid "Cancel import"
+msgstr ""
+
+msgid "JSON export"
+msgstr ""
+
+msgid "The file contains settings for the panel, appearance, summary declaration, scope, and feature order."
+msgstr ""
+
+msgid "Export configuration"
+msgstr ""
+
+msgid "Import JSON"
+msgstr ""
+
+msgid "Paste the contents of a JSON export generated by this widget. Existing internal audit notes are retained."
+msgstr ""
+
+msgid "Config JSON"
+msgstr ""
+
+msgid "The import only replaces the options recognized by the current schema. Returns received are never deleted or imported."
+msgstr ""
+
+msgid "Import this configuration"
+msgstr ""
+
+msgid "This isolated preview uses the saved options, the public template and the public runtime. Check the progressive first screen (frequent needs, adjustments, advanced tools) at 320, 390 and 1440 px."
+msgstr ""
+
+msgid "Back to setup"
+msgstr ""
+
+msgid "Preview width"
+msgstr ""
+
+msgid "320 px · narrow sheet"
+msgstr ""
+
+msgid "390 px · phone sheet"
+msgstr ""
+
+msgid "1440 px · desktop panel"
+msgstr ""
+
+msgid "On 320/390 px, the public panel behaves as a near full-screen sheet with one primary close action. On 1440 px it stays a floating side panel."
+msgstr ""
+
+msgid "Public MOBLS widget preview"
+msgstr ""
+
+msgid "Modal mode"
+msgstr ""
+
+msgid "The panel takes focus, the site remains in the background. Recommended to limit keyboard conflicts."
+msgstr ""
+
+msgid "Interactive mode"
+msgstr ""
+
+msgid "The site remains manipulable while the panel is open. To be reserved for sites already well tested on the keyboard."
+msgstr ""
+
+msgid "Saved guided setup."
+msgstr ""
+
+msgid "Configure the widget's structuring choices without going through all the settings. The detailed RGAA_Audit data remains in the companion application."
+msgstr ""
+
+msgid "Current status"
+msgstr ""
+
+msgid "Open full settings"
+msgstr ""
+
+msgid "Fashion"
+msgstr ""
+
+#. translators: 1: visible feature count, 2: total feature count
+#, php-format
+msgid "%1$d visible on %2$d"
+msgstr ""
+
+msgid "Not detected"
+msgstr ""
+
+msgid "Panel behavior"
+msgstr ""
+
+msgid "Modal mode is the most predictable choice for keyboard and assistive technologies."
+msgstr ""
+
+msgid "Choose a starting perimeter. The complete settings remain available afterwards to adjust feature by feature."
+msgstr ""
+
+#. translators: %d: visible feature count
+#, php-format
+msgid "%d visible functionality"
+msgid_plural "%d visible features"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "All features"
+msgstr ""
+
+msgid "No change"
+msgstr ""
+
+msgid "Declaration and returns"
+msgstr ""
+
+msgid "Keep the public statement and user feedback in the widget. Detailed compliance monitoring remains on the administration or RGAA_Audit side."
+msgstr ""
+
+msgid "View published statement"
+msgstr ""
+
+msgid "Declaration URL"
+msgstr ""
+
+msgid "The wizard does not modify internal notes, evidence, criteria or audit anomalies."
+msgstr ""
+
+msgid "Retention of returns"
+msgstr ""
+
+msgid "Feedback remains private in WordPress and requires user consent before sending."
+msgstr ""
+
+msgid "Summary before recording"
+msgstr ""
+
+msgid "Opening mode:"
+msgstr ""
+
+msgid "Visible perimeter:"
+msgstr ""
+
+msgid "Public statement:"
+msgstr ""
+
+msgid "Returns:"
+msgstr ""
+
+msgid "The opening mode, visible perimeter, public declaration and returns can be updated."
+msgstr ""
+
+msgid "Existing internal audit notes are retained."
+msgstr ""
+
+msgid "RGAA_Audit is only reported here. No criteria, evidence, anomalies or reports are read by this assistant."
+msgstr ""
+
+msgid "RGAA_Audit connection"
+msgstr ""
+
+msgid "Available for status reading"
+msgstr ""
+
+msgid "Undetected, the widget remains autonomous"
+msgstr ""
+
+msgid "Save this configuration"
+msgstr ""
+
+msgid "Save and preview"
+msgstr ""
+
+msgid "Cancel"
+msgstr ""
+
+msgid "Adjust the quick profiles displayed in the widget. They remain convenience shortcuts and do not replace either a user choice or RGAA_Audit."
+msgstr ""
+
+msgid "Widget-side publishing"
+msgstr ""
+
+msgid "A deactivated profile disappears from the public panel and can no longer be sent as an active profile in a user feedback."
+msgstr ""
+
+msgid "Active profiles"
+msgstr ""
+
+#. translators: 1: active profile count, 2: total profile count
+#, php-format
+msgid "%1$d of %2$d"
+msgstr ""
+
+msgid "Available settings"
+msgstr ""
+
+msgid "Open the wizard"
+msgstr ""
+
+msgid "Complete settings"
+msgstr ""
+
+msgid "View this profile"
+msgstr ""
+
+msgid "Wording"
+msgstr ""
+
+msgid "Short help"
+msgstr ""
+
+msgid "Settings applied"
+msgstr ""
+
+msgid "If no settings are checked, the profile's default settings will be restored when saved."
+msgstr ""
+
+msgid "Save profiles"
+msgstr ""
+
+msgid "Local diagnostics of the widget configuration. No external calls are made and RGAA_Audit criteria, evidence or anomalies are not read here."
+msgstr ""
+
+msgid "Local diagnosis"
+msgstr ""
+
+msgid "Local controls"
+msgstr ""
+
+msgid "Recommended continuation"
+msgstr ""
+
+msgid "No blocking action has been reported. Keep a keyboard/front recipe before publishing."
+msgstr ""
+
+msgid "This screen keeps an audit summary on the administration side. RGAA_Audit remains the reference application for criteria, evidence, anomalies and reports; the public widget remains limited to a summary declaration."
+msgstr ""
+
+msgid "Tracking Status"
+msgstr ""
+
+msgid "Display in widget"
+msgstr ""
+
+msgid "Enabled"
+msgstr ""
+
+msgid "Off"
+msgstr ""
+
+msgid "Public statement"
+msgstr ""
+
+msgid "URL entered"
+msgstr ""
+
+msgid "Status declared"
+msgstr ""
+
+msgid "Audit date"
+msgstr ""
+
+msgid "Related report"
+msgstr ""
+
+msgid "Yes"
+msgstr ""
+
+msgid "No"
+msgstr ""
+
+msgid "Open public statement"
+msgstr ""
+
+msgid "Open audit report"
+msgstr ""
+
+msgid "View project credits"
+msgstr ""
+
+msgid "Points of vigilance"
+msgstr ""
+
+msgid "RGAA_Audit integration"
+msgstr ""
+
+msgid "This card only verifies the link with the companion application. The widget remains read-only on this scope: it does not read the criteria grid, does not calculate compliance and does not create an RGAA anomaly automatically."
+msgstr ""
+
+msgid "Public comfort actions such as turning off active settings or erasing preferences never modify RGAA_Audit data."
+msgstr ""
+
+msgid "State"
+msgstr ""
+
+msgid "Administration link"
+msgstr ""
+
+msgid "Available"
+msgstr ""
+
+msgid "Unavailable or hidden"
+msgstr ""
+
+msgid "Binding mode"
+msgstr ""
+
+msgid "Responsibilities retained"
+msgstr ""
+
+msgid "RGAA_Audit remains the source of truth for compliance criteria, evidence, anomalies, reporting and status."
+msgstr ""
+
+msgid "The widget only displays convenience help, a summary declaration and administrator links."
+msgstr ""
+
+msgid "User feedback remains human signals to be qualified, not automatic RGAA anomalies."
+msgstr ""
+
+msgid "No RGAA_Audit link is available at the moment. The widget continues to work in standalone mode."
+msgstr ""
+
+msgid "The a11y_widget_rgaa_audit_admin_url filter allows you to adapt this link if the companion application uses a different URL."
+msgstr ""
+
+msgid "These two settings control what can appear in the public widget."
+msgstr ""
+
+msgid "Show a Declaration entry in the widget"
+msgstr ""
+
+msgid "Related audit summary"
+msgstr ""
+
+msgid "This information is used for administrator monitoring and can reflect an RGAA_Audit report. The public widget does not display the full grid or correction notes."
+msgstr ""
+
+msgid "Audit or report URL"
+msgstr ""
+
+msgid "Link to the report, audit tool or verifiable summary."
+msgstr ""
+
+msgid "Rate indicated"
+msgstr ""
+
+msgid "Optional percentage, only if it comes from the report."
+msgstr ""
+
+msgid "Directed by"
+msgstr ""
+
+msgid "Audited scope"
+msgstr ""
+
+msgid "Internal follow-up notes"
+msgstr ""
+
+msgid "Notes for administration. They are not displayed in the public widget."
+msgstr ""
+
+msgid "Save audit trail"
+msgstr ""
+
+msgid "This page presents the creators and the framework of the MOBLS project. It is deliberately separated from the public panel and audit screens."
+msgstr ""
+
+msgid "Creators of the application"
+msgstr ""
+
+msgid "Project framework"
+msgstr ""
+
+msgid "Project Name"
+msgstr ""
+
+msgid "MOBLS"
+msgstr ""
+
+msgid "Organization"
+msgstr ""
+
+msgid "South Brittany University"
+msgstr ""
+
+msgid "Supervising professor"
+msgstr ""
+
+msgid "Jérôme Le Gousse"
+msgstr ""
+
+msgid "AI used"
+msgstr ""
+
+msgid "ChatGPT, Gemini, Mistral, Claude, Copilot"
+msgstr ""
+
+msgid "Perimeter reminder"
+msgstr ""
+
+msgid "Credits identify the people who created the application. They do not constitute a declaration of RGAA/WCAG conformity and do not modify the settings of the widget."
+msgstr ""
+
+msgid "Back to Audit and monitoring"
+msgstr ""
+
+#. translators: %d: feedback post ID
+#, php-format
+msgid "Return details #%d"
+msgstr ""
+
+msgid "Internal tracking view. This feedback can help prioritize human verification, but it does not automatically become an RGAA anomaly."
+msgstr ""
+
+msgid "Back to list"
+msgstr ""
+
+msgid "Date"
+msgstr ""
+
+msgid "Status"
+msgstr ""
+
+msgid "Help received"
+msgstr ""
+
+msgid "Affected page"
+msgstr ""
+
+msgid "Active profile"
+msgstr ""
+
+msgid "None"
+msgstr ""
+
+msgid "Active functions"
+msgstr ""
+
+msgid "No features"
+msgstr ""
+
+msgid "User comment"
+msgstr ""
+
+msgid "No comment."
+msgstr ""
+
+msgid "Processing status"
+msgstr ""
+
+msgid "Update status"
+msgstr ""
+
+msgid "Internal note"
+msgstr ""
+
+msgid "Private note for human tracking. It is never displayed in the public widget."
+msgstr ""
+
+msgid "Save note"
+msgstr ""
+
+msgid "RGAA_Audit reconciliation"
+msgstr ""
+
+msgid "Open RGAA_Audit only if this return must be qualified manually in an audit process. No anomaly is created automatically."
+msgstr ""
+
+msgid "RGAA_Audit is not detected or its link is hidden."
+msgstr ""
+
+msgid "Return status updated."
+msgstr ""
+
+msgid "Internal note recorded."
+msgstr ""
+
+msgid "Return deleted."
+msgstr ""
+
+msgid "Return not found."
+msgstr ""
+
+msgid "The retention period is unlimited: no purge by seniority has been carried out."
+msgstr ""
+
+#. translators: %d is the number of selected feedback entries archived.
+#, php-format
+msgid "%d return archived."
+msgid_plural "%d returns archived."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d is the number of archived feedback entries deleted.
+#, php-format
+msgid "%d archived return deleted."
+msgid_plural "%d archived returns deleted."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d is the number of expired feedback entries deleted.
+#, php-format
+msgid "%d expired return removed."
+msgid_plural "%d expired returns removed."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Selected returns archived."
+msgstr ""
+
+msgid "Archived returns deleted."
+msgstr ""
+
+msgid "Expired returns removed."
+msgstr ""
+
+msgid "This page lists the returns sent from the widget. It is used for human monitoring of needs, not to produce an automatic diagnosis."
+msgstr ""
+
+#. translators: %d is the number of selected feedback entries that could not be archived.
+#, php-format
+msgid "%d selected return was ignored because it is no longer available."
+msgid_plural "%d selected returns were ignored because they are no longer available."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "The requested return cannot be found or is no longer available."
+msgstr ""
+
+msgid "Collection"
+msgstr ""
+
+msgid "State :"
+msgstr ""
+
+msgid "activated"
+msgstr ""
+
+msgid "disabled"
+msgstr ""
+
+msgid "When collection is disabled, the Feedback card does not appear in the public widget."
+msgstr ""
+
+msgid "Change collection setting"
+msgstr ""
+
+msgid "Export filter to CSV"
+msgstr ""
+
+msgid "Export to CSV"
+msgstr ""
+
+msgid "Filter returns by status"
+msgstr ""
+
+msgid "Search returns"
+msgstr ""
+
+msgid "Search"
+msgstr ""
+
+msgid "Clear search"
+msgstr ""
+
+msgid "Conservation :"
+msgstr ""
+
+#. translators: %s: next scheduled purge date
+#, php-format
+msgid "Scheduled daily automatic purge. Next pass: %s."
+msgstr ""
+
+msgid "Automatic purge not scheduled at this time. It will be recreated the next time the plugin is loaded."
+msgstr ""
+
+msgid "Permanently delete all archived returns?"
+msgstr ""
+
+msgid "Delete archived returns"
+msgstr ""
+
+msgid "Permanently delete returns older than the chosen retention period?"
+msgstr ""
+
+msgid "Delete expired returns"
+msgstr ""
+
+#. translators: %s is the active feedback status filter label.
+#, php-format
+msgid "Latest returns: %s"
+msgstr ""
+
+#. translators: %s is the active feedback status filter label.
+msgid "Latest returns"
+msgstr ""
+
+#. translators: %d: number of feedback entries matching the active filters.
+#, php-format
+msgid "%d return found."
+msgid_plural "%d returns found."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "No return matches this search."
+msgstr ""
+
+msgid "No returns to process for this filter."
+msgstr ""
+
+msgid "No returns received yet."
+msgstr ""
+
+msgid "Returns sent from the widget will appear here with their status, the page concerned and the active settings."
+msgstr ""
+
+msgid "Configure collection"
+msgstr ""
+
+msgid "Selected returns"
+msgstr ""
+
+msgid "Archive"
+msgstr ""
+
+msgid "Apply"
+msgstr ""
+
+msgid "Latest user feedback received from the widget"
+msgstr ""
+
+msgid "Select all returns on this page"
+msgstr ""
+
+msgid "Page"
+msgstr ""
+
+msgid "Comment"
+msgstr ""
+
+msgid "Context"
+msgstr ""
+
+msgid "Actions"
+msgstr ""
+
+msgid "Select"
+msgstr ""
+
+#. translators: %d: feedback post ID.
+#, php-format
+msgid "Select return #%d"
+msgstr ""
+
+msgid "No comment"
+msgstr ""
+
+#. translators: %s is the public profile slug reported by the widget.
+#, php-format
+msgid "Profile: %s"
+msgstr ""
+
+#. translators: %s is the public profile slug reported by the widget.
+msgid "Profile: none"
+msgstr ""
+
+#. translators: %s is the comma-separated list of active feature slugs reported by the widget.
+#, php-format
+msgid "Functions: %s"
+msgstr ""
+
+#. translators: %s is the comma-separated list of active feature slugs reported by the widget.
+msgid "Functions: none"
+msgstr ""
+
+msgid "Internal note: yes"
+msgstr ""
+
+msgid "See details"
+msgstr ""
+
+msgid "Change return status"
+msgstr ""
+
+msgid "To update"
+msgstr ""
+
+msgid "Delete this return permanently?"
+msgstr ""
+
+msgid "DELETE"
+msgstr ""
+
+msgid "Feedback pagination"
+msgstr ""
+
+msgid "Previous"
+msgstr ""
+
+msgid "Next"
+msgstr ""
+
+msgid "Perimeter Assistant"
+msgstr ""
+
+msgid "You do not have the necessary authorization."
+msgstr ""
+
+msgid "Choose a published page, then visually select a scope or exemption. No content is modified."
+msgstr ""
+
+msgid "Search published pages and posts"
+msgstr ""
+
+msgid "Page to preview"
+msgstr ""
+
+msgid "Select a published page or article"
+msgstr ""
+
+msgid "Previous results"
+msgstr ""
+
+msgid "Next results"
+msgstr ""
+
+msgid "Open preview"
+msgstr ""
+
+msgid "Prepared rules"
+msgstr ""
+
+msgid "Rule type"
+msgstr ""
+
+msgid "Perimeter"
+msgstr ""
+
+msgid "Exemption"
+msgstr ""
+
+msgid "Entire site"
+msgstr ""
+
+msgid "Home page"
+msgstr ""
+
+#. translators: %d is the selected published post or page ID.
+#, php-format
+msgid "This post (#%d)"
+msgstr ""
+
+msgid "Save"
+msgstr ""
+
+msgid "Undo last change"
+msgstr ""
+
+msgid "Reset"
+msgstr ""
+
+msgid "Page preview"
+msgstr ""
+
+msgid "Visual perimeter selection"
+msgstr ""
+
+msgid "Choose a post to get started."
+msgstr ""
+
+msgid "Color distinction aids"
+msgstr ""
+
+msgid "Options for distinguishing colors"
+msgstr ""
+
+msgid "These visual preferences may help distinguish certain colors. They do not provide a diagnosis or restore normal color vision."
+msgstr ""
+
+msgid "Effect intensity"
+msgstr ""
+
+msgid "Contrast"
+msgstr ""
+
+msgid "Brightness"
+msgstr ""
+
+msgid "Text size"
+msgstr ""
+
+msgid "Weak"
+msgstr ""
+
+msgid "Normal sensitivity"
+msgstr ""
+
+msgid "High"
+msgstr ""
+
+msgid "Light"
+msgstr ""
+
+msgid "Moderate"
+msgstr ""
+
+msgid "Forte"
+msgstr ""
+
+msgid "Red-green aid — deutan, strong"
+msgstr ""
+
+msgid "Activate strong deutan red-green aid"
+msgstr ""
+
+msgid "Red-green aid — protan, strong"
+msgstr ""
+
+msgid "Activate strong protan red-green aid"
+msgstr ""
+
+msgid "Red-green aid — deutan, moderate"
+msgstr ""
+
+msgid "Activate moderate deutan red-green aid"
+msgstr ""
+
+msgid "Red-green aid — protan, moderate"
+msgstr ""
+
+msgid "Activate moderate protan red-green aid"
+msgstr ""
+
+msgid "Blue-yellow aid — strong"
+msgstr ""
+
+msgid "Activate strong blue-yellow aid"
+msgstr ""
+
+msgid "Blue-yellow aid — moderate"
+msgstr ""
+
+msgid "Activate moderate blue-yellow aid"
+msgstr ""
+
+msgid "Grayscale comfort"
+msgstr ""
+
+msgid "Activate grayscale comfort"
+msgstr ""
+
+msgid "Visual comfort and light sensitivity"
+msgstr ""
+
+msgid "Configure visual comfort settings for light sensitivity"
+msgstr ""
+
+msgid "Visual comfort theme"
+msgstr ""
+
+msgid "Attenuated standard"
+msgstr ""
+
+msgid "Neutral tones"
+msgstr ""
+
+msgid "Warm amber tint"
+msgstr ""
+
+msgid "Use Standard Attenuated Rendering"
+msgstr ""
+
+msgid "Switch to soft grayscale"
+msgstr ""
+
+msgid "Apply a warm amber tint"
+msgstr ""
+
+msgid "Warm tint intensity"
+msgstr ""
+
+msgid "%"
+msgstr ""
+
+msgid "Reduce the intensity"
+msgstr ""
+
+msgid "Increase the intensity"
+msgstr ""
+
+msgid "Remove repeating patterns"
+msgstr ""
+
+msgid "Increased spacing"
+msgstr ""
+
+msgid "Quick settings"
+msgstr ""
+
+msgid "Soft comfort"
+msgstr ""
+
+msgid "Focus mode"
+msgstr ""
+
+msgid "Enhanced attenuation"
+msgstr ""
+
+msgid "Very attenuated mode"
+msgstr ""
+
+msgid "Reset visual comfort"
+msgstr ""
+
+msgid "Reset all visual comfort options"
+msgstr ""
+
+msgid "Notification of visual comfort settings"
+msgstr ""
+
+msgid "Brightness Modes"
+msgstr ""
+
+msgid "Configure brightness options"
+msgstr ""
+
+msgid "Display mode"
+msgstr ""
+
+msgid "Normal"
+msgstr ""
+
+msgid "Return to normal mode"
+msgstr ""
+
+msgid "Night mode"
+msgstr ""
+
+msgid "Activate night mode"
+msgstr ""
+
+msgid "Warm tint"
+msgstr ""
+
+msgid "Apply a warm display tint"
+msgstr ""
+
+msgid "Contrast +"
+msgstr ""
+
+msgid "Enable high contrast mode"
+msgstr ""
+
+msgid "Contrast -"
+msgstr ""
+
+msgid "Enable reduced contrast mode"
+msgstr ""
+
+msgid "Grayscale"
+msgstr ""
+
+msgid "Enable grayscale mode"
+msgstr ""
+
+msgid "Advanced settings"
+msgstr ""
+
+msgid "Reduce contrast"
+msgstr ""
+
+msgid "Increase the contrast"
+msgstr ""
+
+msgid "Reduce brightness"
+msgstr ""
+
+msgid "Increase brightness"
+msgstr ""
+
+msgid "Saturation"
+msgstr ""
+
+msgid "Decrease saturation"
+msgstr ""
+
+msgid "Increase saturation"
+msgstr ""
+
+msgid "Reset brightness settings"
+msgstr ""
+
+msgid "Reading guide"
+msgstr ""
+
+msgid "Enable reading guide"
+msgstr ""
+
+msgid "Reading rule"
+msgstr ""
+
+msgid "Rule style"
+msgstr ""
+
+msgid "Rod"
+msgstr ""
+
+msgid "Focus"
+msgstr ""
+
+msgid "Shadow"
+msgstr ""
+
+msgid "Underlining"
+msgstr ""
+
+msgid "Customizing the rule"
+msgstr ""
+
+msgid "Color"
+msgstr ""
+
+msgid "Opacity"
+msgstr ""
+
+msgid "Size"
+msgstr ""
+
+msgid "Automatic summary"
+msgstr ""
+
+msgid "Close summary"
+msgstr ""
+
+msgid "Activate summary"
+msgstr ""
+
+msgid "Summary"
+msgstr ""
+
+msgid "Syllabic separation"
+msgstr ""
+
+msgid "Enable syllabic separation"
+msgstr ""
+
+msgid "Ex. article p, article li"
+msgstr ""
+
+msgid "Enable focus mode"
+msgstr ""
+
+msgid "Spacing, patterns and text styles as a customizable starting point."
+msgstr ""
+
+msgid "Configure reading layout and highlighting"
+msgstr ""
+
+msgid "Characters to highlight (up to 4, including spaces)"
+msgstr ""
+
+msgid "Enter up to four characters, including spaces"
+msgstr ""
+
+msgid "Highlight color"
+msgstr ""
+
+msgid "Take accents into account"
+msgstr ""
+
+msgid "Choose a pattern or enter up to four characters to start highlighting."
+msgstr ""
+
+msgid "Presets are editable starting points, not diagnoses or recommendations."
+msgstr ""
+
+msgid "Soft airy"
+msgstr ""
+
+msgid "Strong airy"
+msgstr ""
+
+msgid "Calm contrast"
+msgstr ""
+
+msgid "Text spacing reference"
+msgstr ""
+
+msgid "Reading layout"
+msgstr ""
+
+msgid "Edit each value directly or use the slider. The spacing reference uses 1.5 line height, 2 paragraph spacing, 0.12 letter spacing, and 0.16 word spacing."
+msgstr ""
+
+msgid "Highlight Patterns"
+msgstr ""
+
+msgid "Highlighting avoids code, form controls, and editable content."
+msgstr ""
+
+msgid "Graphemes"
+msgstr ""
+
+msgid "Confusions"
+msgstr ""
+
+msgid "Morphemes"
+msgstr ""
+
+msgid "Text font"
+msgstr ""
+
+msgid "Site font"
+msgstr ""
+
+msgid "Arial"
+msgstr ""
+
+msgid "Verdana"
+msgstr ""
+
+msgid "Trebuchet MS"
+msgstr ""
+
+msgid "Comic Sans MS"
+msgstr ""
+
+msgid "OpenDyslexic"
+msgstr ""
+
+msgid "OpenDyslexic Alta"
+msgstr ""
+
+msgid "Luciole"
+msgstr ""
+
+msgid "Atkinson Hyperlegible"
+msgstr ""
+
+msgid "Inconstant"
+msgstr ""
+
+msgid "Accessible DfA"
+msgstr ""
+
+msgid "Line spacing"
+msgstr ""
+
+msgid "Text spacing"
+msgstr ""
+
+msgid "Letters"
+msgstr ""
+
+msgid "Words"
+msgstr ""
+
+msgid "Paragraphs"
+msgstr ""
+
+msgid "Line length"
+msgstr ""
+
+msgid "Align text to the left"
+msgstr ""
+
+msgid "Remove visual patterns"
+msgstr ""
+
+msgid "Text Styles"
+msgstr ""
+
+msgid "These display preferences do not remove emphasis or strong importance from the source content."
+msgstr ""
+
+msgid "Display italic text upright"
+msgstr ""
+
+msgid "Display bold text at regular weight"
+msgstr ""
+
+msgid "Reset text settings"
+msgstr ""
+
+msgid "Buttons"
+msgstr ""
+
+msgid "Configure button appearance"
+msgstr ""
+
+msgid "Button size"
+msgstr ""
+
+msgid "Button colors"
+msgstr ""
+
+msgid "Previous theme"
+msgstr ""
+
+msgid "Next theme"
+msgstr ""
+
+msgid "Reset buttons"
+msgstr ""
+
+msgid "Standard"
+msgstr ""
+
+msgid "Gray"
+msgstr ""
+
+msgid "Dark"
+msgstr ""
+
+msgid "Clear"
+msgstr ""
+
+msgid "Cursor"
+msgstr ""
+
+msgid "Configure custom cursor"
+msgstr ""
+
+msgid "Cursor size"
+msgstr ""
+
+msgid "Cursor color"
+msgstr ""
+
+msgid "Black cursor"
+msgstr ""
+
+msgid "White cursor"
+msgstr ""
+
+msgid "Movement and flashes"
+msgstr ""
+
+msgid "Reduces some page motion and autoplay. Experimental brightness monitoring may miss visual triggers."
+msgstr ""
+
+msgid "Enable reduction of visual triggers"
+msgstr ""
+
+msgid "Provides optional motion and media reductions. Experimental brightness monitoring may miss flashes and is not a medical device or safety guarantee."
+msgstr ""
+
+msgid "Stop animations"
+msgstr ""
+
+msgid "Sets CSS animation and transition durations to 0s in the page scope."
+msgstr ""
+
+msgid "Freeze animated GIFs"
+msgstr ""
+
+msgid "Captures the first frame of GIFs and blocks dynamically added ones."
+msgstr ""
+
+msgid "Block video autoplay"
+msgstr ""
+
+msgid "Pauses detected HTML videos and changes autoplay parameters in detected YouTube or Vimeo frames."
+msgstr ""
+
+msgid "Remove parallax effects"
+msgstr ""
+
+msgid "Neutralizes common parallax markers, 3D transformations and fixed backgrounds in the page scope."
+msgstr ""
+
+msgid "Reduce page motion"
+msgstr ""
+
+msgid "Reduces page animations and transitions and disables animated scrolling."
+msgstr ""
+
+msgid "Dim sudden visual changes (experimental)"
+msgstr ""
+
+msgid "Monitors changes in average page brightness and may display an alert. It cannot guarantee detection or prevent exposure."
+msgstr ""
+
+msgid "Activate all reductions"
+msgstr ""
+
+msgid "Immediately enable all visual trigger reductions"
+msgstr ""
+
+msgid "Activate all reductions? This will reduce animations, GIFs, videos, parallax effects and page motion, and enable experimental brightness monitoring."
+msgstr ""
+
+msgid "Reset discounts"
+msgstr ""
+
+msgid "Reset visual trigger reductions"
+msgstr ""
+
+msgid "Visual trigger reductions reset."
+msgstr ""
+
+msgid "Notifications of visual trigger reductions"
+msgstr ""
+
+msgid "Animated GIF disabled"
+msgstr ""
+
+msgid "An animated GIF has been hidden to limit potential light triggers."
+msgstr ""
+
+msgid "Sudden visual change detected"
+msgstr ""
+
+msgid "MOBLS detected a rapid change in average page brightness. This alert is experimental and may miss visual triggers."
+msgstr ""
+
+msgid "Close alert"
+msgstr ""
+
+msgid "Contracted Braille (visual demo)"
+msgstr ""
+
+msgid "Activate the contracted visual Braille demonstration"
+msgstr ""
+
+msgid "Selected text"
+msgstr ""
+
+msgid "No selection"
+msgstr ""
+
+msgid "Select text on the page."
+msgstr ""
+
+msgid "No text is selected at the moment."
+msgstr ""
+
+msgid "Only the first 600 characters of the selection have been translated."
+msgstr ""
+
+msgid "Result"
+msgstr ""
+
+msgid "No results"
+msgstr ""
+
+msgid "Visual transcription in contracted braille"
+msgstr ""
+
+msgid "Announcement of the visual contracted braille result"
+msgstr ""
+
+msgid "Visual transcription contracted braille:"
+msgstr ""
+
+msgid "Contracted braille transcription erased."
+msgstr ""
+
+msgid "MOBLS Braille Viewer"
+msgstr ""
+
+msgid "Visual example of contracted braille viewer"
+msgstr ""
+
+msgid "MOBLS Show Braille viewer on startup"
+msgstr ""
+
+msgid "Mode displayed"
+msgstr ""
+
+msgid "Contracted braille"
+msgstr ""
+
+msgid "Show Braille viewer on startup"
+msgstr ""
+
+msgid "Tracking the selection to a cell"
+msgstr ""
+
+msgid "Copy braille transcription"
+msgstr ""
+
+msgid "Braille transcription copied."
+msgstr ""
+
+msgid "Enlarge braille dots"
+msgstr ""
+
+msgid "Reduce braille dots"
+msgstr ""
+
+msgid "Detach the Braille Viewer"
+msgstr ""
+
+msgid "Close Detached Braille Viewer"
+msgstr ""
+
+msgid "Copy"
+msgstr ""
+
+msgid "Enlarge"
+msgstr ""
+
+msgid "Reduce"
+msgstr ""
+
+msgid "Detach"
+msgstr ""
+
+msgid "Uncontracted Braille"
+msgstr ""
+
+msgid "Braille Details"
+msgstr ""
+
+msgid "Uncontracted Braille (visual demo)"
+msgstr ""
+
+msgid "Activate the uncontracted visual Braille demonstration"
+msgstr ""
+
+msgid "Visual transcription in uncontracted braille"
+msgstr ""
+
+msgid "Announcement of the visual uncontracted braille result"
+msgstr ""
+
+msgid "Visual transcription of uncontracted braille:"
+msgstr ""
+
+msgid "Uncontracted braille transcription erased."
+msgstr ""
+
+msgid "Visual example of uncontracted braille viewer"
+msgstr ""
+
+msgid "Audio playback"
+msgstr ""
+
+msgid "Comfort reading: does not replace a screen reader."
+msgstr ""
+
+msgid "Enable comfort reading aloud"
+msgstr ""
+
+msgid "Comfort reading to listen to selected text or the main content of the page. Not a replacement for a screen reader."
+msgstr ""
+
+msgid "Reading mode"
+msgstr ""
+
+msgid "“Selection” reads only the highlighted text. “Full Page” reads all main content."
+msgstr ""
+
+msgid "Selection"
+msgstr ""
+
+msgid "Full page"
+msgstr ""
+
+msgid "Controls"
+msgstr ""
+
+msgid "Read"
+msgstr ""
+
+msgid "Pause"
+msgstr ""
+
+msgid "Resume"
+msgstr ""
+
+msgid "Stop"
+msgstr ""
+
+msgid "Ready to read"
+msgstr ""
+
+msgid "Select some text then press “Read”."
+msgstr ""
+
+msgid "Ready to read the whole page."
+msgstr ""
+
+msgid "Now reading…"
+msgstr ""
+
+msgid "Paused playback"
+msgstr ""
+
+msgid "Playback stopped"
+msgstr ""
+
+msgid "Reading finished"
+msgstr ""
+
+msgid "Reading error"
+msgstr ""
+
+msgid "Volume"
+msgstr ""
+
+msgid "Decrease the volume"
+msgstr ""
+
+msgid "Increase volume"
+msgstr ""
+
+msgid "Reading speed"
+msgstr ""
+
+msgid "Normal (1×)"
+msgstr ""
+
+msgid "0.5x = slow • 1x = normal • 2x = fast"
+msgstr ""
+
+msgid "Decrease reading speed"
+msgstr ""
+
+msgid "Increase reading speed"
+msgstr ""
+
+msgid "Voice"
+msgstr ""
+
+msgid "Voices depend on the browser and system. A remote voice may send the text to an external speech service."
+msgstr ""
+
+msgid "Navigator voice (auto)"
+msgstr ""
+
+msgid "Loading voices…"
+msgstr ""
+
+msgid "local voice"
+msgstr ""
+
+msgid "remote voice"
+msgstr ""
+
+msgid "No text to read at the moment."
+msgstr ""
+
+msgid "The browser or system blocked speech playback."
+msgstr ""
+
+msgid "Audio output is unavailable or busy."
+msgstr ""
+
+msgid "The voice service could not be reached."
+msgstr ""
+
+msgid "The selected voice is no longer available."
+msgstr ""
+
+msgid "No voice is available for this language."
+msgstr ""
+
+msgid "The text is too long for this voice."
+msgstr ""
+
+msgid "The current word is highlighted when timing is available; otherwise the current phrase is shown."
+msgstr ""
+
+msgid "Visual tracking is not available in this browser."
+msgstr ""
+
+msgid "Text-to-speech is not available on this browser."
+msgstr ""
+
+msgid "Audio playback enabled"
+msgstr ""
+
+msgid "Audio playback disabled"
+msgstr ""
+
+msgid "Reading started"
+msgstr ""
+
+msgid "Resume playback"
+msgstr ""
+
+msgid "Voice changed"
+msgstr ""
+
+msgid "Audio playback controls"
+msgstr ""
+
+msgid "Not rated"
+msgstr ""
+
+msgid "Starting points"
+msgstr ""
+
+msgid "Choose a quick profile, then adjust the settings one by one."
+msgstr ""
+
+msgid "Choose a settings profile"
+msgstr ""
+
+msgid "Choose a starting point, then adjust the settings one by one. A profile does not replace a user choice or a diagnosis."
+msgstr ""
+
+msgid "Applied profile"
+msgstr ""
+
+msgid "Partially active profile"
+msgstr ""
+
+msgid "Partial"
+msgstr ""
+
+msgid "Deactivate this profile"
+msgstr ""
+
+msgid "Applied profile."
+msgstr ""
+
+msgid "Profile disabled."
+msgstr ""
+
+msgid "Last profile applied"
+msgstr ""
+
+msgid "Settings profile notifications"
+msgstr ""
+
+msgid "See system suggestions"
+msgstr ""
+
+msgid "Preferences already supported"
+msgstr ""
+
+msgid "Applicable suggestions"
+msgstr ""
+
+msgid "Forced contrast mode is already respected without adding a filter."
+msgstr ""
+
+msgid "The system prefers a dark interface. No page filters are applied automatically."
+msgstr ""
+
+msgid "The system prefers a clear interface. No page filters are applied automatically."
+msgstr ""
+
+msgid "The system does not indicate any theme preferences."
+msgstr ""
+
+msgid "Theme preference is not available in this browser."
+msgstr ""
+
+msgid "The system prefers reduced contrast. The suggestion below can apply it."
+msgstr ""
+
+msgid "The system uses a custom contrast, retained without additional filters."
+msgstr ""
+
+msgid "Reduce animations and page movements."
+msgstr ""
+
+msgid "Increase contrast if no manual visual adjustment is active."
+msgstr ""
+
+msgid "Reduce contrast if no manual visual adjustment is active."
+msgstr ""
+
+msgid "Apply these suggestions"
+msgstr ""
+
+msgid "System suggestions have been applied. You can still adjust each setting."
+msgstr ""
+
+msgid "The suggestions could not be implemented. Previous settings have been restored."
+msgstr ""
+
+msgid "User feedback entry"
+msgstr ""
+
+msgid "Send feedback to the site team when collection is enabled."
+msgstr ""
+
+msgid "Give feedback on widget settings"
+msgstr ""
+
+msgid "This feedback is transmitted to the WordPress administration of the site to help the team improve the module."
+msgstr ""
+
+msgid "Does the setting help you?"
+msgstr ""
+
+msgid "Partially"
+msgstr ""
+
+msgid "Ex. the contrast helps, but the images remain annoying."
+msgstr ""
+
+msgid "Send"
+msgstr ""
+
+msgid "To erase"
+msgstr ""
+
+msgid "Sending the return…"
+msgstr ""
+
+msgid "Thank you, your feedback has been sent."
+msgstr ""
+
+msgid "Return cleared."
+msgstr ""
+
+msgid "Unable to send the return at the moment."
+msgstr ""
+
+msgid "Choose a response before sending."
+msgstr ""
+
+msgid "Confirm the return has been sent before continuing."
+msgstr ""
+
+msgid "I agree to send this feedback to the site team."
+msgstr ""
+
+msgid "The return is stored on the WordPress side with the page concerned and the active settings, without an IP address recorded by this module."
+msgstr ""
+
+msgid "User feedback notifications"
+msgstr ""
+
+msgid "Centers text and offers a local reveal control for each hidden visual without changing the source content."
+msgstr ""
+
+msgid "Enable text-only mode"
+msgstr ""
+
+msgid "Show hidden visual: {label}"
+msgstr ""
+
+msgid "Hide visual again: {label}"
+msgstr ""
+
+msgid "A visual is hidden in this reading view."
+msgstr ""
+
+msgid "visual content"
+msgstr ""
+
+msgid "Displays titles and page markers to quickly understand the organization of content."
+msgstr ""
+
+msgid "Show page structure"
+msgstr ""
+
+msgid "This view lists the titles and marks detected on the page. It helps with orientation, without replacing an HTML structure check."
+msgstr ""
+
+msgid "Securities"
+msgstr ""
+
+msgid "Landmarks"
+msgstr ""
+
+msgid "Refresh"
+msgstr ""
+
+msgid "Go"
+msgstr ""
+
+msgid "No titles detected in page content."
+msgstr ""
+
+msgid "No major markers detected on the page."
+msgstr ""
+
+msgid "Structure summary"
+msgstr ""
+
+msgid "Level"
+msgstr ""
+
+msgid "Page structure notifications"
+msgstr ""
+
+msgid "Temporarily hides non-interactive images and videos, with a local reveal control for every hidden visual."
+msgstr ""
+
+msgid "Hide page images"
+msgstr ""
+
+msgid "Explains common terms and abbreviations on the page, without external service."
+msgstr ""
+
+msgid "Open dictionary and glossary"
+msgstr ""
+
+msgid "The glossary uses built-in definitions and abbreviations or definitions found on the page. No external request is sent."
+msgstr ""
+
+msgid "Term to search"
+msgstr ""
+
+msgid "Ex. RGAA, ARIA, focus…"
+msgstr ""
+
+msgid "Use selection"
+msgstr ""
+
+msgid "Integrated glossary"
+msgstr ""
+
+msgid "Terms found on the page"
+msgstr ""
+
+msgid "No matching terms yet."
+msgstr ""
+
+msgid "Select a word on the page, then try again."
+msgstr ""
+
+msgid "Glossary results updated."
+msgstr ""
+
+msgid "Dictionary and glossary notifications"
+msgstr ""
+
+msgid "RGAA"
+msgstr ""
+
+msgid "general accessibility improvement framework"
+msgstr ""
+
+msgid "French framework which describes how to check the digital accessibility of a site or service."
+msgstr ""
+
+msgid "WCAG"
+msgstr ""
+
+msgid "web content accessibility guidelines"
+msgstr ""
+
+msgid "W3C international rules which serve as the basis for numerous standards, including the RGAA."
+msgstr ""
+
+msgid "ARIA"
+msgstr ""
+
+msgid "wai aria"
+msgstr ""
+
+msgid "aria role"
+msgstr ""
+
+msgid "Attributes that complement HTML semantics when a custom component needs them."
+msgstr ""
+
+msgid "Screen reader"
+msgstr ""
+
+msgid "screen reader"
+msgstr ""
+
+msgid "Assistive technology that renders structure, roles, states and content."
+msgstr ""
+
+msgid "keyboard focus"
+msgstr ""
+
+msgid "Active keyboard location on the page, visible and moved in a consistent order."
+msgstr ""
+
+msgid "Landmark"
+msgstr ""
+
+msgid "landmark"
+msgstr ""
+
+msgid "region"
+msgstr ""
+
+msgid "Structuring area of ​​the page, for example navigation, main content or footer."
+msgstr ""
+
+msgid "Alternative text"
+msgstr ""
+
+msgid "alt"
+msgstr ""
+
+msgid "textual alternative"
+msgstr ""
+
+msgid "Text that replaces an image when it cannot be viewed or loaded."
+msgstr ""
+
+msgid "contrast ratio"
+msgstr ""
+
+msgid "Difference in brightness between text and its background."
+msgstr ""
+
+msgid "TTS"
+msgstr ""
+
+msgid "text to speech"
+msgstr ""
+
+msgid "speech synthesis"
+msgstr ""
+
+msgid "audio playback"
+msgstr ""
+
+msgid "Comfortable voice reading that does not replace a screen reader."
+msgstr ""
+
+msgid "Braille Unicode"
+msgstr ""
+
+msgid "visual braille"
+msgstr ""
+
+msgid "Braille characters displayed visually, without controlling a hardware braille display."
+msgstr ""
+
+msgid "Local storage"
+msgstr ""
+
+msgid "localStorage"
+msgstr ""
+
+msgid "Browser storage retaining preferences on this device."
+msgstr ""
+
+msgid "Visual trigger"
+msgstr ""
+
+msgid "flash"
+msgstr ""
+
+msgid "animation"
+msgstr ""
+
+msgid "Potentially distracting visual effect, such as flashing or rapid movement."
+msgstr ""
+
+msgid "Emphasizes the main reading surface without fading navigation, forms, status messages, tables or controls."
+msgstr ""
+
+msgid "Enable visual distraction reduction"
+msgstr ""
+
+msgid "View the published statement and an administrator summary, without an audit grid in the widget."
+msgstr ""
+
+msgid "Consult the site accessibility declaration"
+msgstr ""
+
+msgid "This card gives access to the public declaration. Detailed monitoring of the audit remains in the site administration."
+msgstr ""
+
+msgid "The accessibility statement is not yet configured for this site."
+msgstr ""
+
+msgid "The information displayed here is declarative and should be verified in the official declaration."
+msgstr ""
+
+msgid "Notes"
+msgstr ""
+
+msgid "Open declaration"
+msgstr ""
+
+msgid "Open audit"
+msgstr ""
+
+msgid "Display the names of the creators of the MOBLS module."
+msgstr ""
+
+msgid "Consult the creators of the application"
+msgstr ""
+
+msgid "This module was designed and produced as part of the MOBLS project."
+msgstr ""
+
+msgid "Night modes, warm tint, contrast, grayscale and fine adjustments."
+msgstr ""
+
+msgid "Reading rule, automatic summary, syllabic separation and focus mode."
+msgstr ""
+
+msgid "Customizable font, spacing, patterns, pattern removal and highlighting."
+msgstr ""
+
+msgid "Demonstration in Braille Unicode characters. Does not drive a hardware braille display."
+msgstr ""
+
+msgid "Quick Profiles"
+msgstr ""
+
+msgid "Returns and information"
+msgstr ""
+
+#. translators: %s is the public label of a widget feature.
+#, php-format
+msgid "Enable %s"
+msgstr ""
+
+msgid "Amandine Bouteloup"
+msgstr ""
+
+msgid "Marie Le Bout"
+msgstr ""
+
+msgid "Noémie Masclef"
+msgstr ""
+
+msgid "Miranda Oger"
+msgstr ""
+
+msgid "Gaëlle Sing Ling"
+msgstr ""
+
+msgid "Audit in progress"
+msgstr ""
+
+msgid "Fully compliant"
+msgstr ""
+
+msgid "Partially compliant"
+msgstr ""
+
+msgid "Non-compliant"
+msgstr ""
+
+msgid "30 days"
+msgstr ""
+
+msgid "90 days"
+msgstr ""
+
+msgid "180 days"
+msgstr ""
+
+msgid "Unlimited"
+msgstr ""
+
+msgid "New"
+msgstr ""
+
+msgid "Seen"
+msgstr ""
+
+msgid "To be treated"
+msgstr ""
+
+msgid "Treaty"
+msgstr ""
+
+msgid "Returns collection is not enabled for this site."
+msgstr ""
+
+msgid "The session has expired. Reload the page then try again."
+msgstr ""
+
+msgid "Wait a few moments before sending another return."
+msgstr ""
+
+#. translators: %s: feedback date
+#, php-format
+msgid "Return widget - %s"
+msgstr ""
+
+msgid "Unable to register the return at the moment."
+msgstr ""
+
+msgid "Loading the panel…"
+msgstr ""
+
+msgid "The panel is ready."
+msgstr ""
+
+msgid "The panel could not be loaded. Reload the page then try again."
+msgstr ""
+
+msgid "No active settings"
+msgstr ""
+
+msgid "1 active setting"
+msgstr ""
+
+msgid "{count} active settings"
+msgstr ""
+
+msgid "1 active"
+msgstr ""
+
+msgid "{count} assets"
+msgstr ""
+
+msgid "Undo last change: {label}"
+msgstr ""
+
+msgid "No changes to undo"
+msgstr ""
+
+msgid "Enable"
+msgstr ""
+
+msgid "Settings"
+msgstr ""
+
+msgid "Add to favorites"
+msgstr ""
+
+msgid "Remove from favorites"
+msgstr ""
+
+msgid "The limit of {limit} favorites has been reached."
+msgstr ""
+
+msgid "{action}: {label}"
+msgstr ""
+
+msgid "To go up"
+msgstr ""
+
+msgid "To come down"
+msgstr ""
+
+msgid "{action} the favorite: {label}"
+msgstr ""
+
+msgid "{label} is already in first position"
+msgstr ""
+
+msgid "{label} is already in last position"
+msgstr ""
+
+msgid "Left"
+msgstr ""
+
+msgid "Right"
+msgstr ""
+
+msgid "The panel is placed on the left."
+msgstr ""
+
+msgid "The sign is placed on the right."
+msgstr ""
+
+#. translators: %d is the number of help sections matching the search.
+#, php-format
+msgid "%d topic found in help."
+msgstr ""
+
+#. translators: %d is the number of help sections matching the search.
+#, php-format
+msgid "%d topics found in help."
+msgstr ""
+
+msgid "No tutorial matches this search."
+msgstr ""
+
+msgid "Close"
+msgstr ""
+
+msgid "Visual example of braille viewer"
+msgstr ""
+
+msgid "title"
+msgstr ""
+
+msgid "securities"
+msgstr ""
+
+msgid "page landmark"
+msgstr ""
+
+msgid "landmarks"
+msgstr ""
+
+msgid "{label}: {headings_count} {headings_word}, ​​{landmarks_count} {landmarks_word}."
+msgstr ""
+
+msgid "{label} {level}"
+msgstr ""
+
+msgid "Blue-green"
+msgstr ""
+
+msgid "Blue"
+msgstr ""
+
+msgid "Orange"
+msgstr ""
+
+msgid "Red"
+msgstr ""
+
+msgid "Green"
+msgstr ""
+
+msgid "Current visual identity of the module."
+msgstr ""
+
+msgid "Neutral WordPress"
+msgstr ""
+
+msgid "Sober palette, close to modern WordPress administration."
+msgstr ""
+
+msgid "Custom"
+msgstr ""
+
+msgid "Uses the colors defined in the fields below."
+msgstr ""
+
+msgid "Full page (compatibility)"
+msgstr ""
+
+msgid "hand element"
+msgstr ""
+
+msgid "Region with main role"
+msgstr ""
+
+msgid "Main element or region with main role"
+msgstr ""
+
+msgid "The widget can save display preferences in the browser's local storage. These preferences remain on the device and browsing profile used and are not automatically sent to the site."
+msgstr ""
+
+msgid "If feedback collection is activated and a person confirms the sending, the site can keep their rating, their comment, the address of the page concerned, the active profile and the list of active settings. The plugin does not log the IP address itself, but the host or other site tools may log the request."
+msgstr ""
+
+msgid "The retention period for returns depends on the setting chosen by the administration. This text is a writing aid: the site operator must adapt it to its configuration, its other processing operations and its confidentiality policy."
+msgstr ""
+
+msgid "A11y Widget"
+msgstr ""
+
+msgid "Open the accessibility module"
+msgstr ""
+
+msgid "Move panel left"
+msgstr ""
+
+msgid "Move panel right"
+msgstr ""
+
+msgid "Accessibility and reading"
+msgstr ""
+
+msgid "Close panel"
+msgstr ""
+
+msgid "View displayed in the panel"
+msgstr ""
+
+msgid "Show options"
+msgstr ""
+
+msgid "Options"
+msgstr ""
+
+msgid "Show widget keyboard shortcuts"
+msgstr ""
+
+msgid "Close widget keyboard shortcuts"
+msgstr ""
+
+msgid "Keyboard shortcuts"
+msgstr ""
+
+msgid "Help, structure and panel placement"
+msgstr ""
+
+msgid "Open help and tutorials"
+msgstr ""
+
+msgid "Close help and tutorials"
+msgstr ""
+
+msgid "Help"
+msgstr ""
+
+msgid "Current mode: modal. When the panel is open, the background is isolated and the focus remains in the module."
+msgstr ""
+
+msgid "Current mode: interactive. When the panel is open, the background remains usable."
+msgstr ""
+
+msgid "Getting started"
+msgstr ""
+
+msgid "Understand the module in a few steps"
+msgstr ""
+
+msgid "This module is used to adapt the display, reading and certain interactions of the page according to the user's needs."
+msgstr ""
+
+msgid "Recommended route"
+msgstr ""
+
+msgid "Start by searching for a function or opening a category. Activate a setting, see its effect on the page, and then adjust it if necessary."
+msgstr ""
+
+msgid "Open the module with the floating button."
+msgstr ""
+
+msgid "Use the search to find a specific need: contrast, reading, cursor, movement, reading layout, etc."
+msgstr ""
+
+msgid "Activate one setting at a time to check its actual effect."
+msgstr ""
+
+msgid "Close the module: the settings remain active on the page."
+msgstr ""
+
+msgid "Use “Reset” to delete preferences saved by the widget."
+msgstr ""
+
+msgid "Panel navigation"
+msgstr ""
+
+msgid "The placement button allows you to display the panel on the left or right."
+msgstr ""
+
+msgid "The search box filters the available functions."
+msgstr ""
+
+msgid "The category tabs allow you to browse the main families of settings."
+msgstr ""
+
+msgid "The “Shortcuts” button opens an overlay window with the available keyboard combinations."
+msgstr ""
+
+msgid "Status of settings"
+msgstr ""
+
+msgid "The switches indicate active functions. Some modules also offer their own reset buttons to return to the section's standard setting."
+msgstr ""
+
+msgid "Visual settings change the browser's display, not the source content of the site."
+msgstr ""
+
+msgid "Reading and focus adjustments can help with comfort, but do not correct incorrect HTML structure."
+msgstr ""
+
+msgid "The effects may vary depending on the WordPress theme, browser and page content."
+msgstr ""
+
+msgid "Choose according to need"
+msgstr ""
+
+msgid "Direct the user to the correct settings"
+msgstr ""
+
+msgid "Categories are not diagnostics. They are used to find a useful setting more quickly in a reading or interaction situation."
+msgstr ""
+
+msgid "Frequent needs"
+msgstr ""
+
+msgid "I don't know what to choose"
+msgstr ""
+
+msgid "Start with a profile, then adjust the options one by one according to the actual result."
+msgstr ""
+
+msgid "I am looking for the accessibility status of the site"
+msgstr ""
+
+msgid "Open Accessibility Statement to view the official link, date and audit status provided."
+msgstr ""
+
+msgid "The text is difficult to follow"
+msgstr ""
+
+msgid "Try the reading guide, spacing, syllabic separation or reading layout settings."
+msgstr ""
+
+msgid "Page structure is not obvious"
+msgstr ""
+
+msgid "Use Page Structure to list titles, markers and quick access to content."
+msgstr ""
+
+msgid "A word or acronym blocks understanding"
+msgstr ""
+
+msgid "Open Help, then Glossary, to view the built-in definitions and abbreviations found on the page."
+msgstr ""
+
+msgid "The page is visually tiring"
+msgstr ""
+
+msgid "Try brightness, reduced contrast, a warm tint or visual comfort settings."
+msgstr ""
+
+msgid "The colors are confusing"
+msgstr ""
+
+msgid "Try color blindness filters, grayscale or more readable contrast."
+msgstr ""
+
+msgid "There is too much movement"
+msgstr ""
+
+msgid "Reduce page motion, GIFs, autoplay videos and common parallax effects. Experimental brightness monitoring may miss flashes."
+msgstr ""
+
+msgid "The buttons or slider are too discreet"
+msgstr ""
+
+msgid "Use engine settings to make buttons bigger, stronger, or customize the slider."
+msgstr ""
+
+msgid "Listen to a passage"
+msgstr ""
+
+msgid "Use Audio/Video to launch comfort reading on a selection or the main content of the page."
+msgstr ""
+
+msgid "Test without overpromising"
+msgstr ""
+
+msgid "Good practice is to try several settings and only keep those that really improve the situation. The widget does not decide for the user."
+msgstr ""
+
+msgid "Do not activate all the default settings: certain combinations may be annoying."
+msgstr ""
+
+msgid "Prefer a simple, understandable and reversible setting."
+msgstr ""
+
+msgid "Check the result with the keyboard, zoom and long content."
+msgstr ""
+
+msgid "Module Categories"
+msgstr ""
+
+msgid "What each category contains"
+msgstr ""
+
+msgid "This summary helps to quickly understand the role of the sections displayed in the module."
+msgstr ""
+
+msgid "Quick References"
+msgstr ""
+
+msgid "Profiles"
+msgstr ""
+
+msgid "Quick start points, user feedback if collection is enabled, and access to the configured accessibility statement."
+msgstr ""
+
+msgid "Filters for color perception, brightness, contrast and visual comfort."
+msgstr ""
+
+msgid "Reading guide, page structure, reading layout, text only, hidden images and visual Braille demonstrations."
+msgstr ""
+
+msgid "Reduction of distractions and adjustments to help concentration. The glossary is stored in Help."
+msgstr ""
+
+msgid "More visible buttons, easier to spot areas and reinforced slider."
+msgstr ""
+
+msgid "Reduction of certain movements and potential visual triggers, without guarantee of elimination of the risk."
+msgstr ""
+
+msgid "Comfort reading with browser voices. It's not a screen reader."
+msgstr ""
+
+msgid "Glossary"
+msgstr ""
+
+msgid "Understand module and page terms"
+msgstr ""
+
+msgid "The glossary brings together the built-in definitions and terms detected on the page. It remains an aid to understanding, not an audit tool."
+msgstr ""
+
+msgid "Search for an acronym, an interface term or use the page selection to get a quick reference."
+msgstr ""
+
+msgid "Keyboard and shortcuts"
+msgstr ""
+
+msgid "Use the module without a mouse"
+msgstr ""
+
+msgid "The module is intended to be used on the keyboard. Function shortcuts remain limited to the open panel to reduce conflicts."
+msgstr ""
+
+msgid "Basic commands"
+msgstr ""
+
+msgid "Tab: advance through buttons, fields and switches."
+msgstr ""
+
+msgid "Shift + Tab: go back to the previous element."
+msgstr ""
+
+msgid "Enter or Space: Activate a button or switch."
+msgstr ""
+
+msgid "Escape: close the panel, help or shortcuts depending on the context."
+msgstr ""
+
+msgid "Left/Right Arrows: Navigate between category tabs when focus is in the tab list."
+msgstr ""
+
+msgid "Function shortcuts"
+msgstr ""
+
+msgid "The “Shortcuts” button opens a superimposed window with the combinations available for the functions present. These shortcuts are only active when the panel is open."
+msgstr ""
+
+msgid "Windows / Linux: Alt + key."
+msgstr ""
+
+msgid "macOS: Ctrl + Option + key."
+msgstr ""
+
+msgid "If a shortcut conflicts with a browser or assistive technology, use the visible switch rather than the shortcut."
+msgstr ""
+
+msgid "Data and limits"
+msgstr ""
+
+msgid "What the module records and what it does not replace"
+msgstr ""
+
+msgid "This section clarifies local preferences, reset, and important limitations of the widget."
+msgstr ""
+
+msgid "Local preferences"
+msgstr ""
+
+msgid "Preferences are saved locally in the browser via localStorage. They are not sent to the server by this module; only the user feedback form can send a message if the administration has activated it and if the user confirms sending."
+msgstr ""
+
+msgid "Storage depends on the browser and user profile."
+msgstr ""
+
+msgid "The “Reset” button deletes the preferences saved by the widget."
+msgstr ""
+
+msgid "Another browser, another device or private mode may not find the same settings."
+msgstr ""
+
+msgid "Limits to know"
+msgstr ""
+
+msgid "The module is a customization and comfort tool. It does not automatically make a site RGAA/WCAG compliant."
+msgstr ""
+
+msgid "It does not replace an accessibility audit or a correction of the theme or content."
+msgstr ""
+
+msgid "The declaration displayed in the widget must refer to an official page and a real audit completed by the administration."
+msgstr ""
+
+msgid "Audio playback does not replace a screen reader: it does not render all roles, states, tables, landmarks and errors."
+msgstr ""
+
+msgid "Visual braille does not drive a hardware braille display."
+msgstr ""
+
+msgid "Motion and light-sensitivity settings do not guarantee the detection or elimination of visual risks."
+msgstr ""
+
+msgid "Demo and administration"
+msgstr ""
+
+msgid "Test, configure and present the module"
+msgstr ""
+
+msgid "This help also serves as demonstration support to explain what the widget can do and what it should not promise."
+msgstr ""
+
+msgid "WordPress Recipe"
+msgstr ""
+
+msgid "Test long pages, forms, tables, images, animated content and shortcode."
+msgstr ""
+
+msgid "Test using keyboard navigation alone, with 200% zoom, on mobile and with at least one screen reader."
+msgstr ""
+
+msgid "Check that the Reset button returns the modules to their standard state."
+msgstr ""
+
+msgid "Administrator settings"
+msgstr ""
+
+msgid "Hide features that are not relevant to the demo site."
+msgstr ""
+
+msgid "Reorder the sections to highlight priority educational uses."
+msgstr ""
+
+msgid "Customize the widget colors while maintaining sufficient contrast."
+msgstr ""
+
+msgid "Choose modal or interactive mode depending on the test scenario."
+msgstr ""
+
+msgid "Complete the accessibility statement only with a public URL, date and status from a verifiable audit."
+msgstr ""
+
+msgid "Help and tutorials"
+msgstr ""
+
+msgid "Understand, choose and check the module settings."
+msgstr ""
+
+msgid "Search in help"
+msgstr ""
+
+msgid "Search for a tutorial…"
+msgstr ""
+
+msgid "Use these tutorials to understand the module, choose a setting, use the keyboard, and know the widget's limitations."
+msgstr ""
+
+msgid "Tutorial Quick Reference"
+msgstr ""
+
+msgid "To understand"
+msgstr ""
+
+msgid "Identify the role of the module and the available settings."
+msgstr ""
+
+msgid "Choose"
+msgstr ""
+
+msgid "Start from a concrete need without transforming the categories into a diagnosis."
+msgstr ""
+
+msgid "Check"
+msgstr ""
+
+msgid "Test using the keyboard, zoom, on mobile and with real content."
+msgstr ""
+
+msgid "Module tutorials"
+msgstr ""
+
+msgid "The glossary is not available at the moment."
+msgstr ""
+
+msgid "Shortcuts work when the panel is open. They enable or disable functions without replacing standard keyboard navigation."
+msgstr ""
+
+msgid "Windows / Linux: Alt + key. macOS: Ctrl + Option + key. Shortcuts are ignored in input fields."
+msgstr ""
+
+msgid "No shortcuts are available for the currently displayed settings."
+msgstr ""
+
+msgid "Page structure is not available at the moment."
+msgstr ""
+
+msgid "Windows/Linux"
+msgstr ""
+
+msgid "macOS"
+msgstr ""
+
+#. translators: %s is the configured keyboard shortcut key.
+#, php-format
+msgid "Alt + %s"
+msgstr ""
+
+#. translators: %s is the configured keyboard shortcut key.
+#, php-format
+msgid "Ctrl + Option + %s"
+msgstr ""
+
+msgid "Combinations active only when the panel is open."
+msgstr ""
+
+msgid "Close keyboard shortcuts"
+msgstr ""
+
+msgid "Close page structure"
+msgstr ""
+
+msgid "Search for a feature"
+msgstr ""
+
+msgid "Search for a feature…"
+msgstr ""
+
+msgid "No results match your search at the moment."
+msgstr ""
+
+msgid "Summary of active settings"
+msgstr ""
+
+msgid "Turn off active settings"
+msgstr ""
+
+msgid "Turn off active settings without erasing favorites or history"
+msgstr ""
+
+msgid "Historical"
+msgstr ""
+
+msgid "No recent changes."
+msgstr ""
+
+msgid "Favorites"
+msgstr ""
+
+msgid "0/5"
+msgstr ""
+
+msgid "Pin up to 5 settings with the star."
+msgstr ""
+
+msgid "1 result"
+msgstr ""
+
+msgid "{count} results"
+msgstr ""
+
+msgid "Back to results"
+msgstr ""
+
+msgid "Search results"
+msgstr ""
+
+msgid "Needs, adjustments and advanced tools"
+msgstr ""
+
+msgid "Advanced options"
+msgstr ""
+
+msgid "Hide advanced options"
+msgstr ""
+
+msgid "View all profiles"
+msgstr ""
+
+msgid "Show fewer profiles"
+msgstr ""
+
+msgid "Adjustments"
+msgstr ""
+
+msgid "Advanced tools"
+msgstr ""
+
+msgid "Start with a common need, then refine if necessary."
+msgstr ""
+
+msgid "Fine-tune display, reading and interaction settings."
+msgstr ""
+
+msgid "Secondary utilities and complementary information."
+msgstr ""
+
+msgid "This section could not be loaded."
+msgstr ""
+
+msgid "Try again"
+msgstr ""
+
+msgid "No features available at the moment."
+msgstr ""
+
+msgid "Report a difficulty"
+msgstr ""
+
+msgid "Feedback and information"
+msgstr ""
+
+msgid "Erase all my preferences"
+msgstr ""
+
+msgid "Erase all widget preferences, including favorites and history"
+msgstr ""
+
+msgid "Erase all widget preferences, including favorites and history?"
+msgstr ""
+
+#. translators: 1: current page, 2: page count, 3: result count.
+#, js-format
+msgid "Page %1$d of %2$d · %3$d results"
+msgstr ""
+
+#. translators: 1: rule type, 2: rule label, 3: CSS selector.
+#, js-format
+msgid "%1$s · %2$s · %3$s"
+msgstr ""
+
+msgid "Scope"
+msgstr ""
+
+msgid "Remove"
+msgstr ""
+
+msgid "Rule removed. You can undo this change."
+msgstr ""
+
+msgid "Rule added to the prepared list."
+msgstr ""
+
+msgid "List reset. Save to confirm."
+msgstr ""
+
+msgid "Last change undone."
+msgstr ""
+
+#. translators: %d: number of elements matching the selector.
+#, js-format
+msgid "%d match"
+msgid_plural "%d matches"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: element breadcrumb, 2: match count, 3: effective CSS boundary.
+#, js-format
+msgid "%1$s · %2$s · boundary %3$s"
+msgstr ""
+
+msgid "Add as scope"
+msgstr ""
+
+msgid "Add as exemption"
+msgstr ""
+
+#, js-format
+msgid "%1$d colored series; %2$d lack a declared non-color cue."
+msgstr ""
+
+#, js-format
+msgid "%1$s (%2$d)"
+msgstr ""
+
+#, js-format
+msgid "%d canvas element(s) lack local fallback or naming evidence."
+msgstr ""
+
+#, js-format
+msgid "%d custom control(s) require label review."
+msgstr ""
+
+#, js-format
+msgid "%d inline SVG element(s) require purpose review."
+msgstr ""
+
+#, js-format
+msgid "%d status-like element(s) found without role or aria-live."
+msgstr ""
+
+msgid "A button without a label cannot communicate the action it performs."
+msgstr ""
+
+msgid "A canvas element has no local fallback text or accessible name."
+msgstr ""
+
+msgid "A chart-like block has no local data-table or extended-description evidence."
+msgstr ""
+
+msgid "A class name does not ensure that assistive technologies receive a dynamic status update."
+msgstr ""
+
+msgid "A class name suggests a motion component."
+msgstr ""
+
+msgid "A class or identifier suggests a status message without local live-region semantics."
+msgstr ""
+
+msgid "A CSS animation declares a rapid cycle that requires specialist review."
+msgstr ""
+
+msgid "A CSS animation is declared in this block."
+msgstr ""
+
+msgid "A CSS cycle rate does not reveal the number of flashes, luminance change, saturated-red transition, visible area or final composited output."
+msgstr ""
+
+msgid "A CSS transition is declared in this block."
+msgstr ""
+
+msgid "A custom HTML form control has no local naming evidence."
+msgstr ""
+
+msgid "A draggable source attribute is present."
+msgstr ""
+
+msgid "A heading has no perceptible text."
+msgstr ""
+
+msgid "A link has no perceptible text."
+msgstr ""
+
+msgid "A local transcript or description indicator is declared."
+msgstr ""
+
+msgid "A parallax class or fixed background declaration is present."
+msgstr ""
+
+msgid "A parallax or fixed-background effect is declared."
+msgstr ""
+
+msgid "A short name may identify a graphic without conveying its relationships, values, trends or interactive state."
+msgstr ""
+
+msgid "A small declared dimension requires review of the rendered target and the WCAG spacing, equivalent, inline, user-agent and essential exceptions."
+msgstr ""
+
+msgid "A source declaration can constrain reflow or create horizontal scrolling."
+msgstr ""
+
+msgid "A title attribute alone may not be exposed to keyboard, touch, or assistive-technology users; review the rendered mechanism."
+msgstr ""
+
+msgid "Add a concise section heading or remove the empty heading block."
+msgstr ""
+
+msgid "Add a short label that describes the button action."
+msgstr ""
+
+msgid "Add direct labels and a non-color visual cue for each series, then verify the chart without relying on color differences."
+msgstr ""
+
+msgid "An abbr element identifies a shortened form, but this source does not provide its expansion."
+msgstr ""
+
+msgid "An animation declaration is present, but its duration is not available in the block source."
+msgstr ""
+
+msgid "An empty heading creates a structural stop without describing the section that follows."
+msgstr ""
+
+msgid "An explicit language tag is empty or malformed."
+msgstr ""
+
+msgid "An image URL uses a format that can contain animation."
+msgstr ""
+
+msgid "An inline SVG has no local title or accessible-name attribute."
+msgstr ""
+
+msgid "An interactive target declares a dimension below 24 CSS pixels."
+msgstr ""
+
+msgid "An obsolete automatic movement element is present in this block."
+msgstr ""
+
+msgid "Animated image pixels are not decoded by this source-only check."
+msgstr ""
+
+msgid "Assistive technologies and browsers need a valid language tag to apply the intended pronunciation and language rules."
+msgstr ""
+
+msgid "Associate a visible label with each control and verify the final accessible name in the rendered form."
+msgstr ""
+
+msgid "Audio is configured to start automatically without native controls."
+msgstr ""
+
+msgid "Autoplay is declared and native controls are disabled."
+msgstr ""
+
+msgid "Block attributes cannot expose every rendered frame, cross-origin resource, shader result or final display-level transition."
+msgstr ""
+
+#, js-format
+msgid "Candidate file: %s"
+msgstr ""
+
+msgid "canvas pixels"
+msgstr ""
+
+msgid "Canvas pixels and scripted semantics are not available to assistive technologies unless an equivalent alternative is provided."
+msgstr ""
+
+msgid "Canvas pixels, drawing commands, scripts and alternatives elsewhere on the page are not analyzed."
+msgstr ""
+
+msgid "Chart series declare color without a local non-color cue for every series."
+msgstr ""
+
+#, js-format
+msgid "Chart-like source: %s."
+msgstr ""
+
+msgid "Check that a relevant transcript is available for the audio content."
+msgstr ""
+
+msgid "Check the captions, transcript and, where necessary, audio description for the video."
+msgstr ""
+
+#, js-format
+msgid "Check whether “%s” needs an expansion or definition."
+msgstr ""
+
+msgid "Check whether the image is decorative or requires a text alternative."
+msgstr ""
+
+#, js-format
+msgid "Class name suggests dragging: %s."
+msgstr ""
+
+#, js-format
+msgid "Class name: %s"
+msgstr ""
+
+msgid "Class names are only a heuristic; the associated theme or plugin stylesheet is outside the block attributes."
+msgstr ""
+
+msgid "Cross-block labels, scripts and the final accessibility tree are not analyzed."
+msgstr ""
+
+msgid "Custom controls may exist elsewhere, but their accessible names, keyboard operation, states and timing controls are not visible in this block source."
+msgstr ""
+
+msgid "Custom player scripts and controls outside this block are not analyzed."
+msgstr ""
+
+#, js-format
+msgid "Declared element: <%s>."
+msgstr ""
+
+#, js-format
+msgid "Declared language: “%s”."
+msgstr ""
+
+#, js-format
+msgid "Declared layout evidence: %s."
+msgstr ""
+
+#, js-format
+msgid "Declared target evidence: %s."
+msgstr ""
+
+#, js-format
+msgid "Declared track kinds: %s."
+msgstr ""
+
+msgid "Declared tracks and links do not prove that the alternatives are complete, synchronized, accurate or equivalent to the final media."
+msgstr ""
+
+msgid "Disable autoplay when it is not essential. Otherwise provide an accessible pause or stop control and review the final media for flashes."
+msgstr ""
+
+msgid "Duration and rendered frames are not available to this block-source check."
+msgstr ""
+
+msgid "Editorial checks"
+msgstr ""
+
+msgid "embedded or cross-origin content"
+msgstr ""
+
+msgid "Empty heading source detected."
+msgstr ""
+
+msgid "Expose the same information on keyboard focus and through persistent text or controls; test dismissible, hoverable and persistent behavior."
+msgstr ""
+
+msgid "External CSS and scripts are not analyzed."
+msgstr ""
+
+#, js-format
+msgid "First source occurrence: %s"
+msgstr ""
+
+msgid "Fixed sizing, no-wrap text, sticky positioning or a horizontal scroll container may be intentional, but requires testing at a 320 CSS pixel equivalent width."
+msgstr ""
+
+msgid "Give each navigation landmark a distinct accessible label that describes its purpose."
+msgstr ""
+
+msgid "Hover-oriented source attributes or class names are present without a local focus or click cue."
+msgstr ""
+
+msgid "If informative, provide an accessible name and an equivalent description. If decorative, hide it from assistive technologies."
+msgstr ""
+
+msgid "If readers may not know this term, expand it at first use or link it to an author-reviewed definition."
+msgstr ""
+
+msgid "If the image is informative, add concise alternative text. If it is decorative, keep its alternative text empty."
+msgstr ""
+
+msgid "Indicative editorial guidance. RGAA_Audit remains the source of truth for criteria, evidence, issues, and compliance statuses."
+msgstr ""
+
+msgid "Inline or block-level transition declaration detected."
+msgstr ""
+
+msgid "Inspect the original file and its looping playback. Replace unnecessary animation and analyze any flashing frames before publication."
+msgstr ""
+
+msgid "Inspect the rendered component and its external styles, including autoplay, controls and reduced-motion behavior."
+msgstr ""
+
+msgid "Keep one visible main landmark for the page, or verify that additional main landmarks are not exposed at the same time."
+msgstr ""
+
+msgid "Language and glossary laboratory: explicit block text and markup only. It inventories abbreviations and author-provided definitions but cannot decide whether a term is jargon, whether a definition is correct, or whether readers understand it."
+msgstr ""
+
+#, js-format
+msgid "Limit: %s"
+msgstr ""
+
+msgid "Locate abbreviation"
+msgstr ""
+
+msgid "Locate additional main landmark"
+msgstr ""
+
+msgid "Locate animated image"
+msgstr ""
+
+msgid "Locate animation"
+msgstr ""
+
+msgid "Locate autoplay media"
+msgstr ""
+
+msgid "Locate block"
+msgstr ""
+
+msgid "Locate button"
+msgstr ""
+
+msgid "Locate canvas"
+msgstr ""
+
+msgid "Locate chart"
+msgstr ""
+
+msgid "Locate chart colors"
+msgstr ""
+
+msgid "Locate dragging interaction"
+msgstr ""
+
+msgid "Locate empty heading"
+msgstr ""
+
+msgid "Locate form control"
+msgstr ""
+
+msgid "Locate heading"
+msgstr ""
+
+msgid "Locate hover interaction"
+msgstr ""
+
+msgid "Locate image"
+msgstr ""
+
+msgid "Locate language declaration"
+msgstr ""
+
+msgid "Locate link"
+msgstr ""
+
+msgid "Locate media"
+msgstr ""
+
+msgid "Locate media controls"
+msgstr ""
+
+msgid "Locate motion component"
+msgstr ""
+
+msgid "Locate moving element"
+msgstr ""
+
+msgid "Locate navigation landmark"
+msgstr ""
+
+msgid "Locate parallax effect"
+msgstr ""
+
+msgid "Locate reflow declaration"
+msgstr ""
+
+msgid "Locate small target"
+msgstr ""
+
+msgid "Locate status message"
+msgstr ""
+
+msgid "Locate SVG"
+msgstr ""
+
+msgid "Locate term"
+msgstr ""
+
+#, js-format
+msgid "Locate the affected block: %s"
+msgstr ""
+
+msgid "Locate transition"
+msgstr ""
+
+msgid "Locate unsupported surface"
+msgstr ""
+
+msgid "Looping is declared."
+msgstr ""
+
+msgid "Looping is not declared in the block attributes."
+msgstr ""
+
+#, js-format
+msgid "Main landmarks encountered so far: %d."
+msgstr ""
+
+msgid "Measure the rendered target and adjacent targets. Enlarge it or provide enough spacing or an equivalent control when no exception applies."
+msgstr ""
+
+msgid "Media and chart laboratory: declared block evidence only. It cannot decode media, judge captions or descriptions, infer chart meaning from pixels, inspect canvas drawing code, or prove keyboard, touch, color, contrast, or hover behavior."
+msgstr ""
+
+msgid "Media is configured to start automatically."
+msgstr ""
+
+#, js-format
+msgid "Media kind: %s."
+msgstr ""
+
+msgid "More than one main landmark is declared in the document."
+msgstr ""
+
+msgid "Motion and flash laboratory: block attributes and inline markup only. It cannot certify rendered pixels, external CSS, video frames, cross-origin content, canvas, WebGL/WebGPU or display output."
+msgstr ""
+
+msgid "Multiple navigation landmarks are declared without distinct labels."
+msgstr ""
+
+msgid "Native media controls are explicitly disabled."
+msgstr ""
+
+msgid "Navigation emitted by the theme is outside this block-source inventory."
+msgstr ""
+
+msgid "Needs review"
+msgstr ""
+
+msgid "No caption, subtitle or description track is declared in this block source."
+msgstr ""
+
+msgid "No issues were found by these limited automated checks."
+msgstr ""
+
+msgid "No local transcript or description indicator is declared."
+msgstr ""
+
+msgid "No pass or fail conclusion is produced for rendered pixels."
+msgstr ""
+
+msgid "People scanning links may not know where this link leads."
+msgstr ""
+
+msgid "People who do not distinguish the declared colors still need text labels, patterns, shapes, symbols, line styles or another cue."
+msgstr ""
+
+msgid "Pointer hover alone does not expose the same content to keyboard, touch or many assistive-technology users."
+msgstr ""
+
+msgid "Problems"
+msgstr ""
+
+msgid "Provide a concise summary plus an equivalent data table or extended description, and keep both synchronized with the chart."
+msgstr ""
+
+msgid "Provide a transcript that conveys speech and relevant sounds, unless the audio is clearly identified as an alternative for equivalent text."
+msgstr ""
+
+msgid "Provide accessible play, pause, stop, volume and seek controls as appropriate, and test them with keyboard and assistive technologies."
+msgstr ""
+
+msgid "Provide an equivalent text or data-table alternative and expose accessible controls for any canvas interaction."
+msgstr ""
+
+msgid "Provide and test a click, tap or keyboard-operable alternative unless dragging is essential or controlled by the user agent."
+msgstr ""
+
+msgid "Provide synchronized captions and a transcript; add audio description or a media alternative when visual information is essential."
+msgstr ""
+
+msgid "Provide the author-reviewed expansion in nearby text or link the abbreviation to a glossary definition."
+msgstr ""
+
+#, js-format
+msgid "Reference scope: %s"
+msgstr ""
+
+msgid "Referenced SVG symbols, external files and the final accessibility tree are not analyzed."
+msgstr ""
+
+msgid "Remove non-essential motion, honor reduced-motion preferences, provide a pause or stop control when required, and test the final rendering with an appropriate flash-analysis process."
+msgstr ""
+
+msgid "Remove non-essential parallax or provide a reduced-motion alternative that is active before the effect starts."
+msgstr ""
+
+msgid "Remove the moving element. Present the information statically, or use an intentional animation with a visible pause or stop control."
+msgstr ""
+
+msgid "Rendered bounding boxes, spacing, overlap and exceptions cannot be decided from inline source alone."
+msgstr ""
+
+msgid "Rendered flash analysis is unavailable for this surface."
+msgstr ""
+
+msgid "Rendered labels, patterns, contours, contrast and series meaning are not inspected."
+msgstr ""
+
+msgid "Repeated navigation landmarks are easier to distinguish when each exposes a concise purpose."
+msgstr ""
+
+msgid "Replace the link text with wording that states its destination or action."
+msgstr ""
+
+msgid "Review the final rendered content with an appropriate specialist process before publication. Do not treat the absence of another finding as a safe result."
+msgstr ""
+
+msgid "Review the interaction, keep it operable without motion and honor reduced-motion preferences."
+msgstr ""
+
+msgid "Runtime event handlers and equivalent controls elsewhere on the page are not analyzed."
+msgstr ""
+
+msgid "Runtime handlers, focus behavior and equivalent interactions elsewhere on the page are not analyzed."
+msgstr ""
+
+#, js-format
+msgid "Shortest declared animation cycle: %1$d ms (about %2$s cycles/s, not a measured flash rate)."
+msgstr ""
+
+msgid "Skipping heading levels can make the document outline harder to follow."
+msgstr ""
+
+#, js-format
+msgid "Source abbreviation: %s"
+msgstr ""
+
+msgid "Source evidence"
+msgstr ""
+
+msgid "Static source analysis cannot determine the intended audience, meaning, pronunciation, or whether the term is already common."
+msgstr ""
+
+msgid "Structure and reflow laboratory: explicit block source only. It cannot inspect theme CSS, final DOM, responsive breakpoints, rendered target boxes or spacing, focus order, runtime status announcements, or actual overflow."
+msgstr ""
+
+msgid "Test the rendered block at 400% zoom and 320 CSS pixels. Prefer flexible sizing, allow text to wrap, and keep horizontal scrolling inside genuinely two-dimensional content."
+msgstr ""
+
+#, js-format
+msgid "The abbreviation “%s” has no declared expansion."
+msgstr ""
+
+msgid "The block attributes do not prove the playback duration, whether motion runs beside other content, whether it is essential, or whether visitors can stop it."
+msgstr ""
+
+msgid "The block source declares or suggests a dragging interaction."
+msgstr ""
+
+msgid "The block source does not show whether the transition starts from an intentional action or creates essential or non-essential motion."
+msgstr ""
+
+msgid "The button has no perceptible label."
+msgstr ""
+
+msgid "The control may rely on a label elsewhere, but no associated label or accessible-name attribute is present in this block source."
+msgstr ""
+
+msgid "The declaration includes an infinite iteration."
+msgstr ""
+
+msgid "The editor can identify the declaration but cannot determine the perceived motion or whether an equivalent reduced-motion presentation exists."
+msgstr ""
+
+msgid "The editor cannot determine whether this image conveys information."
+msgstr ""
+
+msgid "The editor does not decode the media, classify it as live or prerecorded, or assess the quality of declared alternatives."
+msgstr ""
+
+msgid "The file extension alone does not prove that the image is animated or reveal its frames, loop duration or flash characteristics."
+msgstr ""
+
+#, js-format
+msgid "The heading level jumps from h%1$d to h%2$d."
+msgstr ""
+
+#, js-format
+msgid "The link “%s” lacks context."
+msgstr ""
+
+msgid "The meaning of a chart is never inferred from pixels or drawing code."
+msgstr ""
+
+msgid "The media controls attribute is disabled or absent from custom HTML."
+msgstr ""
+
+msgid "The source does not show whether the same action is available through a single-pointer control without dragging."
+msgstr ""
+
+msgid "The source explicitly contains an element that moves or blinks without a reliable modern control contract."
+msgstr ""
+
+msgid "The source inventory cannot determine whether another main landmark is hidden or belongs to a separate rendered context."
+msgstr ""
+
+msgid "The source suggests information or interaction that is available on hover only."
+msgstr ""
+
+msgid "The source uses an uppercase term that can be an abbreviation, brand, code, or ordinary domain language."
+msgstr ""
+
+msgid "The SVG may be decorative, but the source does not explicitly hide it or provide a local name."
+msgstr ""
+
+msgid "Theme CSS, responsive overrides, rendered overflow and two-dimensional-content exceptions are not resolved here."
+msgstr ""
+
+msgid "Theme landmarks and final visibility are not available in block attributes."
+msgstr ""
+
+msgid "This check does not infer the language of the text or verify the page-level language emitted by the theme."
+msgstr ""
+
+msgid "This heuristic cannot observe dynamic updates, focus changes or semantics added by scripts."
+msgstr ""
+
+msgid "This result inventories source declarations; it is not a flash-threshold measurement."
+msgstr ""
+
+#, js-format
+msgid "Unavailable surface: %s."
+msgstr ""
+
+#, js-format
+msgid "Unlabelled navigation landmarks encountered so far: %d."
+msgstr ""
+
+msgid "Unsupported surfaces"
+msgstr ""
+
+msgid "Use a valid BCP 47 language tag such as “fr” or “fr-FR”, or remove the invalid override so the page language can be inherited."
+msgstr ""
+
+#, js-format
+msgid "Use an h%1$d heading here, or adjust the preceding heading level."
+msgstr ""
+
+msgid "Verify the runtime behavior and expose an appropriate status role or live region without moving focus unnecessarily."
+msgstr ""
+
+msgid "video frames"
+msgstr ""
+
+msgid "WCAG 2.2 3.1.3 and 3.1.4 (AAA); G97, G101, G102 and G62."
+msgstr ""
+
+msgid "WCAG 2.2 3.1.4 (AAA); G97, G102; H28 advisory."
+msgstr ""
+
+msgid "WebGL or WebGPU output"
+msgstr ""
+
+msgid "WordPress Cover attribute “hasParallax” is enabled."
+msgstr ""

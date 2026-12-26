@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mobls.invalid/schemas/m11-study-record-2026.json",
+  "title": "MOBLS M11 pseudonymous task record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "record_id",
+    "participant_id",
+    "study_day",
+    "consent_confirmed",
+    "cohort",
+    "feature",
+    "task_id",
+    "condition",
+    "order",
+    "environment",
+    "outcomes",
+    "self_report",
+    "incident_ids"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "record_id": { "type": "string", "pattern": "^R[0-9]{4}$" },
+    "participant_id": { "type": "string", "pattern": "^P[0-9]{3}$" },
+    "study_day": { "type": "string", "format": "date" },
+    "consent_confirmed": { "const": true },
+    "cohort": {
+      "enum": [
+        "reading-dyslexia",
+        "low-vision",
+        "motion-sensitivity",
+        "motor",
+        "braille",
+        "aac"
+      ]
+    },
+    "feature": {
+      "enum": [
+        "reading-layout",
+        "speech-tracking",
+        "reader-view",
+        "motion-reduction",
+        "color-distinction",
+        "control-sizing",
+        "braille-external",
+        "aac-author-metadata"
+      ]
+    },
+    "task_id": { "type": "string", "pattern": "^[a-z0-9-]{3,40}$" },
+    "condition": { "enum": ["original", "adapted"] },
+    "order": { "type": "integer", "minimum": 1, "maximum": 8 },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["browser", "browser_version", "os", "at_kind", "at_version", "zoom_percent", "input"],
+      "properties": {
+        "browser": { "enum": ["chrome", "edge", "firefox", "safari", "other"] },
+        "browser_version": { "type": "string", "pattern": "^[0-9]+(?:\\.[0-9]+){0,3}$" },
+        "os": { "enum": ["windows", "macos", "ios", "android", "linux", "other"] },
+        "at_kind": { "enum": ["none", "screen-reader", "magnifier", "switch", "voice-input", "aac", "braille-display", "other"] },
+        "at_version": { "type": ["string", "null"], "maxLength": 30 },
+        "zoom_percent": { "type": "integer", "minimum": 50, "maximum": 800 },
+        "input": { "enum": ["keyboard", "touch", "pointer", "switch", "voice", "mixed", "other"] }
+      }
+    },
+    "outcomes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["success", "errors", "duration_ms", "comprehension_correct", "comprehension_total", "abandoned"],
+      "properties": {
+        "success": { "type": "boolean" },
+        "errors": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "duration_ms": { "type": ["integer", "null"], "minimum": 0, "maximum": 7200000 },
+        "comprehension_correct": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "comprehension_total": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "abandoned": { "type": "boolean" }
+      }
+    },
+    "self_report": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["preference", "fatigue_before", "fatigue_after", "discomfort_before", "discomfort_after"],
+      "properties": {
+        "preference": { "type": ["integer", "null"], "minimum": 1, "maximum": 5 },
+        "fatigue_before": { "type": "integer", "minimum": 0, "maximum": 10 },
+        "fatigue_after": { "type": "integer", "minimum": 0, "maximum": 10 },
+        "discomfort_before": { "type": "integer", "minimum": 0, "maximum": 10 },
+        "discomfort_after": { "type": "integer", "minimum": 0, "maximum": 10 }
+      }
+    },
+    "incident_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^I[0-9]{4}$" }
+    }
+  }
+}
