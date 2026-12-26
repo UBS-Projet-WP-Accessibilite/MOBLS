@@ -10,814 +10,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Normalize a list of feature slugs.
- *
- * @param mixed $items Slugs to sanitize.
- *
- * @return string[]
- */
-if ( ! function_exists( 'a11y_widget_normalize_feature_slugs' ) ) {
-	/**
-	 * Normalize feature slugs while preserving their first occurrence order.
-	 *
-	 * @param mixed $items Slugs to sanitize.
-	 * @return string[]
-	 */
-	function a11y_widget_normalize_feature_slugs( $items ) {
-		if ( ! is_array( $items ) ) {
-			$items = array( $items );
-		}
-
-		$normalized = array();
-
-		foreach ( $items as $slug ) {
-			$slug = sanitize_key( $slug );
-
-			if ( '' === $slug ) {
-				continue;
-			}
-
-			$normalized[ $slug ] = true;
-		}
-
-		return array_keys( $normalized );
-	}
-}
-
-/**
- * Option name helper for disabled features.
- *
- * @return string
- */
-function a11y_widget_get_disabled_features_option_name() {
-	return 'a11y_widget_disabled_features';
-}
-
-/**
- * Option name helper for the "force all features" toggle.
- *
- * @return string
- */
-function a11y_widget_get_force_all_features_option_name() {
-	return 'a11y_widget_force_all_features';
-}
-
-/**
- * Option name helper for the custom feature layout.
- *
- * @return string
- */
-function a11y_widget_get_feature_layout_option_name() {
-	return 'a11y_widget_feature_layout';
-}
-
-/**
- * Option name helper for the custom sub-feature layout.
- *
- * @return string
- */
-function a11y_widget_get_subfeature_layout_option_name() {
-	return 'a11y_widget_subfeature_layout';
-}
-
-/**
- * Option name helper for the custom section order.
- *
- * @return string
- */
-function a11y_widget_get_section_order_option_name() {
-	return 'a11y_widget_section_order';
-}
-
-/**
- * Option name helper for the launcher logo scale.
- *
- * @return string
- */
-function a11y_widget_get_launcher_logo_scale_option_name() {
-	return 'a11y_widget_launcher_logo_scale';
-}
-
-/**
- * Option name helper for configurable profile presets.
- *
- * @return string
- */
-function a11y_widget_get_profile_presets_option_name() {
-	return 'a11y_widget_profile_presets';
-}
-
-/**
- * Feature choices that can be composed into admin-configurable comfort profiles.
- *
- * @return array<string, array<string, string>>
- */
-function a11y_widget_get_profile_feature_choices() {
-	return array(
-		'luminosite-reglages'             => array(
-			'label' => __( 'Brightness and contrast', 'a11y-widget' ),
-			'group' => __( 'Vision', 'a11y-widget' ),
-		),
-		'vision-migraine'                 => array(
-			'label' => __( 'Visual comfort', 'a11y-widget' ),
-			'group' => __( 'Vision', 'a11y-widget' ),
-		),
-		'vision-daltonisme-deuteranopie'  => array(
-			'label' => __( 'Color blindness: deuteranopia', 'a11y-widget' ),
-			'group' => __( 'Vision', 'a11y-widget' ),
-		),
-		'vision-daltonisme-protanopie'    => array(
-			'label' => __( 'Color blindness: protanopia', 'a11y-widget' ),
-			'group' => __( 'Vision', 'a11y-widget' ),
-		),
-		'vision-daltonisme-tritanopie'    => array(
-			'label' => __( 'Color blindness: tritanopia', 'a11y-widget' ),
-			'group' => __( 'Vision', 'a11y-widget' ),
-		),
-		'cognitif-reading-guide'          => array(
-			'label' => __( 'Reading guide and structure', 'a11y-widget' ),
-			'group' => __( 'Reading', 'a11y-widget' ),
-		),
-		'cognitif-dyslexie'               => array(
-			'label' => __( 'Reading layout and highlighting', 'a11y-widget' ),
-			'group' => __( 'Reading', 'a11y-widget' ),
-		),
-		'lecture-texte-seul'              => array(
-			'label' => __( 'Text only mode', 'a11y-widget' ),
-			'group' => __( 'Reading', 'a11y-widget' ),
-		),
-		'lecture-structure-page'          => array(
-			'label' => __( 'Page structure', 'a11y-widget' ),
-			'group' => __( 'Reading', 'a11y-widget' ),
-		),
-		'lecture-masquer-images'          => array(
-			'label' => __( 'Hide images', 'a11y-widget' ),
-			'group' => __( 'Reading', 'a11y-widget' ),
-		),
-		'cognitif-dictionnaire-glossaire' => array(
-			'label' => __( 'Dictionary/glossary', 'a11y-widget' ),
-			'group' => __( 'Cognitive', 'a11y-widget' ),
-		),
-		'cognitif-reduire-distractions'   => array(
-			'label' => __( 'Reduce distractions', 'a11y-widget' ),
-			'group' => __( 'Cognitive', 'a11y-widget' ),
-		),
-		'moteur-boutons'                  => array(
-			'label' => __( 'More visible buttons', 'a11y-widget' ),
-			'group' => __( 'Engine', 'a11y-widget' ),
-		),
-		'moteur-curseur'                  => array(
-			'label' => __( 'Custom cursor', 'a11y-widget' ),
-			'group' => __( 'Engine', 'a11y-widget' ),
-		),
-		'epilepsie-protection'            => array(
-			'label' => __( 'Reduction of visual triggers', 'a11y-widget' ),
-			'group' => __( 'Movement', 'a11y-widget' ),
-		),
-		'audition-text-to-speech'         => array(
-			'label' => __( 'Reading aloud', 'a11y-widget' ),
-			'group' => __( 'Audio/video', 'a11y-widget' ),
-		),
-		'braille-contracte'               => array(
-			'label' => __( 'Contracted visual braille', 'a11y-widget' ),
-			'group' => __( 'Visual Braille', 'a11y-widget' ),
-		),
-		'braille-decontracte'             => array(
-			'label' => __( 'Uncontracted visual braille', 'a11y-widget' ),
-			'group' => __( 'Visual Braille', 'a11y-widget' ),
-		),
-	);
-}
-
-/**
- * Default configurable comfort profiles.
- *
- * @return array<string, array<string, mixed>>
- */
-function a11y_widget_get_profile_preset_defaults() {
-	return array(
-		'reading' => array(
-			'enabled'  => true,
-			'label'    => __( 'Comfortable reading', 'a11y-widget' ),
-			'hint'     => __( 'Reading guide, spacing, patterns and comfort audio playback.', 'a11y-widget' ),
-			'features' => array( 'cognitif-reading-guide', 'cognitif-dyslexie', 'audition-text-to-speech' ),
-		),
-		'visual'  => array(
-			'enabled'  => true,
-			'label'    => __( 'Enhanced contrast', 'a11y-widget' ),
-			'hint'     => __( 'Brightness, contrast and visual attenuation as a starting point.', 'a11y-widget' ),
-			'features' => array( 'luminosite-reglages', 'vision-migraine' ),
-		),
-		'focus'   => array(
-			'enabled'  => true,
-			'label'    => __( 'Concentration', 'a11y-widget' ),
-			'hint'     => __( 'Reduces distractions and helps with reading tracking.', 'a11y-widget' ),
-			'features' => array( 'cognitif-reading-guide', 'cognitif-reduire-distractions' ),
-		),
-		'text'    => array(
-			'enabled'  => true,
-			'label'    => __( 'Text only', 'a11y-widget' ),
-			'hint'     => __( 'Page refocused on the text, with images and media hidden.', 'a11y-widget' ),
-			'features' => array( 'lecture-texte-seul', 'lecture-masquer-images', 'cognitif-reduire-distractions' ),
-		),
-		'motor'   => array(
-			'enabled'  => true,
-			'label'    => __( 'Easy navigation', 'a11y-widget' ),
-			'hint'     => __( 'More visible buttons and reinforced slider.', 'a11y-widget' ),
-			'features' => array( 'moteur-boutons', 'moteur-curseur' ),
-		),
-		'safety'  => array(
-			'enabled'  => true,
-			'label'    => __( 'Visual security', 'a11y-widget' ),
-			'hint'     => __( 'Reduced animations, automatic videos and potential visual triggers.', 'a11y-widget' ),
-			'features' => array( 'epilepsie-protection' ),
-		),
-	);
-}
-
-/**
- * Sanitize configurable comfort profiles.
- *
- * @param mixed $input Raw option value.
- *
- * @return array<string, array<string, mixed>>
- */
-function a11y_widget_sanitize_profile_presets( $input ) {
-	$defaults        = a11y_widget_get_profile_preset_defaults();
-	$feature_choices = a11y_widget_get_profile_feature_choices();
-	$allowed_slugs   = array_keys( $feature_choices );
-
-	if ( ! is_array( $input ) ) {
-		$input = array();
-	}
-
-	$profiles         = array();
-	$enabled_profiles = 0;
-
-	foreach ( $defaults as $profile_key => $default_profile ) {
-		$raw_profile = isset( $input[ $profile_key ] ) && is_array( $input[ $profile_key ] )
-			? $input[ $profile_key ]
-			: array();
-
-		$label = isset( $raw_profile['label'] ) ? sanitize_text_field( (string) $raw_profile['label'] ) : '';
-		$hint  = isset( $raw_profile['hint'] ) ? sanitize_textarea_field( (string) $raw_profile['hint'] ) : '';
-
-		if ( '' === trim( $label ) ) {
-			$label = isset( $default_profile['label'] ) ? (string) $default_profile['label'] : $profile_key;
-		}
-
-		if ( '' === trim( $hint ) ) {
-			$hint = isset( $default_profile['hint'] ) ? (string) $default_profile['hint'] : '';
-		}
-
-		$features = isset( $raw_profile['features'] ) ? $raw_profile['features'] : array();
-
-		if ( is_string( $features ) ) {
-			$features = preg_split( '/,/', $features );
-		}
-
-		if ( ! is_array( $features ) ) {
-			$features = array();
-		}
-
-		$features = array_values( array_intersect( a11y_widget_normalize_feature_slugs( $features ), $allowed_slugs ) );
-
-		if ( empty( $features ) ) {
-			$features = isset( $default_profile['features'] ) && is_array( $default_profile['features'] )
-				? array_values( array_intersect( a11y_widget_normalize_feature_slugs( $default_profile['features'] ), $allowed_slugs ) )
-				: array();
-		}
-
-		$enabled = ! empty( $raw_profile['enabled'] );
-
-		if ( $enabled ) {
-			++$enabled_profiles;
-		}
-
-		$profiles[ $profile_key ] = array(
-			'enabled'  => $enabled,
-			'label'    => $label,
-			'hint'     => $hint,
-			'features' => $features,
-		);
-	}
-
-	if ( 0 === $enabled_profiles && isset( $profiles['reading'] ) ) {
-		$profiles['reading']['enabled'] = true;
-	}
-
-	return $profiles;
-}
-
-/**
- * Retrieve configured comfort profiles.
- *
- * @return array<string, array<string, mixed>>
- */
-function a11y_widget_get_profile_presets() {
-	return a11y_widget_sanitize_profile_presets(
-		get_option(
-			a11y_widget_get_profile_presets_option_name(),
-			a11y_widget_get_profile_preset_defaults()
-		)
-	);
-}
-
-/**
- * Retrieve profiles exposed to the public widget.
- *
- * @return array<int, array<string, mixed>>
- */
-function a11y_widget_get_enabled_profile_presets() {
-	$profiles = array();
-
-	foreach ( a11y_widget_get_profile_presets() as $profile_key => $profile ) {
-		if ( empty( $profile['enabled'] ) ) {
-			continue;
-		}
-
-		$profiles[] = array(
-			'key'      => sanitize_key( (string) $profile_key ),
-			'label'    => isset( $profile['label'] ) ? (string) $profile['label'] : '',
-			'hint'     => isset( $profile['hint'] ) ? (string) $profile['hint'] : '',
-			'features' => isset( $profile['features'] ) && is_array( $profile['features'] )
-				? a11y_widget_normalize_feature_slugs( $profile['features'] )
-				: array(),
-		);
-	}
-
-	return $profiles;
-}
-
-/**
- * Default scale applied to the launcher logo preview.
- *
- * @return float
- */
-function a11y_widget_get_launcher_logo_scale_default() {
-	return 1.0;
-}
-
-/**
- * Sanitize the multiplier applied to the launcher logo preview.
- *
- * @param mixed $value Raw input value.
- *
- * @return float
- */
-function a11y_widget_sanitize_launcher_logo_scale( $value ) {
-	if ( is_array( $value ) ) {
-		$value = reset( $value );
-	}
-
-	if ( is_scalar( $value ) ) {
-		$value = (string) $value;
-	} else {
-		$value = '';
-	}
-
-	$normalized = str_replace( ',', '.', trim( $value ) );
-
-	if ( '' !== $normalized ) {
-		$normalized = rtrim( rtrim( $normalized, '0' ), '.' );
-	}
-
-	$allowed = array(
-		'1'   => 1.0,
-		'1.5' => 1.5,
-		'2'   => 2.0,
-		'3'   => 3.0,
-		'5'   => 5.0,
-	);
-
-	if ( isset( $allowed[ $normalized ] ) ) {
-		return $allowed[ $normalized ];
-	}
-
-	return $allowed['1'];
-}
-
-/**
- * Retrieve the sanitized launcher logo scale value.
- *
- * @return float
- */
-function a11y_widget_get_launcher_logo_scale() {
-	$option = get_option(
-		a11y_widget_get_launcher_logo_scale_option_name(),
-		a11y_widget_get_launcher_logo_scale_default()
-	);
-
-	return a11y_widget_sanitize_launcher_logo_scale( $option );
-}
-
-/**
- * Default heading levels used by the reading guide summary.
- *
- * @return string[]
- */
-function a11y_widget_get_reading_guide_heading_levels_default() {
-	return array( 'h2', 'h3' );
-}
-
-/**
- * Option name helper for the reading guide heading levels.
- *
- * @return string
- */
-function a11y_widget_get_reading_guide_heading_levels_option_name() {
-	return 'a11y_widget_reading_guide_heading_levels';
-}
-
-/**
- * Sanitize the heading levels stored for the reading guide summary.
- *
- * @param mixed $input Raw input.
- *
- * @return string[]
- */
-function a11y_widget_sanitize_heading_levels( $input ) {
-	if ( null === $input ) {
-		return a11y_widget_get_reading_guide_heading_levels_default();
-	}
-
-	if ( is_string( $input ) ) {
-		$input = preg_split( '/,/', $input );
-	}
-
-	if ( ! is_array( $input ) ) {
-		$input = array();
-	}
-
-	$valid     = array( 'h1', 'h2', 'h3', 'h4', 'h5', 'h6' );
-	$sanitized = array();
-
-	foreach ( $input as $value ) {
-		if ( is_array( $value ) ) {
-			continue;
-		}
-
-		$value = strtolower( sanitize_key( $value ) );
-
-		if ( in_array( $value, $valid, true ) ) {
-			$sanitized[ $value ] = true;
-		}
-	}
-
-	$levels = array();
-
-	foreach ( $valid as $heading ) {
-		if ( isset( $sanitized[ $heading ] ) ) {
-			$levels[] = $heading;
-		}
-	}
-
-	if ( empty( $levels ) ) {
-		return a11y_widget_get_reading_guide_heading_levels_default();
-	}
-
-	return $levels;
-}
-
-/**
- * Retrieve the sanitized list of heading levels for the reading guide summary.
- *
- * @return string[]
- */
-function a11y_widget_get_reading_guide_heading_levels() {
-	$stored = get_option(
-		a11y_widget_get_reading_guide_heading_levels_option_name(),
-		a11y_widget_get_reading_guide_heading_levels_default()
-	);
-
-	return a11y_widget_sanitize_heading_levels( $stored );
-}
-
-/**
- * Build the CSS selector used to target headings for the reading guide summary.
- *
- * @return string
- */
-function a11y_widget_get_reading_guide_heading_selector() {
-	$levels = a11y_widget_get_reading_guide_heading_levels();
-
-	if ( empty( $levels ) ) {
-		$levels = a11y_widget_get_reading_guide_heading_levels_default();
-	}
-
-	$selectors = array();
-
-	foreach ( $levels as $level ) {
-		$selectors[] = 'main ' . $level;
-	}
-
-	return implode( ', ', $selectors );
-}
-
-/**
- * Default CSS selectors used to apply syllable separation.
- *
- * @return string
- */
-function a11y_widget_get_reading_guide_syllable_selector_default() {
-	return 'main p, main li';
-}
-
-/**
- * Option name helper for the reading guide syllable selector list.
- *
- * @return string
- */
-function a11y_widget_get_reading_guide_syllable_selector_option_name() {
-	return 'a11y_widget_reading_guide_syllable_selectors';
-}
-
-/**
- * Sanitize the CSS selectors stored for syllable separation.
- *
- * @param mixed $input Raw input.
- *
- * @return string
- */
-function a11y_widget_sanitize_syllable_selectors( $input ) {
-	if ( null === $input ) {
-		return a11y_widget_get_reading_guide_syllable_selector_default();
-	}
-
-	if ( is_array( $input ) ) {
-		$parts = $input;
-	} else {
-		$parts = preg_split( '/,/', (string) $input );
-	}
-
-	if ( ! is_array( $parts ) ) {
-		return a11y_widget_get_reading_guide_syllable_selector_default();
-	}
-
-	$unique  = array();
-	$ordered = array();
-
-	foreach ( $parts as $selector ) {
-		if ( is_array( $selector ) ) {
-			continue;
-		}
-
-		$selector = trim( (string) $selector );
-
-		if ( '' === $selector || isset( $unique[ $selector ] ) ) {
-			continue;
-		}
-
-		$unique[ $selector ] = true;
-		$ordered[]           = $selector;
-	}
-
-	if ( empty( $ordered ) ) {
-		return a11y_widget_get_reading_guide_syllable_selector_default();
-	}
-
-	return implode( ', ', $ordered );
-}
-
-/**
- * Retrieve the sanitized CSS selectors used for syllable separation.
- *
- * @return string
- */
-function a11y_widget_get_reading_guide_syllable_selector() {
-	$stored = get_option(
-		a11y_widget_get_reading_guide_syllable_selector_option_name(),
-		a11y_widget_get_reading_guide_syllable_selector_default()
-	);
-
-	return a11y_widget_sanitize_syllable_selectors( $stored );
-}
-
-/**
- * Retrieve the list of disabled features stored in the database.
- *
- * @return string[]
- */
-function a11y_widget_get_disabled_features() {
-	$stored = get_option( a11y_widget_get_disabled_features_option_name(), array() );
-
-	if ( empty( $stored ) ) {
-		return array();
-	}
-
-	return a11y_widget_normalize_feature_slugs( $stored );
-}
-
-/**
- * Determine if all features should be displayed, regardless of customization.
- *
- * @return bool
- */
-function a11y_widget_force_all_features_enabled() {
-	return (bool) get_option( a11y_widget_get_force_all_features_option_name(), false );
-}
-
-/**
- * Retrieve the stored feature layout with sanitized slugs.
- *
- * @return array<string, string[]>
- */
-function a11y_widget_get_feature_layout() {
-	$layout = get_option( a11y_widget_get_feature_layout_option_name(), array() );
-
-	return a11y_widget_sanitize_feature_layout( $layout );
-}
-
-/**
- * Retrieve the stored sub-feature layout with sanitized slugs.
- *
- * @return array<string, string[]>
- */
-function a11y_widget_get_subfeature_layout() {
-	$layout = get_option( a11y_widget_get_subfeature_layout_option_name(), array() );
-
-	return a11y_widget_sanitize_subfeature_layout( $layout );
-}
-
-/**
- * Retrieve the stored section order.
- *
- * @return string[]
- */
-function a11y_widget_get_section_order() {
-	$order = get_option( a11y_widget_get_section_order_option_name(), array() );
-
-	return a11y_widget_sanitize_section_order( $order );
-}
-
-/**
- * Sanitize disabled features before saving the option.
- *
- * @param mixed $input Raw input.
- *
- * @return string[]
- */
-function a11y_widget_sanitize_disabled_features( $input ) {
-	if ( null === $input ) {
-		return array();
-	}
-
-	return a11y_widget_normalize_feature_slugs( $input );
-}
-
-/**
- * Sanitize the "force all features" option.
- *
- * @param mixed $input Raw input value.
- *
- * @return bool
- */
-function a11y_widget_sanitize_force_all_features( $input ) {
-	return ! empty( $input );
-}
-
-/**
- * Sanitize the custom feature layout option.
- *
- * @param mixed $input Raw input.
- *
- * @return array<string, string[]>
- */
-function a11y_widget_sanitize_feature_layout( $input ) {
-	if ( ! is_array( $input ) ) {
-		return array();
-	}
-
-	$layout = array();
-
-	foreach ( $input as $section_slug => $children ) {
-		$section_slug = sanitize_title( $section_slug );
-
-		if ( '' === $section_slug ) {
-			continue;
-		}
-
-		if ( is_string( $children ) ) {
-			$children = preg_split( '/,/', $children );
-		}
-
-		if ( ! is_array( $children ) ) {
-			continue;
-		}
-
-		$child_lookup = array();
-
-		foreach ( $children as $child_slug ) {
-			if ( is_array( $child_slug ) ) {
-				continue;
-			}
-
-			$child_slug = sanitize_key( $child_slug );
-
-			if ( '' === $child_slug ) {
-				continue;
-			}
-
-			$child_lookup[ $child_slug ] = true;
-		}
-
-		$layout[ $section_slug ] = array_keys( $child_lookup );
-	}
-
-	return $layout;
-}
-
-/**
- * Sanitize the custom sub-feature layout option.
- *
- * @param mixed $input Raw input.
- *
- * @return array<string, string[]>
- */
-function a11y_widget_sanitize_subfeature_layout( $input ) {
-	if ( ! is_array( $input ) ) {
-		return array();
-	}
-
-	$layout = array();
-
-	foreach ( $input as $feature_slug => $children ) {
-		$feature_slug = sanitize_key( $feature_slug );
-
-		if ( '' === $feature_slug ) {
-			continue;
-		}
-
-		if ( is_string( $children ) ) {
-			$children = preg_split( '/,/', $children );
-		}
-
-		if ( ! is_array( $children ) ) {
-			continue;
-		}
-
-		$child_lookup = array();
-
-		foreach ( $children as $child_slug ) {
-			if ( is_array( $child_slug ) ) {
-				continue;
-			}
-
-			$child_slug = sanitize_key( $child_slug );
-
-			if ( '' === $child_slug ) {
-				continue;
-			}
-
-			$child_lookup[ $child_slug ] = true;
-		}
-
-		$layout[ $feature_slug ] = array_keys( $child_lookup );
-	}
-
-	return $layout;
-}
-
-/**
- * Sanitize the custom section order option.
- *
- * @param mixed $input Raw input.
- *
- * @return string[]
- */
-function a11y_widget_sanitize_section_order( $input ) {
-	if ( null === $input ) {
-		return array();
-	}
-
-	if ( is_string( $input ) ) {
-		$input = preg_split( '/,/', $input );
-	}
-
-	if ( ! is_array( $input ) ) {
-		return array();
-	}
-
-	$order = array();
-
-	foreach ( $input as $slug ) {
-		if ( is_array( $slug ) ) {
-			continue;
-		}
-
-		$slug = sanitize_title( $slug );
-
-		if ( '' === $slug || isset( $order[ $slug ] ) ) {
-			continue;
-		}
-
-		$order[ $slug ] = true;
-	}
-
-	return array_keys( $order );
-}
-
-/**
  * Register plugin settings used by the admin screen.
  */
 function a11y_widget_register_settings() {
@@ -1625,13 +817,13 @@ function a11y_widget_get_setup_assistant_feature_scope_choices() {
 			'preserve_features' => true,
 		),
 		'complete' => array(
-			'label'         => __( 'Complete', 'a11y-widget' ),
-			'description'   => __( 'All features remain visible. Choose for a demo site or a complete recipe.', 'a11y-widget' ),
+			'label'         => __( 'Full', 'a11y-widget' ),
+			'description'   => __( 'All features remain visible. Suited to a demo site or full acceptance testing.', 'a11y-widget' ),
 			'force_all'     => true,
 			'visible_slugs' => array(),
 		),
 		'balanced' => array(
-			'label'         => __( 'Common use', 'a11y-widget' ),
+			'label'         => __( 'Everyday use', 'a11y-widget' ),
 			'description'   => __( 'Keeps the most useful everyday aids and hides very specialized demonstrations or adjustments.', 'a11y-widget' ),
 			'force_all'     => false,
 			'visible_slugs' => array(
@@ -1655,7 +847,7 @@ function a11y_widget_get_setup_assistant_feature_scope_choices() {
 		),
 		'reading'  => array(
 			'label'         => __( 'Reading and learning', 'a11y-widget' ),
-			'description'   => __( 'Prioritizes location, text, comfort audio playback and reducing distractions.', 'a11y-widget' ),
+			'description'   => __( 'Prioritizes orientation, text, comfort audio playback and fewer distractions.', 'a11y-widget' ),
 			'force_all'     => false,
 			'visible_slugs' => array(
 				'profils-recommandes',
@@ -1891,7 +1083,7 @@ function a11y_widget_register_admin_menu() {
 
 	if ( $feedback_new_count > 0 ) {
 		/* translators: %d: number of new feedback entries. */
-		$feedback_menu_count_label = sprintf( _n( '%d new return.', '%d new returns.', $feedback_new_count, 'a11y-widget' ), $feedback_new_count );
+		$feedback_menu_count_label = sprintf( _n( '%d new feedback entry.', '%d new feedback entries.', $feedback_new_count, 'a11y-widget' ), $feedback_new_count );
 		$feedback_menu_title      .= sprintf(
 			' <span class="awaiting-mod count-%1$d"><span class="pending-count" aria-hidden="true">%2$s</span><span class="screen-reader-text">%3$s</span></span>',
 			min( 99, $feedback_new_count ),
@@ -2029,12 +1221,12 @@ function a11y_widget_get_health_level_label( $level ) {
 		case 'error':
 			return __( 'Action required', 'a11y-widget' );
 		case 'warning':
-			return __( 'To watch', 'a11y-widget' );
+			return __( 'Needs attention', 'a11y-widget' );
 		case 'info':
 			return __( 'Information', 'a11y-widget' );
 		case 'ok':
 		default:
-			return __( 'Okay', 'a11y-widget' );
+			return __( 'OK', 'a11y-widget' );
 	}
 }
 
@@ -2204,7 +1396,7 @@ function a11y_widget_get_performance_budget_report() {
 	}
 
 	$status_labels = array(
-		'ok'      => __( 'In the budget', 'a11y-widget' ),
+		'ok'      => __( 'Within budget', 'a11y-widget' ),
 		'info'    => __( 'Close to budget', 'a11y-widget' ),
 		'warning' => __( 'Over budget', 'a11y-widget' ),
 	);
@@ -2219,7 +1411,7 @@ function a11y_widget_get_performance_budget_report() {
 		'items'             => $items,
 		'text'              => sprintf(
 			/* translators: 1: current total size, 2: total budget, 3: JS size, 4: JS budget, 5: CSS size, 6: CSS budget */
-			__( 'Uncompressed front weight: total %1$s / %2$s, JS %3$s / %4$s, CSS %5$s / %6$s.', 'a11y-widget' ),
+			__( 'Uncompressed front-end weight: total %1$s / %2$s, JS %3$s / %4$s, CSS %5$s / %6$s.', 'a11y-widget' ),
 			a11y_widget_format_asset_size( $total ),
 			a11y_widget_format_asset_size( $limits['frontend_total'] ),
 			a11y_widget_format_asset_size( $items['frontend_js']['bytes'] ),
@@ -2257,11 +1449,11 @@ function a11y_widget_get_widget_health_report() {
 	$visible_features = $force_all_features ? $total_features : max( 0, $total_features - $known_disabled_count );
 
 	$asset_checks   = array(
-		'assets/widget.js'     => __( 'Widget front script', 'a11y-widget' ),
-		'assets/widget.css'    => __( 'Widget front styles', 'a11y-widget' ),
+		'assets/widget.js'     => __( 'Widget front-end script', 'a11y-widget' ),
+		'assets/widget.css'    => __( 'Widget front-end styles', 'a11y-widget' ),
 		'templates/widget.php' => __( 'Public widget template', 'a11y-widget' ),
 		'assets/admin.js'      => __( 'Admin script', 'a11y-widget' ),
-		'assets/admin.css'     => __( 'Admin Styles', 'a11y-widget' ),
+		'assets/admin.css'     => __( 'Admin styles', 'a11y-widget' ),
 	);
 	$missing_assets = array();
 
@@ -2277,7 +1469,7 @@ function a11y_widget_get_widget_health_report() {
 		$checks[] = array(
 			'level' => 'ok',
 			'title' => __( 'Local assets present', 'a11y-widget' ),
-			'text'  => __( 'The expected front, admin and template files are available in the plugin.', 'a11y-widget' ),
+			'text'  => __( 'The expected front-end, admin and template files are available in the plugin.', 'a11y-widget' ),
 		);
 	} else {
 		$checks[] = array(
@@ -2303,7 +1495,7 @@ function a11y_widget_get_widget_health_report() {
 		$checks[] = array(
 			'level'        => 'error',
 			'title'        => __( 'No features found', 'a11y-widget' ),
-			'text'         => __( 'The sections template does not return any displayable functionality.', 'a11y-widget' ),
+			'text'         => __( 'The section template does not return any feature to display.', 'a11y-widget' ),
 			'action_label' => __( 'Check settings', 'a11y-widget' ),
 			'action_url'   => admin_url( 'admin.php?page=a11y-widget#a11y-widget-settings-features' ),
 		);
@@ -2311,7 +1503,7 @@ function a11y_widget_get_widget_health_report() {
 		$checks[] = array(
 			'level'        => 'error',
 			'title'        => __( 'All features are hidden', 'a11y-widget' ),
-			'text'         => __( 'The widget may open without useful action for users.', 'a11y-widget' ),
+			'text'         => __( 'The widget may open with nothing useful for visitors.', 'a11y-widget' ),
 			'action_label' => __( 'Re-enable features', 'a11y-widget' ),
 			'action_url'   => admin_url( 'admin.php?page=a11y-widget#a11y-widget-settings-features' ),
 		);
@@ -2321,20 +1513,20 @@ function a11y_widget_get_widget_health_report() {
 			'title'        => __( 'Very few visible features', 'a11y-widget' ),
 			'text'         => sprintf(
 				/* translators: 1: visible feature count, 2: total feature count */
-				__( '%1$d feature(s) visible on %2$d. Check that this perimeter corresponds to the needs of the site.', 'a11y-widget' ),
+				__( '%1$d of %2$d features visible. Check that this scope meets the needs of the site.', 'a11y-widget' ),
 				$visible_features,
 				$total_features
 			),
-			'action_label' => __( 'See features', 'a11y-widget' ),
+			'action_label' => __( 'View features', 'a11y-widget' ),
 			'action_url'   => admin_url( 'admin.php?page=a11y-widget#a11y-widget-settings-features' ),
 		);
 	} else {
 		$checks[] = array(
 			'level' => $force_all_features || 0 === $known_disabled_count ? 'ok' : 'info',
-			'title' => __( 'Viewable Features', 'a11y-widget' ),
+			'title' => __( 'Available features', 'a11y-widget' ),
 			'text'  => sprintf(
 				/* translators: 1: visible feature count, 2: total feature count */
-				__( '%1$d feature(s) visible on %2$d in the public panel.', 'a11y-widget' ),
+				__( '%1$d of %2$d features visible in the public panel.', 'a11y-widget' ),
 				$visible_features,
 				$total_features
 			),
@@ -2352,7 +1544,7 @@ function a11y_widget_get_widget_health_report() {
 		$checks[] = array(
 			'level'        => 'warning',
 			'title'        => __( 'Interactive background mode', 'a11y-widget' ),
-			'text'         => __( 'The site can still be manipulated behind the panel. Validate this choice using the keyboard before putting it into production.', 'a11y-widget' ),
+			'text'         => __( 'The site stays usable behind the panel. Test this choice with the keyboard before you go live.', 'a11y-widget' ),
 			'action_label' => __( 'Change behavior', 'a11y-widget' ),
 			'action_url'   => admin_url( 'admin.php?page=a11y-widget#a11y-widget-settings-behavior' ),
 		);
@@ -2360,7 +1552,7 @@ function a11y_widget_get_widget_health_report() {
 		$checks[] = array(
 			'level' => 'ok',
 			'title' => __( 'Modal background mode', 'a11y-widget' ),
-			'text'  => __( 'The panel isolates the focus and avoids accidental interactions with the page behind the widget.', 'a11y-widget' ),
+			'text'  => __( 'The panel keeps the focus and prevents accidental interactions with the page behind it.', 'a11y-widget' ),
 		);
 	}
 
@@ -2368,10 +1560,10 @@ function a11y_widget_get_widget_health_report() {
 
 	$checks[] = array(
 		'level'        => $auto_inject_enabled ? 'ok' : 'info',
-		'title'        => $auto_inject_enabled ? __( 'Active automatic injection', 'a11y-widget' ) : __( 'Automatic injection disabled', 'a11y-widget' ),
+		'title'        => $auto_inject_enabled ? __( 'Automatic insertion enabled', 'a11y-widget' ) : __( 'Automatic insertion disabled', 'a11y-widget' ),
 		'text'         => $auto_inject_enabled
-			? __( 'The widget is injected via the WordPress footer if the theme calls wp_footer().', 'a11y-widget' )
-			: __( 'The widget will have to be placed manually, for example with the shortcode [a11y_widget].', 'a11y-widget' ),
+			? __( 'The widget is added through the WordPress footer if the theme calls wp_footer().', 'a11y-widget' )
+			: __( 'The widget must be placed manually, for example with the [a11y_widget] shortcode.', 'a11y-widget' ),
 		'action_label' => $auto_inject_enabled ? '' : __( 'Open public site', 'a11y-widget' ),
 		'action_url'   => $auto_inject_enabled ? '' : home_url( '/' ),
 	);
@@ -2382,18 +1574,18 @@ function a11y_widget_get_widget_health_report() {
 	if ( $feedback_enabled && 0 === $feedback_retention ) {
 		$checks[] = array(
 			'level'        => 'warning',
-			'title'        => __( 'Returns enabled without shelf life', 'a11y-widget' ),
-			'text'         => __( 'Collection is active and retention is unlimited. Validate this choice with the team that processes returns.', 'a11y-widget' ),
+			'title'        => __( 'Feedback enabled with no retention limit', 'a11y-widget' ),
+			'text'         => __( 'Collection is active and retention is unlimited. Confirm this choice with the team that handles feedback.', 'a11y-widget' ),
 			'action_label' => __( 'Set retention', 'a11y-widget' ),
 			'action_url'   => admin_url( 'admin.php?page=a11y-widget#a11y-widget-settings-feedback' ),
 		);
 	} elseif ( $feedback_enabled ) {
 		$checks[] = array(
 			'level' => 'ok',
-			'title' => __( 'Configured user feedback', 'a11y-widget' ),
+			'title' => __( 'User feedback configured', 'a11y-widget' ),
 			'text'  => sprintf(
 				/* translators: %d: retention duration in days */
-				__( 'Collection is active with retention of %d days.', 'a11y-widget' ),
+				__( 'Collection is active. Feedback is kept for %d days.', 'a11y-widget' ),
 				$feedback_retention
 			),
 		);
@@ -2412,21 +1604,21 @@ function a11y_widget_get_widget_health_report() {
 	if ( $statement_enabled && '' === $statement_url ) {
 		$checks[] = array(
 			'level'        => 'warning',
-			'title'        => __( 'Declaration enabled without URL', 'a11y-widget' ),
-			'text'         => __( 'The widget should only display the declaration when a public verifiable page is populated.', 'a11y-widget' ),
-			'action_label' => __( 'Configure the declaration', 'a11y-widget' ),
+			'title'        => __( 'Statement enabled without a URL', 'a11y-widget' ),
+			'text'         => __( 'The widget should only show the statement when a public, verifiable page is provided.', 'a11y-widget' ),
+			'action_label' => __( 'Configure the statement', 'a11y-widget' ),
 			'action_url'   => admin_url( 'admin.php?page=a11y-widget-audit' ),
 		);
 	} elseif ( $statement_enabled ) {
 		$checks[] = array(
 			'level' => 'ok',
-			'title' => __( 'Related public statement', 'a11y-widget' ),
-			'text'  => __( 'A declaration URL can be proposed from the public widget.', 'a11y-widget' ),
+			'title' => __( 'Public statement linked', 'a11y-widget' ),
+			'text'  => __( 'The public widget can link to the statement.', 'a11y-widget' ),
 		);
 	} else {
 		$checks[] = array(
 			'level' => 'info',
-			'title' => __( 'Hidden declaration', 'a11y-widget' ),
+			'title' => __( 'Statement hidden', 'a11y-widget' ),
 			'text'  => __( 'The Accessibility Statement card is not displayed in the widget.', 'a11y-widget' ),
 		);
 	}
@@ -2438,16 +1630,16 @@ function a11y_widget_get_widget_health_report() {
 		'level'        => $rgaa_detected ? 'ok' : 'info',
 		'title'        => $rgaa_detected ? __( 'RGAA_Audit detected', 'a11y-widget' ) : __( 'RGAA_Audit not detected', 'a11y-widget' ),
 		'text'         => $rgaa_detected
-			? __( 'The admin connection is available, without reading the RGAA_Audit criteria, evidence or anomalies by the widget.', 'a11y-widget' )
-			: __( 'The widget works in standalone mode. Audits, criteria, evidence and anomalies remain outside this diagnosis.', 'a11y-widget' ),
+			? __( 'The admin link is available. The widget does not read RGAA_Audit criteria, evidence or issues.', 'a11y-widget' )
+			: __( 'The widget works in standalone mode. Audits, criteria, evidence and issues remain outside this check.', 'a11y-widget' ),
 		'action_label' => $rgaa_detected && ! empty( $rgaa_integration['admin_url'] ) ? __( 'Open RGAA_Audit', 'a11y-widget' ) : '',
 		'action_url'   => $rgaa_detected && ! empty( $rgaa_integration['admin_url'] ) ? (string) $rgaa_integration['admin_url'] : '',
 	);
 
 	$checks[] = array(
 		'level' => 'ok',
-		'title' => __( 'Local diagnosis only', 'a11y-widget' ),
-		'text'  => __( 'This page does not transmit any data to an external service and does not create any additional user collection.', 'a11y-widget' ),
+		'title' => __( 'Local check only', 'a11y-widget' ),
+		'text'  => __( 'This page sends no data to an external service and collects no additional user data.', 'a11y-widget' ),
 	);
 
 	$summary_level = 'ok';
@@ -2466,9 +1658,9 @@ function a11y_widget_get_widget_health_report() {
 	$summary_text = __( 'No blocking points detected on the local configuration of the widget.', 'a11y-widget' );
 
 	if ( 'warning' === $summary_level ) {
-		$summary_text = __( 'The widget is usable, with at least one point to validate before putting it into production.', 'a11y-widget' );
+		$summary_text = __( 'The widget is usable, with at least one point to confirm before you go live.', 'a11y-widget' );
 	} elseif ( 'error' === $summary_level ) {
-		$summary_text = __( 'A point blocks or seriously weakens the display of the public widget.', 'a11y-widget' );
+		$summary_text = __( 'One problem blocks or seriously affects the public widget.', 'a11y-widget' );
 	}
 
 	return array(
@@ -2481,7 +1673,7 @@ function a11y_widget_get_widget_health_report() {
 				'value' => defined( 'A11Y_WIDGET_VERSION' ) ? A11Y_WIDGET_VERSION : __( 'Not provided', 'a11y-widget' ),
 			),
 			array(
-				'label' => __( 'Front weight', 'a11y-widget' ),
+				'label' => __( 'Front-end weight', 'a11y-widget' ),
 				'value' => sprintf(
 					/* translators: 1: current asset size, 2: asset budget */
 					__( '%1$s / %2$s', 'a11y-widget' ),
@@ -2490,7 +1682,7 @@ function a11y_widget_get_widget_health_report() {
 				),
 			),
 			array(
-				'label' => __( 'Budget perf.', 'a11y-widget' ),
+				'label' => __( 'Performance budget', 'a11y-widget' ),
 				'value' => isset( $performance_budget['status_label'] ) ? (string) $performance_budget['status_label'] : '',
 			),
 			array(
@@ -2507,7 +1699,7 @@ function a11y_widget_get_widget_health_report() {
 				'value' => $background_label,
 			),
 			array(
-				'label' => __( 'Returns', 'a11y-widget' ),
+				'label' => __( 'Feedback', 'a11y-widget' ),
 				'value' => $feedback_enabled ? __( 'Activated', 'a11y-widget' ) : __( 'Disabled', 'a11y-widget' ),
 			),
 			array(
@@ -2537,15 +1729,15 @@ function a11y_widget_get_audit_followup_notices( $statement_options ) {
 	if ( ! empty( $statement_options['enabled'] ) && empty( $statement_options['declaration_url'] ) ) {
 		$notices[] = array(
 			'level' => 'warning',
-			'title' => __( 'Declaration enabled without public URL', 'a11y-widget' ),
-			'text'  => __( 'The widget should only display the declaration when a public verifiable page is populated.', 'a11y-widget' ),
+			'title' => __( 'Statement enabled without a public URL', 'a11y-widget' ),
+			'text'  => __( 'The widget should only show the statement when a public, verifiable page is provided.', 'a11y-widget' ),
 		);
 	}
 
 	if ( $has_audit_data && '' === $audit_url ) {
 		$notices[] = array(
 			'level' => 'warning',
-			'title' => __( 'Unrelated audit data', 'a11y-widget' ),
+			'title' => __( 'Audit data without a linked report', 'a11y-widget' ),
 			'text'  => __( 'Add a link to the report, audit tool, or verifiable summary before posting detailed status.', 'a11y-widget' ),
 		);
 	}
@@ -2553,7 +1745,7 @@ function a11y_widget_get_audit_followup_notices( $statement_options ) {
 	if ( '' !== $rate && 'not_assessed' === $status ) {
 		$notices[] = array(
 			'level' => 'warning',
-			'title' => __( 'Rate entered with an unassessed status', 'a11y-widget' ),
+			'title' => __( 'Rate entered while the status is not assessed', 'a11y-widget' ),
 			'text'  => __( 'The rate should come from an actual audit and be consistent with the declared status.', 'a11y-widget' ),
 		);
 	}
@@ -2575,7 +1767,7 @@ function a11y_widget_get_audit_followup_notices( $statement_options ) {
 			} elseif ( $timestamp < strtotime( '-1 year', $now ) ) {
 				$notices[] = array(
 					'level' => 'info',
-					'title' => __( 'Possibly old audit', 'a11y-widget' ),
+					'title' => __( 'Audit may be outdated', 'a11y-widget' ),
 					'text'  => __( 'Plan a review if the site, theme or content has evolved since this audit.', 'a11y-widget' ),
 				);
 			}
@@ -2585,8 +1777,8 @@ function a11y_widget_get_audit_followup_notices( $statement_options ) {
 	if ( empty( $notices ) ) {
 		$notices[] = array(
 			'level' => 'ok',
-			'title' => __( 'No tracking alerts detected', 'a11y-widget' ),
-			'text'  => __( 'The information provided is consistent for summary public display.', 'a11y-widget' ),
+			'title' => __( 'No follow-up alerts', 'a11y-widget' ),
+			'text'  => __( 'The information provided is consistent and ready for the public summary.', 'a11y-widget' ),
 		);
 	}
 
@@ -2953,69 +2145,11 @@ function a11y_widget_archive_feedback_items( $submitted_ids ) {
 }
 
 /**
- * Delete feedback entries matching a private admin query.
- *
- * @param array<string, mixed> $query_args Additional query arguments.
- *
- * @return int
- */
-function a11y_widget_delete_feedback_posts( $query_args ) {
-	$feedback_ids = get_posts(
-		array_merge(
-			$query_args,
-			array(
-				'post_type'      => a11y_widget_get_feedback_post_type(),
-				'post_status'    => 'private',
-				'posts_per_page' => -1,
-				'fields'         => 'ids',
-				'no_found_rows'  => true,
-			)
-		)
-	);
-	$deleted      = 0;
-
-	foreach ( $feedback_ids as $feedback_id ) {
-		$result = wp_delete_post( (int) $feedback_id, true );
-
-		if ( $result ) {
-			++$deleted;
-		}
-	}
-
-	return $deleted;
-}
-
-/**
- * Permanently delete feedback entries older than the configured retention.
- *
- * @return int Number of deleted entries.
- */
-function a11y_widget_purge_expired_feedback_posts() {
-	$retention = a11y_widget_get_feedback_retention_days();
-
-	if ( 'unlimited' === $retention ) {
-		return 0;
-	}
-
-	return a11y_widget_delete_feedback_posts(
-		array(
-			'date_query' => array(
-				array(
-					'column'    => 'post_date',
-					'before'    => absint( $retention ) . ' days ago',
-					'inclusive' => false,
-				),
-			),
-		)
-	);
-}
-
-/**
  * Handle feedback status changes from the administration.
  */
 function a11y_widget_handle_feedback_status_update() {
 	if ( ! current_user_can( 'manage_options' ) ) {
-		wp_die( esc_html__( 'You do not have permission to modify these returns.', 'a11y-widget' ) );
+		wp_die( esc_html__( 'You do not have permission to edit this feedback.', 'a11y-widget' ) );
 	}
 
 	$feedback_id = isset( $_POST['feedback_id'] ) ? absint( wp_unslash( $_POST['feedback_id'] ) ) : 0;
@@ -3047,7 +2181,7 @@ add_action( 'admin_post_a11y_widget_update_feedback_status', 'a11y_widget_handle
  */
 function a11y_widget_handle_feedback_note_update() {
 	if ( ! current_user_can( 'manage_options' ) ) {
-		wp_die( esc_html__( 'You do not have permission to modify these returns.', 'a11y-widget' ) );
+		wp_die( esc_html__( 'You do not have permission to edit this feedback.', 'a11y-widget' ) );
 	}
 
 	$feedback_id = isset( $_POST['feedback_id'] ) ? absint( wp_unslash( $_POST['feedback_id'] ) ) : 0;
@@ -3082,7 +2216,7 @@ add_action( 'admin_post_a11y_widget_update_feedback_note', 'a11y_widget_handle_f
  */
 function a11y_widget_handle_feedback_delete() {
 	if ( ! current_user_can( 'manage_options' ) ) {
-		wp_die( esc_html__( 'You do not have permission to delete these returns.', 'a11y-widget' ) );
+		wp_die( esc_html__( 'You do not have permission to delete this feedback.', 'a11y-widget' ) );
 	}
 
 	$feedback_id = isset( $_POST['feedback_id'] ) ? absint( wp_unslash( $_POST['feedback_id'] ) ) : 0;
@@ -3107,7 +2241,7 @@ add_action( 'admin_post_a11y_widget_delete_feedback', 'a11y_widget_handle_feedba
  */
 function a11y_widget_handle_feedback_bulk_archive() {
 	if ( ! current_user_can( 'manage_options' ) ) {
-		wp_die( esc_html__( 'You do not have permission to modify these returns.', 'a11y-widget' ) );
+		wp_die( esc_html__( 'You do not have permission to edit this feedback.', 'a11y-widget' ) );
 	}
 
 	check_admin_referer( 'a11y_widget_bulk_archive_feedback' );
@@ -3135,7 +2269,7 @@ add_action( 'admin_post_a11y_widget_bulk_archive_feedback', 'a11y_widget_handle_
  */
 function a11y_widget_handle_feedback_purge_archived() {
 	if ( ! current_user_can( 'manage_options' ) ) {
-		wp_die( esc_html__( 'You do not have permission to purge these returns.', 'a11y-widget' ) );
+		wp_die( esc_html__( 'You do not have permission to purge this feedback.', 'a11y-widget' ) );
 	}
 
 	check_admin_referer( 'a11y_widget_purge_archived_feedback' );
@@ -3165,7 +2299,7 @@ add_action( 'admin_post_a11y_widget_purge_archived_feedback', 'a11y_widget_handl
  */
 function a11y_widget_handle_feedback_purge_old() {
 	if ( ! current_user_can( 'manage_options' ) ) {
-		wp_die( esc_html__( 'You do not have permission to purge these returns.', 'a11y-widget' ) );
+		wp_die( esc_html__( 'You do not have permission to purge this feedback.', 'a11y-widget' ) );
 	}
 
 	check_admin_referer( 'a11y_widget_purge_old_feedback' );
@@ -3221,7 +2355,7 @@ function a11y_widget_put_feedback_csv_row( $output, $row ) {
  */
 function a11y_widget_handle_feedback_export() {
 	if ( ! current_user_can( 'manage_options' ) ) {
-		wp_die( esc_html__( 'You do not have permission to export these returns.', 'a11y-widget' ) );
+		wp_die( esc_html__( 'You do not have permission to export this feedback.', 'a11y-widget' ) );
 	}
 
 	check_admin_referer( 'a11y_widget_export_feedback' );
@@ -3434,7 +2568,7 @@ function a11y_widget_render_admin_page() {
 		),
 		'text_subtle'      => array(
 			'label'       => __( 'Secondary text', 'a11y-widget' ),
-			'description' => __( 'Color of descriptions and less priority information.', 'a11y-widget' ),
+			'description' => __( 'Color of descriptions and secondary information.', 'a11y-widget' ),
 		),
 		'border'           => array(
 			'label'       => __( 'Borders', 'a11y-widget' ),
@@ -3443,11 +2577,11 @@ function a11y_widget_render_admin_page() {
 	);
 	$background_mode_choices = array(
 		'modal'       => array(
-			'label'       => __( 'Modal mode (site in frozen background)', 'a11y-widget' ),
+			'label'       => __( 'Modal mode (site frozen in the background)', 'a11y-widget' ),
 			'description' => __( 'Hides the background, locks scrolling, and traps the focus in the module.', 'a11y-widget' ),
 		),
 		'interactive' => array(
-			'label'       => __( 'Interactive mode (manipulatable site)', 'a11y-widget' ),
+			'label'       => __( 'Interactive mode (site stays usable)', 'a11y-widget' ),
 			'description' => __( 'Leaves the page active: no mask, no scroll lock and no focus trap.', 'a11y-widget' ),
 		),
 	);
@@ -3470,7 +2604,7 @@ function a11y_widget_render_admin_page() {
 			<a id="a11y-widget-tab-features" class="nav-tab" href="#a11y-widget-settings-features" data-a11y-settings-tab data-a11y-settings-owner="features"><?php esc_html_e( 'Features', 'a11y-widget' ); ?></a>
 			<a id="a11y-widget-tab-reading" class="nav-tab" href="#a11y-widget-settings-reading" data-a11y-settings-tab data-a11y-settings-owner="reading"><?php esc_html_e( 'Reading', 'a11y-widget' ); ?></a>
 			<a id="a11y-widget-tab-statement" class="nav-tab" href="#a11y-widget-settings-statement" data-a11y-settings-tab data-a11y-settings-owner="statement"><?php esc_html_e( 'Statement', 'a11y-widget' ); ?></a>
-			<a id="a11y-widget-tab-feedback" class="nav-tab" href="#a11y-widget-settings-feedback" data-a11y-settings-tab data-a11y-settings-owner="feedback"><?php esc_html_e( 'Returns', 'a11y-widget' ); ?></a>
+			<a id="a11y-widget-tab-feedback" class="nav-tab" href="#a11y-widget-settings-feedback" data-a11y-settings-tab data-a11y-settings-owner="feedback"><?php esc_html_e( 'Feedback', 'a11y-widget' ); ?></a>
 			<a id="a11y-widget-tab-config" class="nav-tab" href="#a11y-widget-settings-config" data-a11y-settings-tab data-a11y-settings-owner="config"><?php esc_html_e( 'Configuration', 'a11y-widget' ); ?></a>
 		</nav>
 
@@ -3486,7 +2620,7 @@ function a11y_widget_render_admin_page() {
 			></p>
 
 			<fieldset id="a11y-widget-settings-behavior" class="a11y-widget-admin-card a11y-widget-admin-background" data-a11y-settings-panel-owner="behavior">
-				<legend><?php esc_html_e( 'Background Site Behavior', 'a11y-widget' ); ?></legend>
+				<legend><?php esc_html_e( 'Behavior of the site in the background', 'a11y-widget' ); ?></legend>
 				<p class="description">
 					<?php esc_html_e( 'Choose whether opening the module should freeze the site or leave it accessible.', 'a11y-widget' ); ?>
 				</p>
@@ -3699,7 +2833,7 @@ function a11y_widget_render_admin_page() {
 			</fieldset>
 
 			<fieldset id="a11y-widget-settings-features" class="a11y-widget-admin-card a11y-widget-admin-force-all" data-a11y-settings-panel-owner="features">
-				<legend class="screen-reader-text"><?php esc_html_e( 'Feature View', 'a11y-widget' ); ?></legend>
+				<legend class="screen-reader-text"><?php esc_html_e( 'Feature display', 'a11y-widget' ); ?></legend>
 				<label for="a11y-widget-force-all">
 					<input type="hidden" name="<?php echo esc_attr( $force_all_option_key ); ?>" value="0" />
 					<input
@@ -3732,13 +2866,13 @@ function a11y_widget_render_admin_page() {
 							/>
 							<?php
 							// translators: %s is an HTML heading level such as H2.
-							echo esc_html( sprintf( __( 'Titles %s', 'a11y-widget' ), strtoupper( $heading_level ) ) );
+							echo esc_html( sprintf( __( 'Headings %s', 'a11y-widget' ), strtoupper( $heading_level ) ) );
 							?>
 						</label>
 					<?php endforeach; ?>
 				</div>
 				<div class="a11y-widget-admin-reading-guide__field">
-					<label for="a11y-widget-reading-guide-syllable-selector"><?php esc_html_e( 'Areas to syllable', 'a11y-widget' ); ?></label>
+					<label for="a11y-widget-reading-guide-syllable-selector"><?php esc_html_e( 'Areas to split into syllables', 'a11y-widget' ); ?></label>
 					<input
 						type="text"
 						id="a11y-widget-reading-guide-syllable-selector"
@@ -3747,7 +2881,7 @@ function a11y_widget_render_admin_page() {
 						value="<?php echo esc_attr( $syllable_selectors ); ?>"
 					/>
 					<p class="description">
-						<?php esc_html_e( 'Specify CSS selectors, separated by commas, to define the elements affected by syllabic separation.', 'a11y-widget' ); ?>
+						<?php esc_html_e( 'Enter CSS selectors, separated by commas, to choose the elements that are split into syllables.', 'a11y-widget' ); ?>
 					</p>
 				</div>
 			</fieldset>
@@ -3767,7 +2901,7 @@ function a11y_widget_render_admin_page() {
 						value="1"
 						<?php checked( ! empty( $statement_options['enabled'] ) ); ?>
 					/>
-					<?php esc_html_e( 'Show declaration in widget', 'a11y-widget' ); ?>
+					<?php esc_html_e( 'Show the statement in the widget', 'a11y-widget' ); ?>
 				</label>
 
 				<div class="a11y-widget-admin-statement__fields">
@@ -3797,7 +2931,7 @@ function a11y_widget_render_admin_page() {
 					<a href="<?php echo esc_url( $audit_admin_url ); ?>" class="button button-secondary">
 						<?php esc_html_e( 'Open Audit and monitoring', 'a11y-widget' ); ?>
 					</a>
-					<span class="description"><?php esc_html_e( 'The detailed audit information remains in the admin and does not load the widget menu.', 'a11y-widget' ); ?></span>
+					<span class="description"><?php esc_html_e( 'Detailed audit information stays in the administration and does not clutter the widget menu.', 'a11y-widget' ); ?></span>
 				</p>
 			</fieldset>
 
@@ -3820,7 +2954,7 @@ function a11y_widget_render_admin_page() {
 				</label>
 
 				<div class="a11y-widget-admin-feedback-settings__field">
-					<label for="a11y-widget-feedback-retention-days"><?php esc_html_e( 'Shelf life of returns', 'a11y-widget' ); ?></label>
+					<label for="a11y-widget-feedback-retention-days"><?php esc_html_e( 'Feedback retention period', 'a11y-widget' ); ?></label>
 					<select
 						id="a11y-widget-feedback-retention-days"
 						name="<?php echo esc_attr( $feedback_retention_key ); ?>"
@@ -3832,20 +2966,20 @@ function a11y_widget_render_admin_page() {
 						<?php endforeach; ?>
 					</select>
 					<p class="description">
-						<?php esc_html_e( 'This duration powers the daily auto purge and the manual purge button for expired returns.', 'a11y-widget' ); ?>
+						<?php esc_html_e( 'This period controls the daily automatic purge and the manual purge button for expired feedback.', 'a11y-widget' ); ?>
 					</p>
 				</div>
 
 				<p class="a11y-widget-admin-statement__tool">
 					<a href="<?php echo esc_url( admin_url( 'admin.php?page=a11y-widget-feedback' ) ); ?>" class="button button-secondary">
-						<?php esc_html_e( 'Open received returns', 'a11y-widget' ); ?>
+						<?php esc_html_e( 'Open received feedback', 'a11y-widget' ); ?>
 					</a>
-					<span class="description"><?php esc_html_e( 'Returns are stored privately in the administration. The widget asks for consent before sending.', 'a11y-widget' ); ?></span>
+					<span class="description"><?php esc_html_e( 'Feedback is stored privately in the administration. The widget asks for consent before sending.', 'a11y-widget' ); ?></span>
 				</p>
 			</fieldset>
 
 			<fieldset class="a11y-widget-admin-card" data-a11y-settings-panel-owner="feedback">
-				<legend><?php esc_html_e( 'Retention during uninstallation', 'a11y-widget' ); ?></legend>
+				<legend><?php esc_html_e( 'Data kept on uninstall', 'a11y-widget' ); ?></legend>
 				<input type="hidden" name="<?php echo esc_attr( $delete_data_option ); ?>" value="0" />
 				<label for="a11y-widget-delete-data-on-uninstall">
 					<input
@@ -3855,10 +2989,10 @@ function a11y_widget_render_admin_page() {
 						value="1"
 						<?php checked( $delete_data_enabled ); ?>
 					/>
-					<?php esc_html_e( 'Permanently delete settings and returns during uninstallation', 'a11y-widget' ); ?>
+					<?php esc_html_e( 'Permanently delete settings and feedback on uninstall', 'a11y-widget' ); ?>
 				</label>
 				<p class="description">
-					<?php esc_html_e( 'Option disabled by default. If checked, uninstallation removes plugin options and all private returns; this action is irreversible.', 'a11y-widget' ); ?>
+					<?php esc_html_e( 'Off by default. If checked, uninstalling removes the plugin options and all private feedback. This cannot be undone.', 'a11y-widget' ); ?>
 				</p>
 			</fieldset>
 
@@ -4130,7 +3264,7 @@ function a11y_widget_render_admin_page() {
 															<?php
 															printf(
 																/* translators: %s: feature label */
-																esc_html__( 'Hide “%s” functionality from users', 'a11y-widget' ),
+																esc_html__( 'Hide the “%s” feature from visitors', 'a11y-widget' ),
 																esc_html( wp_strip_all_tags( $feature_label ) )
 															);
 															?>
@@ -4147,7 +3281,7 @@ function a11y_widget_render_admin_page() {
 															<span
 																class="a11y-widget-switch__state"
 																data-state-visible="<?php echo esc_attr_x( 'Visible', 'feature state', 'a11y-widget' ); ?>"
-																data-state-hidden="<?php echo esc_attr_x( 'Mask', 'feature state', 'a11y-widget' ); ?>"
+																data-state-hidden="<?php echo esc_attr_x( 'Hidden', 'feature state', 'a11y-widget' ); ?>"
 															></span>
 														</span>
 													</label>
@@ -4227,7 +3361,7 @@ function a11y_widget_render_admin_page() {
 															<?php
 															printf(
 																/* translators: %s: feature label */
-																esc_html__( 'Hide “%s” functionality from users', 'a11y-widget' ),
+																esc_html__( 'Hide the “%s” feature from visitors', 'a11y-widget' ),
 																esc_html( wp_strip_all_tags( $sub_label ) )
 															);
 															?>
@@ -4245,7 +3379,7 @@ function a11y_widget_render_admin_page() {
 																	<span
 																		class="a11y-widget-switch__state"
 																		data-state-visible="<?php echo esc_attr_x( 'Visible', 'feature state', 'a11y-widget' ); ?>"
-																		data-state-hidden="<?php echo esc_attr_x( 'Mask', 'feature state', 'a11y-widget' ); ?>"
+																		data-state-hidden="<?php echo esc_attr_x( 'Hidden', 'feature state', 'a11y-widget' ); ?>"
 																	></span>
 																</span>
 															</label>
@@ -4330,7 +3464,7 @@ function a11y_widget_render_admin_page() {
 				<div class="a11y-widget-admin-config-transfer__panel">
 					<h3><?php esc_html_e( 'JSON export', 'a11y-widget' ); ?></h3>
 					<p class="description">
-						<?php esc_html_e( 'The file contains settings for the panel, appearance, summary declaration, scope, and feature order.', 'a11y-widget' ); ?>
+						<?php esc_html_e( 'The file contains settings for the panel, appearance, summary statement, scope, and feature order.', 'a11y-widget' ); ?>
 					</p>
 					<a class="button button-secondary" href="<?php echo esc_url( $configuration_export_url ); ?>">
 						<?php esc_html_e( 'Export configuration', 'a11y-widget' ); ?>
@@ -4353,7 +3487,7 @@ function a11y_widget_render_admin_page() {
 						required
 					></textarea>
 					<p class="description">
-						<?php esc_html_e( 'The import only replaces the options recognized by the current schema. Returns received are never deleted or imported.', 'a11y-widget' ); ?>
+						<?php esc_html_e( 'The import only replaces the options recognized by the current schema. Received feedback is never deleted or imported.', 'a11y-widget' ); ?>
 					</p>
 					<button type="submit" class="button button-primary">
 						<?php esc_html_e( 'Import this configuration', 'a11y-widget' ); ?>
@@ -4441,7 +3575,7 @@ function a11y_widget_render_setup_assistant_page() {
 		),
 		'interactive' => array(
 			'label'       => __( 'Interactive mode', 'a11y-widget' ),
-			'description' => __( 'The site remains manipulable while the panel is open. To be reserved for sites already well tested on the keyboard.', 'a11y-widget' ),
+			'description' => __( 'The site stays usable while the panel is open. Use it only on sites already well tested with a keyboard.', 'a11y-widget' ),
 		),
 	);
 	$scope_choices              = a11y_widget_get_setup_assistant_feature_scope_choices();
@@ -4472,13 +3606,13 @@ function a11y_widget_render_setup_assistant_page() {
 	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only redirect notice key produced by the nonce-protected setup handler.
 	$message_key = isset( $_GET['a11y_setup_message'] ) ? sanitize_key( (string) wp_unslash( $_GET['a11y_setup_message'] ) ) : '';
 	$messages    = array(
-		'saved' => __( 'Saved guided setup.', 'a11y-widget' ),
+		'saved' => __( 'Guided setup saved.', 'a11y-widget' ),
 	);
 	?>
 	<div class="wrap a11y-widget-admin a11y-widget-admin-setup">
 		<h1><?php esc_html_e( 'Setup Wizard', 'a11y-widget' ); ?></h1>
 		<p class="a11y-widget-admin__intro">
-			<?php esc_html_e( 'Configure the widget\'s structuring choices without going through all the settings. The detailed RGAA_Audit data remains in the companion application.', 'a11y-widget' ); ?>
+			<?php esc_html_e( 'Set the main widget choices without going through every setting. Detailed RGAA_Audit data stays in the companion application.', 'a11y-widget' ); ?>
 		</p>
 
 		<?php if ( isset( $messages[ $message_key ] ) ) : ?>
@@ -4496,7 +3630,7 @@ function a11y_widget_render_setup_assistant_page() {
 			</div>
 			<dl class="a11y-widget-admin-setup-metrics">
 				<div>
-					<dt><?php esc_html_e( 'Fashion', 'a11y-widget' ); ?></dt>
+					<dt><?php esc_html_e( 'Mode', 'a11y-widget' ); ?></dt>
 					<dd><?php echo 'interactive' === $background_mode ? esc_html__( 'Interactive', 'a11y-widget' ) : esc_html__( 'Modal', 'a11y-widget' ); ?></dd>
 				</div>
 				<div>
@@ -4505,7 +3639,7 @@ function a11y_widget_render_setup_assistant_page() {
 						<?php
 						printf(
 							/* translators: 1: visible feature count, 2: total feature count */
-							esc_html__( '%1$d visible on %2$d', 'a11y-widget' ),
+							esc_html__( '%1$d of %2$d visible', 'a11y-widget' ),
 							absint( $visible_features ),
 							absint( $total_features )
 						);
@@ -4513,7 +3647,7 @@ function a11y_widget_render_setup_assistant_page() {
 					</dd>
 				</div>
 				<div>
-					<dt><?php esc_html_e( 'Returns', 'a11y-widget' ); ?></dt>
+					<dt><?php esc_html_e( 'Feedback', 'a11y-widget' ); ?></dt>
 					<dd><?php echo $feedback_enabled ? esc_html__( 'Activated', 'a11y-widget' ) : esc_html__( 'Disabled', 'a11y-widget' ); ?></dd>
 				</div>
 				<div>
@@ -4562,7 +3696,7 @@ function a11y_widget_render_setup_assistant_page() {
 					<span class="a11y-widget-admin-setup-step__number" aria-hidden="true">2</span>
 					<fieldset>
 						<legend><?php esc_html_e( 'Visible features', 'a11y-widget' ); ?></legend>
-						<p class="description"><?php esc_html_e( 'Choose a starting perimeter. The complete settings remain available afterwards to adjust feature by feature.', 'a11y-widget' ); ?></p>
+						<p class="description"><?php esc_html_e( 'Choose a starting scope. The full settings remain available to adjust each feature.', 'a11y-widget' ); ?></p>
 						<div class="a11y-widget-admin-setup-choice-grid">
 							<?php
 							foreach ( $scope_choices as $scope_slug => $scope_choice ) :
@@ -4573,7 +3707,7 @@ function a11y_widget_render_setup_assistant_page() {
 								if ( empty( $scope_choice['preserve_features'] ) && empty( $scope_choice['force_all'] ) ) {
 									$visible_count = sprintf(
 										/* translators: %d: visible feature count */
-										_n( '%d visible functionality', '%d visible features', count( $scope_choice['visible_slugs'] ), 'a11y-widget' ),
+										_n( '%d visible feature', '%d visible features', count( $scope_choice['visible_slugs'] ), 'a11y-widget' ),
 										count( $scope_choice['visible_slugs'] )
 									);
 								} elseif ( ! empty( $scope_choice['force_all'] ) ) {
@@ -4605,7 +3739,7 @@ function a11y_widget_render_setup_assistant_page() {
 				<li class="a11y-widget-admin-card a11y-widget-admin-setup-step">
 					<span class="a11y-widget-admin-setup-step__number" aria-hidden="true">3</span>
 					<fieldset>
-						<legend><?php esc_html_e( 'Declaration and returns', 'a11y-widget' ); ?></legend>
+						<legend><?php esc_html_e( 'Statement and feedback', 'a11y-widget' ); ?></legend>
 						<p class="description"><?php esc_html_e( 'Keep the public statement and user feedback in the widget. Detailed compliance monitoring remains on the administration or RGAA_Audit side.', 'a11y-widget' ); ?></p>
 
 						<div class="a11y-widget-admin-setup-two-columns">
@@ -4623,7 +3757,7 @@ function a11y_widget_render_setup_assistant_page() {
 									/>
 									<?php esc_html_e( 'View published statement', 'a11y-widget' ); ?>
 								</label>
-								<label for="a11y-widget-setup-declaration-url"><?php esc_html_e( 'Declaration URL', 'a11y-widget' ); ?></label>
+								<label for="a11y-widget-setup-declaration-url"><?php esc_html_e( 'Statement URL', 'a11y-widget' ); ?></label>
 								<input
 									type="url"
 									id="a11y-widget-setup-declaration-url"
@@ -4632,7 +3766,7 @@ function a11y_widget_render_setup_assistant_page() {
 									placeholder="<?php echo esc_attr( home_url( '/declaration-accessibilite/' ) ); ?>"
 									<?php disabled( ! $statement_enabled ); ?>
 								/>
-								<p class="description"><?php esc_html_e( 'The wizard does not modify internal notes, evidence, criteria or audit anomalies.', 'a11y-widget' ); ?></p>
+								<p class="description"><?php esc_html_e( 'The wizard does not change internal notes, evidence, criteria or audit issues.', 'a11y-widget' ); ?></p>
 							</div>
 
 							<div class="a11y-widget-admin-setup-field-group">
@@ -4649,7 +3783,7 @@ function a11y_widget_render_setup_assistant_page() {
 									/>
 									<?php esc_html_e( 'Collect feedback in WordPress', 'a11y-widget' ); ?>
 								</label>
-								<label for="a11y-widget-setup-feedback-retention"><?php esc_html_e( 'Retention of returns', 'a11y-widget' ); ?></label>
+								<label for="a11y-widget-setup-feedback-retention"><?php esc_html_e( 'Feedback retention', 'a11y-widget' ); ?></label>
 								<select id="a11y-widget-setup-feedback-retention" name="a11y_widget_setup_feedback_retention" <?php disabled( ! $feedback_enabled ); ?>>
 									<?php foreach ( $feedback_retention_choices as $retention_value => $retention_label ) : ?>
 										<option value="<?php echo esc_attr( $retention_value ); ?>" <?php selected( $feedback_retention, $retention_value ); ?>>
@@ -4666,14 +3800,14 @@ function a11y_widget_render_setup_assistant_page() {
 				<li class="a11y-widget-admin-card a11y-widget-admin-setup-step">
 					<span class="a11y-widget-admin-setup-step__number" aria-hidden="true">4</span>
 					<section aria-labelledby="a11y-widget-setup-summary-title">
-						<h2 id="a11y-widget-setup-summary-title"><?php esc_html_e( 'Summary before recording', 'a11y-widget' ); ?></h2>
+						<h2 id="a11y-widget-setup-summary-title"><?php esc_html_e( 'Summary before saving', 'a11y-widget' ); ?></h2>
 						<ul class="a11y-widget-admin-setup-summary" data-setup-summary>
 							<li>
 								<strong><?php esc_html_e( 'Opening mode:', 'a11y-widget' ); ?></strong>
 								<span data-setup-summary-mode><?php echo 'interactive' === $background_mode ? esc_html__( 'Interactive mode', 'a11y-widget' ) : esc_html__( 'Modal mode', 'a11y-widget' ); ?></span>
 							</li>
 							<li>
-								<strong><?php esc_html_e( 'Visible perimeter:', 'a11y-widget' ); ?></strong>
+								<strong><?php esc_html_e( 'Visible scope:', 'a11y-widget' ); ?></strong>
 								<span data-setup-summary-scope><?php echo esc_html( $scope_choices[ $current_scope ]['label'] ?? '' ); ?></span>
 							</li>
 							<li>
@@ -4681,17 +3815,17 @@ function a11y_widget_render_setup_assistant_page() {
 								<span data-setup-summary-statement><?php echo $statement_enabled ? esc_html__( 'Activated', 'a11y-widget' ) : esc_html__( 'Disabled', 'a11y-widget' ); ?></span>
 							</li>
 							<li>
-								<strong><?php esc_html_e( 'Returns:', 'a11y-widget' ); ?></strong>
+								<strong><?php esc_html_e( 'Feedback:', 'a11y-widget' ); ?></strong>
 								<span data-setup-summary-feedback><?php echo $feedback_enabled ? esc_html__( 'Activated', 'a11y-widget' ) : esc_html__( 'Disabled', 'a11y-widget' ); ?></span>
 							</li>
-							<li><?php esc_html_e( 'The opening mode, visible perimeter, public declaration and returns can be updated.', 'a11y-widget' ); ?></li>
+							<li><?php esc_html_e( 'The opening mode, visible scope, public statement and feedback can be updated.', 'a11y-widget' ); ?></li>
 							<li><?php esc_html_e( 'Existing internal audit notes are retained.', 'a11y-widget' ); ?></li>
-							<li><?php esc_html_e( 'RGAA_Audit is only reported here. No criteria, evidence, anomalies or reports are read by this assistant.', 'a11y-widget' ); ?></li>
+							<li><?php esc_html_e( 'This wizard only shows whether RGAA_Audit is present. It reads no criteria, evidence, issues or reports.', 'a11y-widget' ); ?></li>
 						</ul>
 
 						<div class="a11y-widget-admin-setup-rgaa">
 							<strong><?php esc_html_e( 'RGAA_Audit connection', 'a11y-widget' ); ?></strong>
-							<span><?php echo $rgaa_detected ? esc_html__( 'Available for status reading', 'a11y-widget' ) : esc_html__( 'Undetected, the widget remains autonomous', 'a11y-widget' ); ?></span>
+							<span><?php echo $rgaa_detected ? esc_html__( 'Available for status only', 'a11y-widget' ) : esc_html__( 'Not detected, the widget works on its own', 'a11y-widget' ); ?></span>
 							<?php if ( ! empty( $rgaa_integration['admin_url'] ) ) : ?>
 								<a class="button button-secondary" href="<?php echo esc_url( (string) $rgaa_integration['admin_url'] ); ?>">
 									<?php esc_html_e( 'Open RGAA_Audit', 'a11y-widget' ); ?>
@@ -4736,16 +3870,16 @@ function a11y_widget_render_profile_presets_page() {
 	<div class="wrap a11y-widget-admin a11y-widget-admin-profiles">
 		<h1><?php esc_html_e( 'Comfort profiles', 'a11y-widget' ); ?></h1>
 		<p class="a11y-widget-admin__intro">
-			<?php esc_html_e( 'Adjust the quick profiles displayed in the widget. They remain convenience shortcuts and do not replace either a user choice or RGAA_Audit.', 'a11y-widget' ); ?>
+			<?php esc_html_e( 'Adjust the quick profiles displayed in the widget. They are comfort shortcuts and replace neither the visitor\'s choice nor RGAA_Audit.', 'a11y-widget' ); ?>
 		</p>
 
 		<?php settings_errors(); ?>
 
 		<section class="a11y-widget-admin-card a11y-widget-admin-profile-overview" aria-labelledby="a11y-widget-profiles-overview-title">
 			<div class="a11y-widget-admin-profile-overview__body">
-				<h2 id="a11y-widget-profiles-overview-title"><?php esc_html_e( 'Widget-side publishing', 'a11y-widget' ); ?></h2>
+				<h2 id="a11y-widget-profiles-overview-title"><?php esc_html_e( 'Visibility in the widget', 'a11y-widget' ); ?></h2>
 				<p class="description">
-					<?php esc_html_e( 'A deactivated profile disappears from the public panel and can no longer be sent as an active profile in a user feedback.', 'a11y-widget' ); ?>
+					<?php esc_html_e( 'A disabled profile disappears from the public panel and can no longer be sent with user feedback.', 'a11y-widget' ); ?>
 				</p>
 			</div>
 			<dl class="a11y-widget-admin-profile-metrics">
@@ -4772,7 +3906,7 @@ function a11y_widget_render_profile_presets_page() {
 					<?php esc_html_e( 'Open the wizard', 'a11y-widget' ); ?>
 				</a>
 				<a class="button button-secondary" href="<?php echo esc_url( admin_url( 'admin.php?page=a11y-widget' ) ); ?>">
-					<?php esc_html_e( 'Complete settings', 'a11y-widget' ); ?>
+					<?php esc_html_e( 'Full settings', 'a11y-widget' ); ?>
 				</a>
 			</div>
 		</section>
@@ -4829,7 +3963,7 @@ function a11y_widget_render_profile_presets_page() {
 
 						<div class="a11y-widget-admin-profile-fields">
 							<div class="a11y-widget-admin-profile-field">
-								<label for="<?php echo esc_attr( $profile_field_id ); ?>-label"><?php esc_html_e( 'Wording', 'a11y-widget' ); ?></label>
+								<label for="<?php echo esc_attr( $profile_field_id ); ?>-label"><?php esc_html_e( 'Label', 'a11y-widget' ); ?></label>
 								<input
 									type="text"
 									id="<?php echo esc_attr( $profile_field_id ); ?>-label"
@@ -4839,7 +3973,7 @@ function a11y_widget_render_profile_presets_page() {
 							</div>
 
 							<div class="a11y-widget-admin-profile-field">
-								<label for="<?php echo esc_attr( $profile_field_id ); ?>-hint"><?php esc_html_e( 'Short help', 'a11y-widget' ); ?></label>
+								<label for="<?php echo esc_attr( $profile_field_id ); ?>-hint"><?php esc_html_e( 'Short help text', 'a11y-widget' ); ?></label>
 								<textarea
 									id="<?php echo esc_attr( $profile_field_id ); ?>-hint"
 									name="<?php echo esc_attr( $option_name . '[' . $profile_key . '][hint]' ); ?>"
@@ -4849,7 +3983,7 @@ function a11y_widget_render_profile_presets_page() {
 						</div>
 
 						<div class="a11y-widget-admin-profile-feature-block">
-							<span class="a11y-widget-admin-profile-feature-block__label"><?php esc_html_e( 'Settings applied', 'a11y-widget' ); ?></span>
+							<span class="a11y-widget-admin-profile-feature-block__label"><?php esc_html_e( 'Applied settings', 'a11y-widget' ); ?></span>
 							<div class="a11y-widget-admin-profile-feature-grid">
 								<?php
 								foreach ( $feature_choices as $feature_slug => $feature_choice ) :
@@ -4932,7 +4066,7 @@ function a11y_widget_render_health_page() {
 	<div class="wrap a11y-widget-admin a11y-widget-admin-health">
 		<h1><?php esc_html_e( 'Widget health', 'a11y-widget' ); ?></h1>
 		<p class="a11y-widget-admin__intro">
-			<?php esc_html_e( 'Local diagnostics of the widget configuration. No external calls are made and RGAA_Audit criteria, evidence or anomalies are not read here.', 'a11y-widget' ); ?>
+			<?php esc_html_e( 'Local check of the widget configuration. No external calls are made, and RGAA_Audit criteria, evidence or issues are not read here.', 'a11y-widget' ); ?>
 		</p>
 
 		<section class="a11y-widget-admin-card a11y-widget-admin-health-summary" aria-labelledby="a11y-widget-health-summary-title">
@@ -4941,7 +4075,7 @@ function a11y_widget_render_health_page() {
 					<?php echo esc_html( $status_label ); ?>
 				</span>
 				<div>
-					<h2 id="a11y-widget-health-summary-title"><?php esc_html_e( 'Local diagnosis', 'a11y-widget' ); ?></h2>
+					<h2 id="a11y-widget-health-summary-title"><?php esc_html_e( 'Local check', 'a11y-widget' ); ?></h2>
 					<p class="description"><?php echo esc_html( $summary ); ?></p>
 				</div>
 			</div>
@@ -4957,7 +4091,7 @@ function a11y_widget_render_health_page() {
 		</section>
 
 		<section class="a11y-widget-admin-card a11y-widget-admin-health-checks" aria-labelledby="a11y-widget-health-checks-title">
-			<h2 class="a11y-widget-admin-section__title" id="a11y-widget-health-checks-title"><?php esc_html_e( 'Local controls', 'a11y-widget' ); ?></h2>
+			<h2 class="a11y-widget-admin-section__title" id="a11y-widget-health-checks-title"><?php esc_html_e( 'Local checks', 'a11y-widget' ); ?></h2>
 			<ul class="a11y-widget-admin-health-checks__list">
 				<?php foreach ( $checks as $check ) : ?>
 					<?php
@@ -4986,9 +4120,9 @@ function a11y_widget_render_health_page() {
 		</section>
 
 		<section class="a11y-widget-admin-card a11y-widget-admin-health-actions" aria-labelledby="a11y-widget-health-actions-title">
-			<h2 class="a11y-widget-admin-section__title" id="a11y-widget-health-actions-title"><?php esc_html_e( 'Recommended continuation', 'a11y-widget' ); ?></h2>
+			<h2 class="a11y-widget-admin-section__title" id="a11y-widget-health-actions-title"><?php esc_html_e( 'Recommended next step', 'a11y-widget' ); ?></h2>
 			<?php if ( empty( $actions ) ) : ?>
-				<p class="description"><?php esc_html_e( 'No blocking action has been reported. Keep a keyboard/front recipe before publishing.', 'a11y-widget' ); ?></p>
+				<p class="description"><?php esc_html_e( 'No blocking action reported. Still run a keyboard and front-end test before publishing.', 'a11y-widget' ); ?></p>
 			<?php else : ?>
 				<ul class="a11y-widget-admin-health-actions__list">
 					<?php foreach ( $actions as $action ) : ?>
@@ -5037,15 +4171,15 @@ function a11y_widget_render_audit_page() {
 	<div class="wrap a11y-widget-admin a11y-widget-admin-audit">
 		<h1><?php esc_html_e( 'Audit and monitoring', 'a11y-widget' ); ?></h1>
 		<p class="a11y-widget-admin__intro">
-			<?php esc_html_e( 'This screen keeps an audit summary on the administration side. RGAA_Audit remains the reference application for criteria, evidence, anomalies and reports; the public widget remains limited to a summary declaration.', 'a11y-widget' ); ?>
+			<?php esc_html_e( 'This screen keeps an audit summary in the administration. RGAA_Audit remains the reference application for criteria, evidence, issues and reports; the public widget only shows a summary statement.', 'a11y-widget' ); ?>
 		</p>
 
 		<div class="a11y-widget-admin-audit__layout">
 			<section class="a11y-widget-admin-card a11y-widget-admin-audit-summary-card">
-				<h2 class="a11y-widget-admin-section__title"><?php esc_html_e( 'Tracking Status', 'a11y-widget' ); ?></h2>
+				<h2 class="a11y-widget-admin-section__title"><?php esc_html_e( 'Follow-up status', 'a11y-widget' ); ?></h2>
 				<dl class="a11y-widget-admin-audit-summary">
 					<div>
-						<dt><?php esc_html_e( 'Display in widget', 'a11y-widget' ); ?></dt>
+						<dt><?php esc_html_e( 'Shown in the widget', 'a11y-widget' ); ?></dt>
 						<dd><?php echo ! empty( $statement_options['enabled'] ) ? esc_html__( 'Enabled', 'a11y-widget' ) : esc_html__( 'Off', 'a11y-widget' ); ?></dd>
 					</div>
 					<div>
@@ -5053,7 +4187,7 @@ function a11y_widget_render_audit_page() {
 						<dd><?php echo ! empty( $statement_options['declaration_url'] ) ? esc_html__( 'URL entered', 'a11y-widget' ) : esc_html__( 'Not provided', 'a11y-widget' ); ?></dd>
 					</div>
 					<div>
-						<dt><?php esc_html_e( 'Status declared', 'a11y-widget' ); ?></dt>
+						<dt><?php esc_html_e( 'Declared status', 'a11y-widget' ); ?></dt>
 						<dd><?php echo esc_html( $statement_status_label ); ?></dd>
 					</div>
 					<div>
@@ -5084,7 +4218,7 @@ function a11y_widget_render_audit_page() {
 			</section>
 
 			<section class="a11y-widget-admin-card a11y-widget-admin-audit-notices">
-				<h2 class="a11y-widget-admin-section__title"><?php esc_html_e( 'Points of vigilance', 'a11y-widget' ); ?></h2>
+				<h2 class="a11y-widget-admin-section__title"><?php esc_html_e( 'Points to watch', 'a11y-widget' ); ?></h2>
 				<ul class="a11y-widget-admin-audit-notices__list">
 					<?php foreach ( $followup_notices as $notice ) : ?>
 						<?php
@@ -5101,7 +4235,7 @@ function a11y_widget_render_audit_page() {
 			<section class="a11y-widget-admin-card a11y-widget-admin-rgaa-integration" aria-labelledby="a11y-widget-rgaa-integration-title">
 				<h2 class="a11y-widget-admin-section__title" id="a11y-widget-rgaa-integration-title"><?php esc_html_e( 'RGAA_Audit integration', 'a11y-widget' ); ?></h2>
 				<p class="description">
-					<?php esc_html_e( 'This card only verifies the link with the companion application. The widget remains read-only on this scope: it does not read the criteria grid, does not calculate compliance and does not create an RGAA anomaly automatically.', 'a11y-widget' ); ?>
+					<?php esc_html_e( 'This card only checks the link with the companion application. The widget stays read-only here: it does not read the criteria grid, calculate compliance or create RGAA issues automatically.', 'a11y-widget' ); ?>
 				</p>
 				<p class="description">
 					<?php esc_html_e( 'Public comfort actions such as turning off active settings or erasing preferences never modify RGAA_Audit data.', 'a11y-widget' ); ?>
@@ -5125,18 +4259,18 @@ function a11y_widget_render_audit_page() {
 						<dd><?php echo '' !== $rgaa_audit_admin_url ? esc_html__( 'Available', 'a11y-widget' ) : esc_html__( 'Unavailable or hidden', 'a11y-widget' ); ?></dd>
 					</div>
 					<div>
-						<dt><?php esc_html_e( 'Binding mode', 'a11y-widget' ); ?></dt>
+						<dt><?php esc_html_e( 'Link mode', 'a11y-widget' ); ?></dt>
 						<dd><?php echo esc_html( $rgaa_mode ); ?></dd>
 					</div>
 				</dl>
 
 				<div class="a11y-widget-admin-rgaa-integration__body">
 					<div>
-						<h3><?php esc_html_e( 'Responsibilities retained', 'a11y-widget' ); ?></h3>
+						<h3><?php esc_html_e( 'Who does what', 'a11y-widget' ); ?></h3>
 						<ul class="a11y-widget-admin-rgaa-integration__rules">
-							<li><?php esc_html_e( 'RGAA_Audit remains the source of truth for compliance criteria, evidence, anomalies, reporting and status.', 'a11y-widget' ); ?></li>
-							<li><?php esc_html_e( 'The widget only displays convenience help, a summary declaration and administrator links.', 'a11y-widget' ); ?></li>
-							<li><?php esc_html_e( 'User feedback remains human signals to be qualified, not automatic RGAA anomalies.', 'a11y-widget' ); ?></li>
+							<li><?php esc_html_e( 'RGAA_Audit remains the source of truth for criteria, evidence, issues, reports and compliance statuses.', 'a11y-widget' ); ?></li>
+							<li><?php esc_html_e( 'The widget only displays comfort aids, a summary statement and administrator links.', 'a11y-widget' ); ?></li>
+							<li><?php esc_html_e( 'User feedback remains a human signal to review, not an automatic RGAA issue.', 'a11y-widget' ); ?></li>
 						</ul>
 					</div>
 
@@ -5174,7 +4308,7 @@ function a11y_widget_render_audit_page() {
 						value="1"
 						<?php checked( ! empty( $statement_options['enabled'] ) ); ?>
 					/>
-					<?php esc_html_e( 'Show a Declaration entry in the widget', 'a11y-widget' ); ?>
+					<?php esc_html_e( 'Show a Statement entry in the widget', 'a11y-widget' ); ?>
 				</label>
 
 				<div class="a11y-widget-admin-statement__fields">
@@ -5193,9 +4327,9 @@ function a11y_widget_render_audit_page() {
 			</fieldset>
 
 			<fieldset class="a11y-widget-admin-card a11y-widget-admin-statement a11y-widget-admin-audit-fields-card">
-				<legend><?php esc_html_e( 'Related audit summary', 'a11y-widget' ); ?></legend>
+				<legend><?php esc_html_e( 'Linked audit summary', 'a11y-widget' ); ?></legend>
 				<p class="description">
-					<?php esc_html_e( 'This information is used for administrator monitoring and can reflect an RGAA_Audit report. The public widget does not display the full grid or correction notes.', 'a11y-widget' ); ?>
+					<?php esc_html_e( 'This information is for administrators and can reflect an RGAA_Audit report. The public widget does not display the full grid or correction notes.', 'a11y-widget' ); ?>
 				</p>
 
 				<div class="a11y-widget-admin-statement__fields a11y-widget-admin-audit-fields">
@@ -5222,7 +4356,7 @@ function a11y_widget_render_audit_page() {
 					</div>
 
 					<div class="a11y-widget-admin-statement__field">
-						<label for="a11y-widget-audit-status"><?php esc_html_e( 'Status declared', 'a11y-widget' ); ?></label>
+						<label for="a11y-widget-audit-status"><?php esc_html_e( 'Declared status', 'a11y-widget' ); ?></label>
 						<select
 							id="a11y-widget-audit-status"
 							name="<?php echo esc_attr( $statement_option_key ); ?>[audit_status]"
@@ -5236,7 +4370,7 @@ function a11y_widget_render_audit_page() {
 					</div>
 
 					<div class="a11y-widget-admin-statement__field">
-						<label for="a11y-widget-audit-compliance-rate"><?php esc_html_e( 'Rate indicated', 'a11y-widget' ); ?></label>
+						<label for="a11y-widget-audit-compliance-rate"><?php esc_html_e( 'Stated rate', 'a11y-widget' ); ?></label>
 						<input
 							type="number"
 							id="a11y-widget-audit-compliance-rate"
@@ -5250,7 +4384,7 @@ function a11y_widget_render_audit_page() {
 					</div>
 
 					<div class="a11y-widget-admin-statement__field">
-						<label for="a11y-widget-audit-auditor"><?php esc_html_e( 'Directed by', 'a11y-widget' ); ?></label>
+						<label for="a11y-widget-audit-auditor"><?php esc_html_e( 'Carried out by', 'a11y-widget' ); ?></label>
 						<input
 							type="text"
 							id="a11y-widget-audit-auditor"
@@ -5282,7 +4416,7 @@ function a11y_widget_render_audit_page() {
 				</div>
 			</fieldset>
 
-			<?php submit_button( __( 'Save audit trail', 'a11y-widget' ) ); ?>
+			<?php submit_button( __( 'Save audit follow-up', 'a11y-widget' ) ); ?>
 		</form>
 	</div>
 	<?php
@@ -5325,7 +4459,7 @@ function a11y_widget_render_credits_page() {
 					</div>
 					<div>
 						<dt><?php esc_html_e( 'Organization', 'a11y-widget' ); ?></dt>
-						<dd><?php esc_html_e( 'South Brittany University', 'a11y-widget' ); ?></dd>
+						<dd><?php esc_html_e( 'University of South Brittany', 'a11y-widget' ); ?></dd>
 					</div>
 					<div>
 						<dt><?php esc_html_e( 'Supervising professor', 'a11y-widget' ); ?></dt>
@@ -5339,7 +4473,7 @@ function a11y_widget_render_credits_page() {
 			</section>
 
 			<section class="a11y-widget-admin-card a11y-widget-admin-credits__card" aria-labelledby="a11y-widget-credits-scope-title">
-				<h2 class="a11y-widget-admin-section__title" id="a11y-widget-credits-scope-title"><?php esc_html_e( 'Perimeter reminder', 'a11y-widget' ); ?></h2>
+				<h2 class="a11y-widget-admin-section__title" id="a11y-widget-credits-scope-title"><?php esc_html_e( 'Scope reminder', 'a11y-widget' ); ?></h2>
 				<p class="description">
 					<?php esc_html_e( 'Credits identify the people who created the application. They do not constitute a declaration of RGAA/WCAG conformity and do not modify the settings of the widget.', 'a11y-widget' ); ?>
 				</p>
@@ -5394,14 +4528,14 @@ function a11y_widget_render_feedback_detail( $feedback_item, $rating_choices, $s
 					echo esc_html(
 						sprintf(
 							/* translators: %d: feedback post ID */
-							__( 'Return details #%d', 'a11y-widget' ),
+							__( 'Feedback details #%d', 'a11y-widget' ),
 							(int) $feedback_item->ID
 						)
 					);
 					?>
 				</h2>
 				<p class="description">
-					<?php esc_html_e( 'Internal tracking view. This feedback can help prioritize human verification, but it does not automatically become an RGAA anomaly.', 'a11y-widget' ); ?>
+					<?php esc_html_e( 'Internal follow-up view. This feedback can help prioritize a human check, but it never becomes an RGAA issue automatically.', 'a11y-widget' ); ?>
 				</p>
 			</div>
 			<a class="button button-secondary" href="<?php echo esc_url( a11y_widget_get_feedback_admin_url( $list_args ) ); ?>">
@@ -5425,7 +4559,7 @@ function a11y_widget_render_feedback_detail( $feedback_item, $rating_choices, $s
 						</dd>
 					</div>
 					<div>
-						<dt><?php esc_html_e( 'Help received', 'a11y-widget' ); ?></dt>
+						<dt><?php esc_html_e( 'Perceived help', 'a11y-widget' ); ?></dt>
 						<dd><?php echo esc_html( $rating_label ); ?></dd>
 					</div>
 					<div>
@@ -5445,7 +4579,7 @@ function a11y_widget_render_feedback_detail( $feedback_item, $rating_choices, $s
 						<dd><?php echo '' !== $profile ? esc_html( $profile ) : esc_html__( 'None', 'a11y-widget' ); ?></dd>
 					</div>
 					<div>
-						<dt><?php esc_html_e( 'Active functions', 'a11y-widget' ); ?></dt>
+						<dt><?php esc_html_e( 'Active features', 'a11y-widget' ); ?></dt>
 						<dd><?php echo ! empty( $features ) ? esc_html( implode( ', ', array_map( 'sanitize_key', $features ) ) ) : esc_html__( 'No features', 'a11y-widget' ); ?></dd>
 					</div>
 				</dl>
@@ -5500,16 +4634,16 @@ function a11y_widget_render_feedback_detail( $feedback_item, $rating_choices, $s
 					<?php wp_nonce_field( 'a11y_widget_update_feedback_note_' . $feedback_item->ID ); ?>
 					<label for="a11y-widget-feedback-internal-note"><?php esc_html_e( 'Internal note', 'a11y-widget' ); ?></label>
 					<textarea id="a11y-widget-feedback-internal-note" name="feedback_internal_note" rows="6"><?php echo esc_textarea( (string) $note ); ?></textarea>
-					<p class="description"><?php esc_html_e( 'Private note for human tracking. It is never displayed in the public widget.', 'a11y-widget' ); ?></p>
+					<p class="description"><?php esc_html_e( 'Private note for human follow-up. It is never displayed in the public widget.', 'a11y-widget' ); ?></p>
 					<button type="submit" class="button button-primary">
 						<?php esc_html_e( 'Save note', 'a11y-widget' ); ?>
 					</button>
 				</form>
 
 				<div class="a11y-widget-admin-feedback-detail__rgaa">
-					<h3><?php esc_html_e( 'RGAA_Audit reconciliation', 'a11y-widget' ); ?></h3>
+					<h3><?php esc_html_e( 'Link with RGAA_Audit', 'a11y-widget' ); ?></h3>
 					<p class="description">
-						<?php esc_html_e( 'Open RGAA_Audit only if this return must be qualified manually in an audit process. No anomaly is created automatically.', 'a11y-widget' ); ?>
+						<?php esc_html_e( 'Open RGAA_Audit only if this feedback must be reviewed manually as part of an audit. No issue is created automatically.', 'a11y-widget' ); ?>
 					</p>
 					<?php if ( '' !== $rgaa_url ) : ?>
 						<a class="button button-secondary" href="<?php echo esc_url( $rgaa_url ); ?>">
@@ -5562,33 +4696,33 @@ function a11y_widget_render_feedback_page() {
 	// phpcs:enable WordPress.Security.NonceVerification.Recommended
 	$detail_feedback_item = $detail_feedback_id ? a11y_widget_get_feedback_item( $detail_feedback_id ) : null;
 	$message_lookup       = array(
-		'status_updated'      => __( 'Return status updated.', 'a11y-widget' ),
-		'note_updated'        => __( 'Internal note recorded.', 'a11y-widget' ),
-		'deleted'             => __( 'Return deleted.', 'a11y-widget' ),
-		'invalid_feedback'    => __( 'Return not found.', 'a11y-widget' ),
-		'retention_unlimited' => __( 'The retention period is unlimited: no purge by seniority has been carried out.', 'a11y-widget' ),
+		'status_updated'      => __( 'Feedback status updated.', 'a11y-widget' ),
+		'note_updated'        => __( 'Internal note saved.', 'a11y-widget' ),
+		'deleted'             => __( 'Feedback deleted.', 'a11y-widget' ),
+		'invalid_feedback'    => __( 'Feedback not found.', 'a11y-widget' ),
+		'retention_unlimited' => __( 'The retention period is unlimited: no age-based purge was run.', 'a11y-widget' ),
 	);
 
 	if ( null !== $message_count ) {
 		$message_lookup['bulk_archived'] = sprintf(
 			/* translators: %d is the number of selected feedback entries archived. */
-			_n( '%d return archived.', '%d returns archived.', $message_count, 'a11y-widget' ),
+			_n( '%d feedback entry archived.', '%d feedback entries archived.', $message_count, 'a11y-widget' ),
 			$message_count
 		);
 		$message_lookup['purged_archived'] = sprintf(
 			/* translators: %d is the number of archived feedback entries deleted. */
-			_n( '%d archived return deleted.', '%d archived returns deleted.', $message_count, 'a11y-widget' ),
+			_n( '%d archived feedback entry deleted.', '%d archived feedback entries deleted.', $message_count, 'a11y-widget' ),
 			$message_count
 		);
 		$message_lookup['purged_old'] = sprintf(
 			/* translators: %d is the number of expired feedback entries deleted. */
-			_n( '%d expired return removed.', '%d expired returns removed.', $message_count, 'a11y-widget' ),
+			_n( '%d expired feedback entry deleted.', '%d expired feedback entries deleted.', $message_count, 'a11y-widget' ),
 			$message_count
 		);
 	} else {
-		$message_lookup['bulk_archived']   = __( 'Selected returns archived.', 'a11y-widget' );
-		$message_lookup['purged_archived'] = __( 'Archived returns deleted.', 'a11y-widget' );
-		$message_lookup['purged_old']      = __( 'Expired returns removed.', 'a11y-widget' );
+		$message_lookup['bulk_archived']   = __( 'Selected feedback archived.', 'a11y-widget' );
+		$message_lookup['purged_archived'] = __( 'Archived feedback deleted.', 'a11y-widget' );
+		$message_lookup['purged_old']      = __( 'Expired feedback deleted.', 'a11y-widget' );
 	}
 
 	$export_args = array( 'action' => 'a11y_widget_export_feedback' );
@@ -5616,7 +4750,7 @@ function a11y_widget_render_feedback_page() {
 	<div class="wrap a11y-widget-admin a11y-widget-admin-feedback">
 		<h1><?php esc_html_e( 'User feedback', 'a11y-widget' ); ?></h1>
 		<p class="a11y-widget-admin__intro">
-			<?php esc_html_e( 'This page lists the returns sent from the widget. It is used for human monitoring of needs, not to produce an automatic diagnosis.', 'a11y-widget' ); ?>
+			<?php esc_html_e( 'This page lists the feedback sent from the widget. It supports a human review of needs, not an automatic diagnosis.', 'a11y-widget' ); ?>
 		</p>
 
 		<?php if ( isset( $message_lookup[ $message_key ] ) ) : ?>
@@ -5628,7 +4762,7 @@ function a11y_widget_render_feedback_page() {
 						echo esc_html(
 							sprintf(
 								/* translators: %d is the number of selected feedback entries that could not be archived. */
-								_n( '%d selected return was ignored because it is no longer available.', '%d selected returns were ignored because they are no longer available.', $message_ignored, 'a11y-widget' ),
+								_n( '%d selected feedback entry was ignored because it is no longer available.', '%d selected feedback entries were ignored because they are no longer available.', $message_ignored, 'a11y-widget' ),
 								$message_ignored
 							)
 						);
@@ -5640,15 +4774,15 @@ function a11y_widget_render_feedback_page() {
 
 		<?php if ( $detail_feedback_id && ! $detail_feedback_item ) : ?>
 			<div class="notice notice-error">
-				<p><?php esc_html_e( 'The requested return cannot be found or is no longer available.', 'a11y-widget' ); ?></p>
+				<p><?php esc_html_e( 'The requested feedback cannot be found or is no longer available.', 'a11y-widget' ); ?></p>
 			</div>
 		<?php endif; ?>
 
 		<section class="a11y-widget-admin-card a11y-widget-admin-feedback-overview">
 			<h2 class="a11y-widget-admin-section__title"><?php esc_html_e( 'Collection', 'a11y-widget' ); ?></h2>
 			<p class="a11y-widget-admin-feedback-overview__status">
-				<strong><?php esc_html_e( 'State :', 'a11y-widget' ); ?></strong>
-				<?php echo $feedback_enabled ? esc_html__( 'activated', 'a11y-widget' ) : esc_html__( 'disabled', 'a11y-widget' ); ?>
+				<strong><?php esc_html_e( 'Status:', 'a11y-widget' ); ?></strong>
+				<?php echo $feedback_enabled ? esc_html__( 'enabled', 'a11y-widget' ) : esc_html__( 'disabled', 'a11y-widget' ); ?>
 			</p>
 			<p class="description">
 				<?php esc_html_e( 'When collection is disabled, the Feedback card does not appear in the public widget.', 'a11y-widget' ); ?>
@@ -5658,11 +4792,11 @@ function a11y_widget_render_feedback_page() {
 					<?php esc_html_e( 'Change collection setting', 'a11y-widget' ); ?>
 				</a>
 				<a class="button button-secondary" href="<?php echo esc_url( $export_url ); ?>">
-					<?php echo '' !== $status_filter ? esc_html__( 'Export filter to CSV', 'a11y-widget' ) : esc_html__( 'Export to CSV', 'a11y-widget' ); ?>
+					<?php echo '' !== $status_filter ? esc_html__( 'Export filtered list to CSV', 'a11y-widget' ) : esc_html__( 'Export to CSV', 'a11y-widget' ); ?>
 				</a>
 			</p>
 
-			<nav class="a11y-widget-admin-feedback-filters" aria-label="<?php echo esc_attr__( 'Filter returns by status', 'a11y-widget' ); ?>">
+			<nav class="a11y-widget-admin-feedback-filters" aria-label="<?php echo esc_attr__( 'Filter feedback by status', 'a11y-widget' ); ?>">
 				<?php
 				$all_filter_classes = array( 'a11y-widget-admin-feedback-filter' );
 
@@ -5706,7 +4840,7 @@ function a11y_widget_render_feedback_page() {
 				<?php if ( '' !== $status_filter ) : ?>
 					<input type="hidden" name="feedback_status" value="<?php echo esc_attr( $status_filter ); ?>" />
 				<?php endif; ?>
-				<label for="a11y-widget-feedback-search"><?php esc_html_e( 'Search returns', 'a11y-widget' ); ?></label>
+				<label for="a11y-widget-feedback-search"><?php esc_html_e( 'Search feedback', 'a11y-widget' ); ?></label>
 				<input id="a11y-widget-feedback-search" type="search" name="s" value="<?php echo esc_attr( $feedback_search ); ?>" />
 				<button type="submit" class="button button-secondary"><?php esc_html_e( 'Search', 'a11y-widget' ); ?></button>
 				<?php if ( '' !== $feedback_search ) : ?>
@@ -5718,7 +4852,7 @@ function a11y_widget_render_feedback_page() {
 
 			<div class="a11y-widget-admin-feedback-maintenance">
 				<p>
-					<strong><?php esc_html_e( 'Conservation :', 'a11y-widget' ); ?></strong>
+					<strong><?php esc_html_e( 'Retention:', 'a11y-widget' ); ?></strong>
 					<?php echo esc_html( $retention_label ); ?>
 				</p>
 				<p class="description">
@@ -5727,20 +4861,20 @@ function a11y_widget_render_feedback_page() {
 						echo esc_html(
 							sprintf(
 								/* translators: %s: next scheduled purge date */
-								__( 'Scheduled daily automatic purge. Next pass: %s.', 'a11y-widget' ),
+								__( 'Daily automatic purge scheduled. Next run: %s.', 'a11y-widget' ),
 								$retention_schedule_label
 							)
 						);
 						?>
 					<?php else : ?>
-						<?php esc_html_e( 'Automatic purge not scheduled at this time. It will be recreated the next time the plugin is loaded.', 'a11y-widget' ); ?>
+						<?php esc_html_e( 'Automatic purge not scheduled yet. It will be recreated the next time the plugin loads.', 'a11y-widget' ); ?>
 					<?php endif; ?>
 				</p>
 				<div class="a11y-widget-admin-feedback-maintenance__actions">
 					<form
 						method="post"
 						action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>"
-						onsubmit="return window.confirm('<?php echo esc_js( __( 'Permanently delete all archived returns?', 'a11y-widget' ) ); ?>');"
+						onsubmit="return window.confirm('<?php echo esc_js( __( 'Permanently delete all archived feedback?', 'a11y-widget' ) ); ?>');"
 					>
 						<input type="hidden" name="action" value="a11y_widget_purge_archived_feedback" />
 						<?php
@@ -5757,13 +4891,13 @@ function a11y_widget_render_feedback_page() {
 							<input type="hidden" name="feedback_paged" value="<?php echo esc_attr( (string) $feedback_paged ); ?>" /><?php endif; ?>
 						<?php wp_nonce_field( 'a11y_widget_purge_archived_feedback' ); ?>
 						<button type="submit" class="button button-secondary">
-							<?php esc_html_e( 'Delete archived returns', 'a11y-widget' ); ?>
+							<?php esc_html_e( 'Delete archived feedback', 'a11y-widget' ); ?>
 						</button>
 					</form>
 					<form
 						method="post"
 						action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>"
-						onsubmit="return window.confirm('<?php echo esc_js( __( 'Permanently delete returns older than the chosen retention period?', 'a11y-widget' ) ); ?>');"
+						onsubmit="return window.confirm('<?php echo esc_js( __( 'Permanently delete feedback older than the chosen retention period?', 'a11y-widget' ) ); ?>');"
 					>
 						<input type="hidden" name="action" value="a11y_widget_purge_old_feedback" />
 						<?php
@@ -5780,7 +4914,7 @@ function a11y_widget_render_feedback_page() {
 							<input type="hidden" name="feedback_paged" value="<?php echo esc_attr( (string) $feedback_paged ); ?>" /><?php endif; ?>
 						<?php wp_nonce_field( 'a11y_widget_purge_old_feedback' ); ?>
 						<button type="submit" class="button button-secondary">
-							<?php esc_html_e( 'Delete expired returns', 'a11y-widget' ); ?>
+							<?php esc_html_e( 'Delete expired feedback', 'a11y-widget' ); ?>
 						</button>
 					</form>
 				</div>
@@ -5795,14 +4929,14 @@ function a11y_widget_render_feedback_page() {
 			<h2 class="a11y-widget-admin-section__title">
 				<?php
 				// translators: %s is the active feedback status filter label.
-					echo '' !== $status_filter ? esc_html( sprintf( __( 'Latest returns: %s', 'a11y-widget' ), $status_choices[ $status_filter ] ) ) : esc_html__( 'Latest returns', 'a11y-widget' );
+					echo '' !== $status_filter ? esc_html( sprintf( __( 'Latest feedback: %s', 'a11y-widget' ), $status_choices[ $status_filter ] ) ) : esc_html__( 'Latest feedback', 'a11y-widget' );
 				?>
 			</h2>
 			<p class="description">
 				<?php
 				printf(
 					/* translators: %d: number of feedback entries matching the active filters. */
-					esc_html( _n( '%d return found.', '%d returns found.', $feedback_total, 'a11y-widget' ) ),
+					esc_html( _n( '%d feedback entry found.', '%d feedback entries found.', $feedback_total, 'a11y-widget' ) ),
 					(int) $feedback_total
 				);
 				?>
@@ -5813,16 +4947,16 @@ function a11y_widget_render_feedback_page() {
 					<p class="a11y-widget-admin-empty-state__title">
 						<?php
 						if ( '' !== $feedback_search ) {
-							esc_html_e( 'No return matches this search.', 'a11y-widget' );
+							esc_html_e( 'No feedback matches this search.', 'a11y-widget' );
 						} elseif ( '' !== $status_filter ) {
-							esc_html_e( 'No returns to process for this filter.', 'a11y-widget' );
+							esc_html_e( 'No feedback to process for this filter.', 'a11y-widget' );
 						} else {
-							esc_html_e( 'No returns received yet.', 'a11y-widget' );
+							esc_html_e( 'No feedback received yet.', 'a11y-widget' );
 						}
 						?>
 					</p>
 					<p class="description">
-						<?php esc_html_e( 'Returns sent from the widget will appear here with their status, the page concerned and the active settings.', 'a11y-widget' ); ?>
+						<?php esc_html_e( 'Feedback sent from the widget will appear here with its status, the page concerned and the active settings.', 'a11y-widget' ); ?>
 					</p>
 					<p>
 						<a class="button button-secondary" href="<?php echo esc_url( admin_url( 'admin.php?page=a11y-widget#a11y-widget-settings-feedback' ) ); ?>">
@@ -5843,9 +4977,9 @@ function a11y_widget_render_feedback_page() {
 						<input type="hidden" name="feedback_paged" value="<?php echo esc_attr( (string) $feedback_paged ); ?>" />
 					<?php endif; ?>
 					<?php wp_nonce_field( 'a11y_widget_bulk_archive_feedback' ); ?>
-					<label for="a11y-widget-feedback-bulk-action"><?php esc_html_e( 'Selected returns', 'a11y-widget' ); ?></label>
+					<label for="a11y-widget-feedback-bulk-action"><?php esc_html_e( 'Selected feedback', 'a11y-widget' ); ?></label>
 					<select id="a11y-widget-feedback-bulk-action" name="feedback_bulk_action">
-						<option value="archive"><?php esc_html_e( 'Archive', 'a11y-widget' ); ?></option>
+						<option value="archive"><?php esc_html_e( 'Archived', 'a11y-widget' ); ?></option>
 					</select>
 					<button type="submit" class="button button-secondary"><?php esc_html_e( 'Apply', 'a11y-widget' ); ?></button>
 				</form>
@@ -5855,11 +4989,11 @@ function a11y_widget_render_feedback_page() {
 						<thead>
 							<tr>
 								<th scope="col" class="check-column">
-									<input type="checkbox" data-feedback-select-all aria-label="<?php echo esc_attr__( 'Select all returns on this page', 'a11y-widget' ); ?>" />
+									<input type="checkbox" data-feedback-select-all aria-label="<?php echo esc_attr__( 'Select all feedback on this page', 'a11y-widget' ); ?>" />
 								</th>
 								<th scope="col"><?php esc_html_e( 'Date', 'a11y-widget' ); ?></th>
 								<th scope="col"><?php esc_html_e( 'Status', 'a11y-widget' ); ?></th>
-								<th scope="col"><?php esc_html_e( 'Help received', 'a11y-widget' ); ?></th>
+								<th scope="col"><?php esc_html_e( 'Perceived help', 'a11y-widget' ); ?></th>
 								<th scope="col"><?php esc_html_e( 'Page', 'a11y-widget' ); ?></th>
 								<th scope="col"><?php esc_html_e( 'Comment', 'a11y-widget' ); ?></th>
 								<th scope="col"><?php esc_html_e( 'Context', 'a11y-widget' ); ?></th>
@@ -5891,7 +5025,7 @@ function a11y_widget_render_feedback_page() {
 								<tr data-feedback-status="<?php echo esc_attr( $status ); ?>">
 									<td class="check-column" data-label="<?php echo esc_attr__( 'Select', 'a11y-widget' ); ?>">
 										<?php /* translators: %d: feedback post ID. */ ?>
-										<input type="checkbox" form="a11y-widget-feedback-bulk-form" name="feedback_ids[]" value="<?php echo esc_attr( (string) $feedback_item->ID ); ?>" data-feedback-selection aria-label="<?php echo esc_attr( sprintf( __( 'Select return #%d', 'a11y-widget' ), $feedback_item->ID ) ); ?>" />
+										<input type="checkbox" form="a11y-widget-feedback-bulk-form" name="feedback_ids[]" value="<?php echo esc_attr( (string) $feedback_item->ID ); ?>" data-feedback-selection aria-label="<?php echo esc_attr( sprintf( __( 'Select feedback #%d', 'a11y-widget' ), $feedback_item->ID ) ); ?>" />
 									</td>
 									<td data-label="<?php echo esc_attr__( 'Date', 'a11y-widget' ); ?>"><?php echo esc_html( $date ); ?></td>
 									<td data-label="<?php echo esc_attr__( 'Status', 'a11y-widget' ); ?>">
@@ -5899,7 +5033,7 @@ function a11y_widget_render_feedback_page() {
 											<?php echo esc_html( $status_choices[ $status ] ); ?>
 										</span>
 									</td>
-									<td data-label="<?php echo esc_attr__( 'Help received', 'a11y-widget' ); ?>"><?php echo esc_html( $rating_label ); ?></td>
+									<td data-label="<?php echo esc_attr__( 'Perceived help', 'a11y-widget' ); ?>"><?php echo esc_html( $rating_label ); ?></td>
 									<td data-label="<?php echo esc_attr__( 'Page', 'a11y-widget' ); ?>">
 										<?php if ( '' !== $page ) : ?>
 											<a href="<?php echo esc_url( $page ); ?>" target="_blank" rel="noopener">
@@ -5923,7 +5057,7 @@ function a11y_widget_render_feedback_page() {
 											<span>
 												<?php
 												// translators: %s is the comma-separated list of active feature slugs reported by the widget.
-												echo ! empty( $features ) ? esc_html( sprintf( __( 'Functions: %s', 'a11y-widget' ), implode( ', ', array_map( 'sanitize_key', $features ) ) ) ) : esc_html__( 'Functions: none', 'a11y-widget' );
+												echo ! empty( $features ) ? esc_html( sprintf( __( 'Features: %s', 'a11y-widget' ), implode( ', ', array_map( 'sanitize_key', $features ) ) ) ) : esc_html__( 'Features: none', 'a11y-widget' );
 												?>
 											</span>
 											<?php if ( '' !== $note ) : ?>
@@ -5934,7 +5068,7 @@ function a11y_widget_render_feedback_page() {
 									<td data-label="<?php echo esc_attr__( 'Actions', 'a11y-widget' ); ?>">
 										<p class="a11y-widget-admin-feedback-detail-link">
 											<a class="button button-secondary button-small" href="<?php echo esc_url( a11y_widget_get_feedback_detail_admin_url( $feedback_item->ID, $feedback_list_args ) ); ?>">
-												<?php esc_html_e( 'See details', 'a11y-widget' ); ?>
+												<?php esc_html_e( 'View details', 'a11y-widget' ); ?>
 											</a>
 										</p>
 										<form class="a11y-widget-admin-feedback-action" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
@@ -5953,7 +5087,7 @@ function a11y_widget_render_feedback_page() {
 												<input type="hidden" name="feedback_paged" value="<?php echo esc_attr( (string) $feedback_paged ); ?>" /><?php endif; ?>
 											<?php wp_nonce_field( 'a11y_widget_update_feedback_status_' . $feedback_item->ID ); ?>
 											<label class="screen-reader-text" for="a11y-widget-feedback-status-<?php echo esc_attr( (string) $feedback_item->ID ); ?>">
-												<?php esc_html_e( 'Change return status', 'a11y-widget' ); ?>
+												<?php esc_html_e( 'Change feedback status', 'a11y-widget' ); ?>
 											</label>
 											<select id="a11y-widget-feedback-status-<?php echo esc_attr( (string) $feedback_item->ID ); ?>" name="feedback_status">
 												<?php foreach ( $status_choices as $status_slug => $status_label ) : ?>
@@ -5963,14 +5097,14 @@ function a11y_widget_render_feedback_page() {
 												<?php endforeach; ?>
 											</select>
 											<button type="submit" class="button button-secondary button-small">
-												<?php esc_html_e( 'To update', 'a11y-widget' ); ?>
+												<?php esc_html_e( 'Update', 'a11y-widget' ); ?>
 											</button>
 										</form>
 										<form
 											class="a11y-widget-admin-feedback-action"
 											method="post"
 											action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>"
-											onsubmit="return window.confirm('<?php echo esc_js( __( 'Delete this return permanently?', 'a11y-widget' ) ); ?>');"
+											onsubmit="return window.confirm('<?php echo esc_js( __( 'Delete this feedback permanently?', 'a11y-widget' ) ); ?>');"
 										>
 											<input type="hidden" name="action" value="a11y_widget_delete_feedback" />
 											<input type="hidden" name="feedback_id" value="<?php echo esc_attr( (string) $feedback_item->ID ); ?>" />
@@ -5987,7 +5121,7 @@ function a11y_widget_render_feedback_page() {
 												<input type="hidden" name="feedback_paged" value="<?php echo esc_attr( (string) $feedback_paged ); ?>" /><?php endif; ?>
 											<?php wp_nonce_field( 'a11y_widget_delete_feedback_' . $feedback_item->ID ); ?>
 											<button type="submit" class="button button-link-delete">
-												<?php esc_html_e( 'DELETE', 'a11y-widget' ); ?>
+												<?php esc_html_e( 'Delete', 'a11y-widget' ); ?>
 											</button>
 										</form>
 									</td>
@@ -6019,123 +5153,3 @@ function a11y_widget_render_feedback_page() {
 	</div>
 	<?php
 }
-
-/**
- * Remove disabled sub-features from a feature tree.
- *
- * @param array $feature          Feature definition.
- * @param array $disabled_lookup  Lookup of disabled slugs.
- *
- * @return array
- */
-function a11y_widget_filter_disabled_subfeatures( $feature, $disabled_lookup ) {
-	if ( empty( $feature['children'] ) || ! is_array( $feature['children'] ) ) {
-		return $feature;
-	}
-
-	$filtered_children = array();
-
-	foreach ( $feature['children'] as $child ) {
-		if ( empty( $child['slug'] ) ) {
-			continue;
-		}
-
-		$child_slug = sanitize_key( $child['slug'] );
-
-		if ( '' === $child_slug || isset( $disabled_lookup[ $child_slug ] ) ) {
-			continue;
-		}
-
-		if ( isset( $child['children'] ) && is_array( $child['children'] ) ) {
-			$child = a11y_widget_filter_disabled_subfeatures( $child, $disabled_lookup );
-
-			if ( empty( $child['children'] ) ) {
-				unset( $child['children'] );
-			}
-		}
-
-		$filtered_children[] = $child;
-	}
-
-	if ( empty( $filtered_children ) ) {
-		unset( $feature['children'] );
-	} else {
-		$feature['children'] = array_values( $filtered_children );
-	}
-
-	return $feature;
-}
-
-/**
- * Remove disabled features from the sections used on the front-end.
- *
- * @param array $sections Sections passed to the template.
- *
- * @return array
- */
-function a11y_widget_filter_disabled_features( $sections ) {
-	if ( a11y_widget_force_all_features_enabled() ) {
-		return $sections;
-	}
-
-	$doing_ajax = false;
-
-	if ( function_exists( 'wp_doing_ajax' ) ) {
-		$doing_ajax = wp_doing_ajax();
-	} elseif ( defined( 'DOING_AJAX' ) && DOING_AJAX ) {
-		$doing_ajax = true;
-	}
-
-	if ( is_admin() && ! $doing_ajax ) {
-		return $sections;
-	}
-
-	$disabled = a11y_widget_get_disabled_features();
-
-	if ( empty( $disabled ) ) {
-		return $sections;
-	}
-
-	$disabled_lookup = array_fill_keys( $disabled, true );
-	$filtered        = array();
-
-	foreach ( $sections as $section ) {
-		if ( ! isset( $section['children'] ) || ! is_array( $section['children'] ) ) {
-			continue;
-		}
-
-		$children = array();
-
-		foreach ( $section['children'] as $feature ) {
-			$slug = isset( $feature['slug'] ) ? sanitize_key( $feature['slug'] ) : '';
-
-			if ( '' === $slug ) {
-				continue;
-			}
-
-			if ( isset( $disabled_lookup[ $slug ] ) ) {
-				continue;
-			}
-
-			if ( isset( $feature['children'] ) && is_array( $feature['children'] ) ) {
-				$feature = a11y_widget_filter_disabled_subfeatures( $feature, $disabled_lookup );
-
-				if ( empty( $feature['children'] ) ) {
-					continue;
-				}
-			}
-
-			$children[] = $feature;
-		}
-
-		if ( empty( $children ) ) {
-			continue;
-		}
-
-		$section['children'] = array_values( $children );
-		$filtered[]          = $section;
-	}
-
-	return $filtered;
-}
-add_filter( 'a11y_widget_sections', 'a11y_widget_filter_disabled_features', 20 );

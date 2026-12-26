@@ -1,5 +1,37 @@
 # Release notes — A11y Widget MOBLS 2025-2026
 
+## Version 1.9.2 - Corrections (26 décembre 2026)
+
+Version contrôlée sur de vrais WordPress jetables (6.6 et 7.2). La recette humaine reste à faire.
+
+### Corrections
+
+- **Réglages d'administration ignorés sur le site public.** Depuis la 1.6, les fonctions masquées, l'ordre des sections, la taille du logo, les profils rapides et les zones du guide de lecture n'avaient plus d'effet pour les visiteurs. Le code partagé est maintenant dans `includes/runtime/stored-settings.php`, chargé partout.
+- **Aperçu d'administration.** Il affiche maintenant les mêmes fonctions que le site public.
+- **Langue.** Sur WordPress 6.6 et 6.7, ou sans pack de langue français, le widget affichait de l'anglais annoncé comme du français (`lang="fr"`). Les traductions fournies sont maintenant chargées, et la langue annoncée est toujours celle du texte.
+- **Éditeur de blocs.** Sur WordPress 7.2, les blocs « HTML personnalisé » n'étaient plus analysés.
+- **Clavier sur mobile.** Le focus pouvait arriver sur un bouton Fermer invisible. Un vide de 16 px restait aussi sous le panneau.
+- **Section Lecture sans titres.** Le guide de lecture et la mise en page de lecture n'avaient ni titre ni aide. Leurs interrupteurs n'avaient pas de nom pour un lecteur d'écran, et un bouton de réinitialisation était vide.
+- **Structure de page.** Le résumé affichait des codes comme `{headings_word}`. Les repères n'avaient pas de type, et tout le texte de la page servait parfois de nom.
+- **Sections trop longues.** Les réglages d'une fonction inactive restaient affichés, alors que le code les cachait. Le bouton qui les affiche n'avait donc aucun effet visible. La section Lecture contenait par exemple plus de 2 000 px de réglages inutiles.
+- **Couleurs des boutons.** Certains thèmes classiques, comme Twenty Twenty-One, remplaçaient les couleurs des boutons. Un bouton actif semblait inactif, et le texte d'aide des profils était presque illisible (contraste de 1,75). Le rendu ne change pas avec les autres thèmes. Un CSS de site qui recolore ces boutons doit maintenant viser `#a11y-widget-root .a11y-…`.
+- **Écran de 320 px.** La section Vision était plus large que le panneau. En contrastes forcés, le panneau dépassait aussi de 2 px en bas, et les sections ouvertes sont maintenant signalées.
+- **Purge des retours.** Elle pouvait échouer quand la tâche planifiée était lancée par WP-CLI.
+- **Désinstallation.** L'option de l'invitation de départ est maintenant supprimée avec les autres données, si l'administrateur l'a demandé.
+
+### Améliorations
+
+- Environ 290 textes anglais réécrits. Ils venaient d'une mauvaise retraduction, par exemple « Securities » pour « Titres » ou « Fashion » pour « Mode ».
+- Quelques textes français clarifiés, dont les aides qui citaient un bouton « Réinitialiser » disparu.
+- Notice de confidentialité corrigée : le navigateur du visiteur n'est pas enregistré.
+- Accès direct aux fichiers PHP bloqué partout.
+- Compatibilité vérifiée jusqu'à WordPress 7.2.
+
+### Outils
+
+- Les contrôles tournent uniquement en local. Le dépôt ne contient aucun workflow GitHub Actions.
+- Le test WordPress réel installe maintenant le vrai pack de langue français.
+
 ## Version 1.9.1 - Terra UX candidate (source packaged, human gates pending)
 
 Package identity for the Terra UX wave. Automated local packaging may be green; WordPress real runtime, G4 and publication remain pending.

@@ -159,11 +159,8 @@ html[data-a11y-cognitif-reduire-distractions="on"] [data-a11y-content-root] :whe
 .a11y-dyslexie__pattern {
   min-height: 40px;
   min-width: 0;
-  border: 1px solid var(--a11y-border);
   border-radius: 10px;
   padding: 8px 10px;
-  background: var(--a11y-surface);
-  color: var(--a11y-text);
   font: inherit;
   font-size: .85rem;
   font-weight: 700;
@@ -171,18 +168,29 @@ html[data-a11y-cognitif-reduire-distractions="on"] [data-a11y-content-root] :whe
   overflow-wrap: anywhere;
   cursor: pointer;
 }
+#a11y-widget-root .a11y-dyslexie__preset,
+#a11y-widget-root .a11y-dyslexie__pattern {
+  border: 1px solid var(--a11y-border);
+  background: var(--a11y-surface);
+  color: var(--a11y-text);
+}
 .a11y-dyslexie__preset:hover:not(:disabled),
 .a11y-dyslexie__pattern:hover:not(:disabled),
 .a11y-dyslexie__preset:focus-visible,
 .a11y-dyslexie__pattern:focus-visible {
-  border-color: var(--a11y-primary-border-strong);
   outline: 3px solid transparent;
   box-shadow: 0 0 0 3px var(--a11y-primary-ring-faint);
 }
-.a11y-dyslexie__preset[aria-pressed="true"],
-.a11y-dyslexie__pattern[aria-pressed="true"],
-.a11y-dyslexie__preset.is-active,
-.a11y-dyslexie__pattern.is-active {
+#a11y-widget-root .a11y-dyslexie__preset:hover:not(:disabled),
+#a11y-widget-root .a11y-dyslexie__pattern:hover:not(:disabled),
+#a11y-widget-root .a11y-dyslexie__preset:focus-visible,
+#a11y-widget-root .a11y-dyslexie__pattern:focus-visible {
+  border-color: var(--a11y-primary-border-strong);
+}
+#a11y-widget-root .a11y-dyslexie__preset[aria-pressed="true"],
+#a11y-widget-root .a11y-dyslexie__pattern[aria-pressed="true"],
+#a11y-widget-root .a11y-dyslexie__preset.is-active,
+#a11y-widget-root .a11y-dyslexie__pattern.is-active {
   border-color: var(--a11y-primary);
   background: var(--a11y-primary);
   color: var(--a11y-primary-contrast);
@@ -446,25 +454,30 @@ html[data-a11y-cognitif-reduire-distractions="on"] [data-a11y-content-root] :whe
 }
 .a11y-reading-guide__mode {
   min-height: 36px;
-  border: 1px solid var(--a11y-border);
   border-radius: 10px;
   padding: 8px 10px;
-  background: var(--a11y-surface);
-  color: var(--a11y-text);
   font: inherit;
   font-size: .85rem;
   font-weight: 700;
   line-height: 1.2;
   cursor: pointer;
 }
+#a11y-widget-root .a11y-reading-guide__mode {
+  border: 1px solid var(--a11y-border);
+  background: var(--a11y-surface);
+  color: var(--a11y-text);
+}
 .a11y-reading-guide__mode:hover:not(:disabled),
 .a11y-reading-guide__mode:focus-visible {
-  border-color: var(--a11y-primary-border-strong);
   outline: 3px solid transparent;
   box-shadow: 0 0 0 3px var(--a11y-primary-ring-faint);
 }
-.a11y-reading-guide__mode[aria-pressed="true"],
-.a11y-reading-guide__mode.is-active {
+#a11y-widget-root .a11y-reading-guide__mode:hover:not(:disabled),
+#a11y-widget-root .a11y-reading-guide__mode:focus-visible {
+  border-color: var(--a11y-primary-border-strong);
+}
+#a11y-widget-root .a11y-reading-guide__mode[aria-pressed="true"],
+#a11y-widget-root .a11y-reading-guide__mode.is-active {
   border-color: var(--a11y-primary);
   background: var(--a11y-primary);
   color: var(--a11y-primary-contrast);

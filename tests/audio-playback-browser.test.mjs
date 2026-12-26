@@ -8,7 +8,7 @@ import { chromium } from 'playwright';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const artifactDir = process.env.A11Y_AUDIO_ARTIFACTS
   ? path.resolve(process.env.A11Y_AUDIO_ARTIFACTS)
-  : path.resolve(root, '..', '_artifacts', 'a11y-widget-audio-tests');
+  : path.resolve(root, 'artifacts', 'audio-tests');
 await mkdir(artifactDir, { recursive: true });
 const [widgetCss, assistiveCss] = await Promise.all([
   readFile(path.join(root, 'assets', 'widget.css'), 'utf8'),

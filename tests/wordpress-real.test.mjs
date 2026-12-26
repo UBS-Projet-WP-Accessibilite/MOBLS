@@ -334,6 +334,26 @@ try {
         [],
         `axe-core serious/critical violations: ${blockingViolations.map(violation => violation.id).join(', ')}`,
       );
+
+      const sections = page.locator('[data-role="section-toggle"]');
+      for (let index = 0; index < await sections.count(); index += 1) {
+        const section = sections.nth(index);
+        const sectionId = await section.getAttribute('data-section-id');
+        if (await section.getAttribute('aria-expanded') !== 'true') await section.click();
+        await page.waitForFunction(() => document.querySelector('.a11y-section-panel:not([hidden]) [data-role="feature-card"]'));
+        for (const options of await page.locator('.a11y-section-panel:not([hidden]) [data-role="advanced-options-toggle"]:not([hidden])').all()) await options.click();
+        const problems = await page.evaluate(async () => {
+          const result = await window.axe.run(document.querySelector('.a11y-section-panel:not([hidden])'), {
+            runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] },
+          });
+          const placeholders = document.querySelector('.a11y-section-panel:not([hidden])').innerText.match(/\{[a-z_]+\}/g) || [];
+          return [
+            ...result.violations.filter(violation => ['serious', 'critical'].includes(violation.impact)).map(violation => violation.id),
+            ...placeholders,
+          ];
+        });
+        assert.deepEqual(problems, [], `Section ${sectionId}: every control needs a name and every text must be complete.`);
+      }
     }
 
     await assertNominalModuleRuntime(page, `Final supported interaction at ${width}px`);

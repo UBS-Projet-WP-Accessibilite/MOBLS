@@ -11,6 +11,10 @@ namespace MOBLS\A11yWidget\Admin;
 
 use MOBLS\A11yWidget\Runtime\Scope_Rules;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 // phpcs:disable Generic.Commenting.DocComment.MissingShort -- Internal typed helpers are documented inline.
 
 /**
@@ -43,8 +47,8 @@ final class Scope_Assistant {
 	public static function register_page(): void {
 		self::$page_hook = (string) add_submenu_page(
 			'a11y-widget',
-			__( 'Perimeter Assistant', 'a11y-widget' ),
-			__( 'Perimeter Assistant', 'a11y-widget' ),
+			__( 'Scope assistant', 'a11y-widget' ),
+			__( 'Scope assistant', 'a11y-widget' ),
 			'manage_options',
 			self::PAGE_SLUG,
 			array( self::class, 'render_page' )
@@ -139,7 +143,7 @@ final class Scope_Assistant {
 	/** Persists only a nonce-protected, sanitized staged model. */
 	public static function handle_save(): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'You do not have the necessary authorization.', 'a11y-widget' ), '', array( 'response' => 403 ) );
+			wp_die( esc_html__( 'You do not have the required permission.', 'a11y-widget' ), '', array( 'response' => 403 ) );
 		}
 		check_admin_referer( self::SAVE_NONCE_ACTION, self::SAVE_NONCE_NAME );
 		$json  = isset( $_POST['a11y_widget_scope_rules_json'] ) ? sanitize_textarea_field( wp_unslash( $_POST['a11y_widget_scope_rules_json'] ) ) : '';
@@ -152,7 +156,7 @@ final class Scope_Assistant {
 	/** Renders the bounded admin application and same-origin iframe. */
 	public static function render_page(): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'You do not have the necessary authorization.', 'a11y-widget' ), '', array( 'response' => 403 ) );
+			wp_die( esc_html__( 'You do not have the required permission.', 'a11y-widget' ), '', array( 'response' => 403 ) );
 		}
 
 		$preview_id = isset( $_GET['preview_id'] ) ? absint( $_GET['preview_id'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only selection.
@@ -169,7 +173,7 @@ final class Scope_Assistant {
 		);
 		?>
 		<div class="wrap a11y-scope-assistant" data-scope-assistant-admin>
-			<h1><?php esc_html_e( 'Perimeter Assistant', 'a11y-widget' ); ?></h1>
+			<h1><?php esc_html_e( 'Scope assistant', 'a11y-widget' ); ?></h1>
 			<p><?php esc_html_e( 'Choose a published page, then visually select a scope or exemption. No content is modified.', 'a11y-widget' ); ?></p>
 			<form method="get" class="a11y-scope-assistant__picker">
 				<input type="hidden" name="page" value="<?php echo esc_attr( self::PAGE_SLUG ); ?>">
@@ -177,7 +181,7 @@ final class Scope_Assistant {
 				<input type="search" id="a11y-scope-page-search" data-scope-page-search autocomplete="off">
 				<label for="a11y-scope-preview-id"><?php esc_html_e( 'Page to preview', 'a11y-widget' ); ?></label>
 				<select id="a11y-scope-preview-id" name="preview_id" data-scope-page-select>
-					<option value="0"><?php esc_html_e( 'Select a published page or article', 'a11y-widget' ); ?></option>
+					<option value="0"><?php esc_html_e( 'Select a published page or post', 'a11y-widget' ); ?></option>
 					<?php foreach ( $posts as $candidate ) : ?>
 						<option value="<?php echo esc_attr( (string) $candidate->ID ); ?>" <?php selected( $preview_id, $candidate->ID ); ?>><?php echo esc_html( get_the_title( $candidate ) ); ?></option>
 					<?php endforeach; ?>
@@ -194,7 +198,7 @@ final class Scope_Assistant {
 				<section class="a11y-scope-assistant__controls" aria-labelledby="a11y-scope-rules-title">
 					<h2 id="a11y-scope-rules-title"><?php esc_html_e( 'Prepared rules', 'a11y-widget' ); ?></h2>
 					<div class="a11y-scope-assistant__mode" role="group" aria-label="<?php esc_attr_e( 'Rule type', 'a11y-widget' ); ?>">
-						<button type="button" class="button button-primary" data-scope-mode="scope" aria-pressed="true"><?php esc_html_e( 'Perimeter', 'a11y-widget' ); ?></button>
+						<button type="button" class="button button-primary" data-scope-mode="scope" aria-pressed="true"><?php esc_html_e( 'Scope', 'a11y-widget' ); ?></button>
 						<button type="button" class="button" data-scope-mode="exemption" aria-pressed="false"><?php esc_html_e( 'Exemption', 'a11y-widget' ); ?></button>
 					</div>
 					<label for="a11y-scope-context"><?php esc_html_e( 'Context', 'a11y-widget' ); ?></label>
@@ -222,7 +226,7 @@ final class Scope_Assistant {
 				</section>
 				<section class="a11y-scope-assistant__preview" aria-label="<?php esc_attr_e( 'Page preview', 'a11y-widget' ); ?>">
 					<?php if ( $post ) : ?>
-						<iframe data-scope-preview title="<?php esc_attr_e( 'Visual perimeter selection', 'a11y-widget' ); ?>" src="<?php echo esc_url( self::preview_url( $post->ID ) ); ?>"></iframe>
+						<iframe data-scope-preview title="<?php esc_attr_e( 'Visual scope selection', 'a11y-widget' ); ?>" src="<?php echo esc_url( self::preview_url( $post->ID ) ); ?>"></iframe>
 						<?php
 					else :
 						?>

@@ -75,17 +75,19 @@
 .a11y-structure-row__action {
   min-height: 32px;
   padding: 5px 8px;
-  border: 1px solid var(--a11y-border);
   border-radius: 8px;
-  background: var(--a11y-surface);
-  color: var(--a11y-primary);
   cursor: pointer;
   font: inherit;
   font-size: .86rem;
   font-weight: 700;
   line-height: 1.15;
 }
-.a11y-structure-row__action:hover {
+#a11y-widget-root .a11y-structure-row__action {
+  border: 1px solid var(--a11y-border);
+  background: var(--a11y-surface);
+  color: var(--a11y-primary);
+}
+#a11y-widget-root .a11y-structure-row__action:hover {
   border-color: var(--a11y-primary);
 }
 .a11y-structure-row__action:focus-visible {

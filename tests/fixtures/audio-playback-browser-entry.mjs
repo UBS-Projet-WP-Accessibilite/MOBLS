@@ -62,7 +62,7 @@ const service = initialize({
 
 const card = factories.get('text-to-speech')({
   slug: 'audition-text-to-speech',
-  label: 'Reading aloud',
+  label: 'Read aloud',
   hint: 'Comfort reading: does not replace a screen reader.',
   aria_label: 'Enable comfort reading aloud',
   settings: {

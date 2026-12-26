@@ -90,6 +90,13 @@ test('visible reading labels resolve settings before i18n and never expose inter
  [...guideNodes,...dyslexiaNodes].forEach(node=>{if(['BUTTON','OPTION','LABEL','LEGEND'].includes(node.tagName))assert.equal(forbiddenVisible.has(node.textContent),false,`technical label exposed: ${node.textContent}`);});
 });
 
+test('reading cards use the feature texts sent by the server, but never the slug',()=>{
+ const item=fixture();initialize(item.scope);const create=(template,feature)=>descendants(item.factories.get(template)({settings:{},...feature}));
+ const guide=create('reading-guide',{slug:'cognitif-reading-guide',label:'Guide titre',hint:'Guide aide',aria_label:'Activer le guide'});
+ ['Guide titre','Guide aide'].forEach(text=>assert.ok(guide.some(node=>node.textContent===text),text));assert.ok(guide.some(node=>node.getAttribute?.('aria-label')==='Activer le guide'));
+ const dyslexia=create('dyslexie-highlighter',{slug:'cognitif-dyslexie',label:'cognitif-dyslexie'});assert.equal(dyslexia.some(node=>node.textContent==='cognitif-dyslexie'),false);
+});
+
 test('source contains no audited public French or technical-key label fallback',async()=>{
  const source=await readFile(new URL('../src/js/groups/reading.mjs',import.meta.url),'utf8');
  ['Sommaire','Titre ${index+1}','Guide de lecture','Réinitialiser','Préréglages','Repérage','Inclure les accents','Neutraliser l’italique','Neutraliser le gras'].forEach(text=>assert.equal(source.includes(text),false,text));

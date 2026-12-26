@@ -9,6 +9,10 @@ declare( strict_types=1 );
 
 namespace MOBLS\A11yWidget\Runtime;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Registers and clears the feedback-retention cron lifecycle.
  */

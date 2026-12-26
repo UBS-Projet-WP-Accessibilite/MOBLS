@@ -42,7 +42,7 @@ const widgetModuleCss = fs.readdirSync(path.join(root, 'assets', 'css'))
 const widgetCss = `${coreWidgetCss}\n${widgetModuleCss}`;
 const adminCss = read('assets/admin.css');
 const adminJs = read('assets/admin.js');
-const adminPhp = read('includes/admin-settings.php');
+const adminPhp = `${read('includes/admin-settings.php')}\n${read('includes/runtime/stored-settings.php')}`;
 const editorAuthoringPhp = read('includes/admin/editor-authoring.php');
 const editorAuthoringCss = read('assets/editor-authoring.css');
 const template = read('templates/widget.php');
@@ -62,7 +62,13 @@ const wpIntegrationDoc = read('docs/WORDPRESS_ACCESSIBILITY_INTEGRATIONS.md');
 const rgaaComboDocPath = path.join(root, 'docs', 'ARCHITECTURE_COMBO_RGAA_AUDIT.md');
 const rgaaComboDoc = fs.existsSync(rgaaComboDocPath) ? fs.readFileSync(rgaaComboDocPath, 'utf8') : '';
 const usageGuideDoc = read('docs/GUIDE_UTILISATION_WIDGET.md');
-const ciWorkflow = read('.github/workflows/ci.yml');
+const adminOnlyFunctions = [read('includes/admin-settings.php'), read('includes/admin/editor-authoring.php')]
+  .flatMap(source => [...source.matchAll(/^function (a11y_widget_\w+)/gm)].map(match => match[1]));
+assert.deepStrictEqual(
+  adminOnlyFunctions.filter(name => new RegExp(`\\b${name}\\b`).test(`${plugin}\n${template}`)),
+  ['a11y_widget_enqueue_authoring_sidebar'],
+  'Public code must not use functions that only load in the administration: settings would be ignored on the site.'
+);
 assert(pluginBootstrap.split(/\r?\n/).length <= 80, 'The main plugin file must remain a lightweight bootstrap.');
 const getSectionsBody = plugin.slice(
   plugin.indexOf('function a11y_widget_get_sections'),
@@ -79,8 +85,6 @@ assert.strictEqual(pluginHeaderName, readmePluginName, 'Plugin header and readme
 assert.strictEqual(pluginHeaderVersion, pluginConstantVersion, 'Plugin header and runtime constant versions must match.');
 assert.strictEqual(pluginHeaderVersion, stableTagVersion, 'Plugin header and readme stable tag versions must match.');
 assert(!pluginHeaderVersion.endsWith('-dev'), 'Release package metadata must not keep a development version suffix.');
-assert(ciWorkflow.includes('sha256sum --check --strict'), 'Plugin Check CI must verify the downloaded ZIP checksum before extraction.');
-assert(/wordpress\/plugin-check-action@[0-9a-f]{40}/.test(ciWorkflow), 'Plugin Check CI must pin the official action to an immutable commit.');
 assert(plugin.includes('function a11y_widget_get_asset_version'), 'Plugin assets must use a cache-busting version helper.');
 assert(
   /wp_enqueue_script\([\s\S]*?array\([^)]*['"]wp-i18n['"][^)]*\)/.test(editorAuthoringPhp),
@@ -158,7 +162,7 @@ assert(adminPhp.includes("check_admin_referer( 'a11y_widget_setup_assistant'"), 
 assert(adminPhp.includes("current_user_can( 'manage_options' )"), 'Setup assistant save must require administrator capability.');
 assert(adminPhp.includes('preserve_features'), 'Setup assistant must allow preserving an existing custom feature perimeter.');
 assert(adminPhp.includes('Existing internal audit notes are retained.'), 'Setup assistant must preserve audit notes in its recap.');
-assert(adminPhp.includes('RGAA_Audit is only reported here. No criteria, evidence, anomalies or reports are read by this assistant.'), 'Setup assistant must keep RGAA_Audit as a read-only status signal.');
+assert(adminPhp.includes('This wizard only shows whether RGAA_Audit is present. It reads no criteria, evidence, issues or reports.'), 'Setup assistant must keep RGAA_Audit as a read-only status signal.');
 assert(lifecyclePhp.includes("return 'a11y_widget_onboarding_status';"), 'Activation must use one internal onboarding option.');
 assert(lifecyclePhp.includes("update_option( a11y_widget_get_onboarding_option_name(), 'pending', false )"), 'Activation must mark current-site onboarding pending without autoloading it.');
 assert(!lifecyclePhp.includes('get_sites(') && !lifecyclePhp.includes('switch_to_blog('), 'Network activation must not loop through sites.');
@@ -219,10 +223,10 @@ assert(widgetJs.includes('recordHistory: false'), 'Global reset must avoid recor
 assert(widgetCss.includes('.a11y-active-history__item'), 'Active-settings history must be styled as compact rows.');
 assert(template.includes('data-role="favorites-panel"'), 'Panel must expose a user favorites area.');
 assert(!template.includes('data-role="quick-start"'), 'Panel must not keep the redundant guided quick-start block.');
-assert(compactPlugin.includes("'title' => __( 'Quick Profiles'"), 'Profile category must be labelled as quick profiles.');
+assert(compactPlugin.includes("'title' => __( 'Quick profiles'"), 'Profile category must be labelled as quick profiles.');
 assert(compactPlugin.includes("'label' => __( 'Starting points'"), 'Profile card must explain that presets are starting points.');
 assert(compactPlugin.includes("'profile_visual_label' => __( 'Enhanced contrast'"), 'Visual profile must use a concrete contrast-oriented label.');
-assert(compactPlugin.includes("'profile_motor_label' => __( 'Easy navigation'"), 'Motor profile must use a plain navigation-oriented label.');
+assert(compactPlugin.includes("'profile_motor_label' => __( 'Easier navigation'"), 'Motor profile must use a plain navigation-oriented label.');
 assert(template.includes("'profiles' === $setting_slug"), 'Widget data payload must preserve configured profile arrays.');
 assert(template.includes('data-role="section-active-count"'), 'Category buttons must expose active-setting counters.');
 assert(template.includes("esc_html__( 'Keyboard shortcuts'"), 'Shortcut view button must use an explicit label.');
@@ -439,7 +443,7 @@ assert(widgetCss.includes('.a11y-info-steps'), 'Widget CSS must style tutorial o
 assert(template.includes('Shortcuts work when the panel is open'), 'Shortcut tutorial must state the open-panel scope.');
 assert(template.includes('user feedback if collection is enabled'), 'Integrated guide must explain profiles and optional backend feedback.');
 assert(template.includes('Accessibility Statement'), 'Integrated guide must explain the accessibility statement.');
-assert(template.includes('Use Page Structure'), 'Integrated guide must explain page structure.');
+assert(template.includes('Use Page structure'), 'Integrated guide must explain page structure.');
 assert(template.includes('Open Help, then Glossary'), 'Integrated guide must explain that dictionary/glossary lives in help.');
 assert(template.includes('type="button" class="<?php echo esc_attr( $launcher_classes ); ?>"'), 'Launcher button must explicitly use type="button".');
 assert(template.includes('tabindex="-1"'), 'Dialog panel must be focusable as a fallback.');
@@ -574,8 +578,8 @@ assert(adminPhp.includes('a11y_widget_render_health_page'), 'Admin must render t
 assert(adminPhp.includes('a11y_widget_get_performance_budget_report'), 'Widget health must expose a local performance budget report.');
 assert(adminPhp.includes('a11y_widget_performance_budget_limits'), 'Performance budget limits must be filterable.');
 assert(adminPhp.includes('Public performance budget'), 'Widget health checks must include a visible public performance budget.');
-assert(adminPhp.includes('Uncompressed front weight'), 'Performance budget must state that it uses uncompressed front-end asset size.');
-assert(adminPhp.includes('Local diagnosis only'), 'Widget health page must state that diagnostics stay local.');
+assert(adminPhp.includes('Uncompressed front-end weight'), 'Performance budget must state that it uses uncompressed front-end asset size.');
+assert(adminPhp.includes('Local check only'), 'Widget health page must state that diagnostics stay local.');
 assert(adminPhp.includes('not read here'), 'Widget health page must not read RGAA_Audit criteria, proofs or anomalies.');
 assert(adminPhp.includes('a11y_widget_get_feedback_status_counts'), 'Admin feedback page must expose status counters.');
 assert(adminPhp.includes('a11y_widget_get_feedback_status_meta_query'), 'Admin feedback page must filter by workflow status.');
@@ -612,9 +616,9 @@ assert(adminPhp.includes("'feedback_items'"), 'Configuration export must explici
 assert(adminPhp.includes("'rgaa_audit_criteria'"), 'Configuration export must explicitly exclude RGAA_Audit criteria.');
 assert(adminPhp.includes('id="a11y-widget-settings-config"'), 'Admin settings must expose a configuration import/export section.');
 assert(adminPhp.includes('name="a11y_widget_config_json"'), 'Configuration import must use an explicit JSON field.');
-assert(adminPhp.includes('No anomaly is created automatically.'), 'Feedback detail must keep RGAA_Audit rapprochement manual.');
+assert(adminPhp.includes('No issue is created automatically.'), 'Feedback detail must keep RGAA_Audit rapprochement manual.');
 assert(adminPhp.includes("absint( wp_unslash( $_POST['feedback_id'] ) )"), 'Feedback admin handlers must unslash submitted IDs before sanitizing.');
-assert(adminPhp.includes('Scheduled daily automatic purge.'), 'Feedback admin page must expose the automatic retention schedule.');
+assert(adminPhp.includes('Daily automatic purge scheduled.'), 'Feedback admin page must expose the automatic retention schedule.');
 assert(adminPhp.includes('a11y_widget_audit_settings'), 'Audit form must use a dedicated settings group to avoid resetting unrelated widget options.');
 assert(adminPhp.includes('a11y_widget_get_feedback_collection_option_name'), 'Admin settings must register the feedback collection option.');
 assert(adminPhp.includes('a11y_widget_get_feedback_retention_option_name'), 'Admin settings must register the feedback retention option.');
@@ -628,7 +632,7 @@ assert(adminPhp.includes('Creators of the application'), 'Credits page must list
 assert(adminPhp.includes('a11y_widget_get_project_creators()'), 'Credits page must reuse the centralized creator list.');
 assert(adminPhp.includes('RGAA_Audit detected') && adminPhp.includes('RGAA_Audit not detected'), 'RGAA_Audit integration card must expose detected and standalone states.');
 assert(adminPhp.includes('it does not read the criteria grid'), 'RGAA_Audit integration card must keep the widget in read-only audit scope.');
-assert(adminPhp.includes('does not create an RGAA anomaly automatically'), 'RGAA_Audit integration card must prevent automatic anomaly wording.');
+assert(adminPhp.includes('calculate compliance or create RGAA issues automatically'), 'RGAA_Audit integration card must prevent automatic anomaly wording.');
 assert(plugin.includes('a11y_widget_rgaa_audit_admin_url'), 'RGAA_Audit admin link must remain filterable for companion-app integrations.');
 assert(adminPhp.includes('Internal follow-up notes'), 'Audit notes must be positioned as admin-only follow-up data.');
 assert(adminPhp.includes('The public widget does not display the full grid'), 'Audit page must state that detailed audit data stays out of the public widget.');

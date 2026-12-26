@@ -79,3 +79,11 @@ test('authoring checks never mutate editor block content', () => {
   analyzeAuthoringBlocks(blocks);
   assert.equal(JSON.stringify(blocks), before);
 });
+
+test('Custom HTML markup is analyzed when WordPress 7.2 stores it in innerContent', () => {
+  const legacy = analyzeAuthoringBlocks([block('html', 'core/html', { content: '<marquee>News</marquee>' })]);
+  const current = analyzeAuthoringBlocks([{ ...block('html', 'core/html', {}), innerContent: ['<marquee>News</marquee>'] }]);
+
+  assert(legacy.length > 0);
+  assert.deepEqual(current, legacy);
+});

@@ -23,7 +23,7 @@ test('macOS G4 preflight refuses non-macOS before parsing or network access', { 
 
 test('preflight validates the candidate checksum file and contains no VoiceOver automation command', async () => {
   const source = await readFile(script, 'utf8');
-  assert.match(source, /EXPECTED_VERSION = '1\.9\.1'/);
+  assert.match(source, /EXPECTED_VERSION = '1\.9\.2'/);
   assert.match(source, /options\.checksum = `\$\{options\.zip\}\.sha256`/);
   assert.match(source, /Checksum file must identify/);
   assert.doesNotMatch(source, /osascript|AppleScript|tell application|VO-[A-Z]|key code|System Events/i);

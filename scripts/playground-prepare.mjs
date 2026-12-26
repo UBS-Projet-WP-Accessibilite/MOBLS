@@ -12,8 +12,8 @@ const requestedLocale = process.env.A11Y_PUBLIC_LOCALE || 'auto';
 const allowedLocales = new Set(['auto', 'fr_FR', 'en_US']);
 const requestedSiteLocale = process.env.A11Y_SITE_LOCALE || 'en_US';
 const allowedSiteLocales = new Set(['fr_FR', 'en_US']);
-const requestedWordPress = process.env.A11Y_WP_VERSION || '7.0';
-const allowedWordPress = new Set(['6.6', '7.0']);
+const requestedWordPress = process.env.A11Y_WP_VERSION || '7.2';
+const allowedWordPress = new Set(['6.6', '7.0', '7.2']);
 const requestedPhp = process.env.A11Y_PHP_VERSION || (requestedWordPress === '6.6' ? '8.1' : '8.3');
 const allowedPhp = new Set(['8.1', '8.3']);
 
@@ -42,8 +42,12 @@ if (!setupStep || typeof setupStep.code !== 'string') {
 }
 setupStep.code = setupStep.code.replace(
   "update_option('a11y_widget_content_scope', 'main');",
-  `update_option('a11y_widget_content_scope', 'main'); update_option('WPLANG', '${requestedSiteLocale === 'en_US' ? '' : requestedSiteLocale}'); update_option('a11y_widget_public_locale', '${requestedLocale}');`,
+  `update_option('a11y_widget_content_scope', 'main'); update_option('a11y_widget_public_locale', '${requestedLocale}');`,
 );
+if (requestedSiteLocale !== 'en_US') {
+  // WordPress ignores WPLANG until the matching language pack is installed.
+  blueprint.steps.unshift({ step: 'setSiteLanguage', language: requestedSiteLocale });
+}
 if (requestedTheme) {
   blueprint.steps.unshift({
     step: 'installTheme',

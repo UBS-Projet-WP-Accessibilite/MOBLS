@@ -139,9 +139,9 @@ function a11y_widget_get_feedback_status_choices() {
 	return array(
 		'new'      => __( 'New', 'a11y-widget' ),
 		'seen'     => __( 'Seen', 'a11y-widget' ),
-		'todo'     => __( 'To be treated', 'a11y-widget' ),
-		'done'     => __( 'Treaty', 'a11y-widget' ),
-		'archived' => __( 'Archive', 'a11y-widget' ),
+		'todo'     => __( 'To do', 'a11y-widget' ),
+		'done'     => __( 'Done', 'a11y-widget' ),
+		'archived' => __( 'Archived', 'a11y-widget' ),
 	);
 }
 
@@ -173,8 +173,8 @@ function a11y_widget_get_feedback_profile_choices() {
 		'visual'  => __( 'Enhanced contrast', 'a11y-widget' ),
 		'focus'   => __( 'Concentration', 'a11y-widget' ),
 		'text'    => __( 'Text only', 'a11y-widget' ),
-		'motor'   => __( 'Easy navigation', 'a11y-widget' ),
-		'safety'  => __( 'Visual security', 'a11y-widget' ),
+		'motor'   => __( 'Easier navigation', 'a11y-widget' ),
+		'safety'  => __( 'Visual safety', 'a11y-widget' ),
 	);
 }
 
@@ -285,7 +285,7 @@ function a11y_widget_mark_feedback_rate_limit() {
 function a11y_widget_handle_feedback_submission() {
 	if ( ! a11y_widget_feedback_collection_enabled() ) {
 		wp_send_json_error(
-			array( 'message' => __( 'Returns collection is not enabled for this site.', 'a11y-widget' ) ),
+			array( 'message' => __( 'Feedback collection is not enabled for this site.', 'a11y-widget' ) ),
 			403
 		);
 	}
@@ -311,7 +311,7 @@ function a11y_widget_handle_feedback_submission() {
 
 	if ( ! $consent ) {
 		wp_send_json_error(
-			array( 'message' => __( 'Confirm the return has been sent before continuing.', 'a11y-widget' ) ),
+			array( 'message' => __( 'Confirm that you agree to send this feedback before continuing.', 'a11y-widget' ) ),
 			400
 		);
 	}
@@ -328,7 +328,7 @@ function a11y_widget_handle_feedback_submission() {
 
 	if ( a11y_widget_feedback_is_rate_limited() ) {
 		wp_send_json_error(
-			array( 'message' => __( 'Wait a few moments before sending another return.', 'a11y-widget' ) ),
+			array( 'message' => __( 'Wait a few moments before sending more feedback.', 'a11y-widget' ) ),
 			429
 		);
 	}
@@ -377,7 +377,7 @@ function a11y_widget_handle_feedback_submission() {
 			'post_status'  => 'private',
 			'post_title'   => sprintf(
 				/* translators: %s: feedback date */
-				__( 'Return widget - %s', 'a11y-widget' ),
+				__( 'Widget feedback - %s', 'a11y-widget' ),
 				current_time( 'mysql' )
 			),
 			'post_content' => $comment,
@@ -387,7 +387,7 @@ function a11y_widget_handle_feedback_submission() {
 
 	if ( is_wp_error( $post_id ) ) {
 		wp_send_json_error(
-			array( 'message' => __( 'Unable to register the return at the moment.', 'a11y-widget' ) ),
+			array( 'message' => __( 'Unable to save your feedback at the moment.', 'a11y-widget' ) ),
 			500
 		);
 	}
@@ -403,5 +403,63 @@ function a11y_widget_handle_feedback_submission() {
 
 	wp_send_json_success(
 		array( 'message' => __( 'Thank you, your feedback has been sent.', 'a11y-widget' ) )
+	);
+}
+
+/**
+ * Delete feedback entries matching a private admin query.
+ *
+ * @param array<string, mixed> $query_args Additional query arguments.
+ *
+ * @return int
+ */
+function a11y_widget_delete_feedback_posts( $query_args ) {
+	$feedback_ids = get_posts(
+		array_merge(
+			$query_args,
+			array(
+				'post_type'      => a11y_widget_get_feedback_post_type(),
+				'post_status'    => 'private',
+				'posts_per_page' => -1,
+				'fields'         => 'ids',
+				'no_found_rows'  => true,
+			)
+		)
+	);
+	$deleted      = 0;
+
+	foreach ( $feedback_ids as $feedback_id ) {
+		$result = wp_delete_post( (int) $feedback_id, true );
+
+		if ( $result ) {
+			++$deleted;
+		}
+	}
+
+	return $deleted;
+}
+
+/**
+ * Permanently delete feedback entries older than the configured retention.
+ *
+ * @return int Number of deleted entries.
+ */
+function a11y_widget_purge_expired_feedback_posts() {
+	$retention = a11y_widget_get_feedback_retention_days();
+
+	if ( 'unlimited' === $retention ) {
+		return 0;
+	}
+
+	return a11y_widget_delete_feedback_posts(
+		array(
+			'date_query' => array(
+				array(
+					'column'    => 'post_date',
+					'before'    => absint( $retention ) . ' days ago',
+					'inclusive' => false,
+				),
+			),
+		)
 	);
 }

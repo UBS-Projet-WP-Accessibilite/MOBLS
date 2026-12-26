@@ -199,7 +199,7 @@ $runtime_config = array(
 	$panel_text_left    = __( 'Left', 'a11y-widget' );
 	$panel_text_right   = __( 'Right', 'a11y-widget' );
 	$panel_status_left  = __( 'The panel is placed on the left.', 'a11y-widget' );
-	$panel_status_right = __( 'The sign is placed on the right.', 'a11y-widget' );
+	$panel_status_right = __( 'The panel is placed on the right.', 'a11y-widget' );
 	?>
 	<header class="a11y-header">
 		<div class="a11y-header__title-row">
@@ -337,7 +337,7 @@ $runtime_config = array(
 			</button>
 		</div>
 		</div>
-		<p class="a11y-sr-only" id="a11y-panel-position-status" data-role="panel-position-status" aria-live="polite"><?php echo esc_html__( 'The sign is placed on the right.', 'a11y-widget' ); ?></p>
+		<p class="a11y-sr-only" id="a11y-panel-position-status" data-role="panel-position-status" aria-live="polite"><?php echo esc_html__( 'The panel is placed on the right.', 'a11y-widget' ); ?></p>
 	</header>
 
 	<?php
@@ -354,7 +354,7 @@ $runtime_config = array(
 			'panels'  => array(
 				array(
 					'slug'       => 'parcours',
-					'title'      => __( 'Recommended route', 'a11y-widget' ),
+					'title'      => __( 'Recommended steps', 'a11y-widget' ),
 					'paragraphs' => array(
 						__( 'Start by searching for a function or opening a category. Activate a setting, see its effect on the page, and then adjust it if necessary.', 'a11y-widget' ),
 					),
@@ -363,7 +363,7 @@ $runtime_config = array(
 						__( 'Use the search to find a specific need: contrast, reading, cursor, movement, reading layout, etc.', 'a11y-widget' ),
 						__( 'Activate one setting at a time to check its actual effect.', 'a11y-widget' ),
 						__( 'Close the module: the settings remain active on the page.', 'a11y-widget' ),
-						__( 'Use “Reset” to delete preferences saved by the widget.', 'a11y-widget' ),
+						__( 'Use “Erase all my preferences” to delete the preferences saved by the widget.', 'a11y-widget' ),
 					),
 				),
 				array(
@@ -396,7 +396,7 @@ $runtime_config = array(
 		array(
 			'slug'    => 'choisir-selon-besoin',
 			'label'   => __( 'Choose according to need', 'a11y-widget' ),
-			'heading' => __( 'Direct the user to the correct settings', 'a11y-widget' ),
+			'heading' => __( 'Guide people to the right settings', 'a11y-widget' ),
 			'intro'   => __( 'Categories are not diagnostics. They are used to find a useful setting more quickly in a reading or interaction situation.', 'a11y-widget' ),
 			'panels'  => array(
 				array(
@@ -413,14 +413,14 @@ $runtime_config = array(
 						),
 						array(
 							'title' => __( 'The text is difficult to follow', 'a11y-widget' ),
-							'text'  => __( 'Try the reading guide, spacing, syllabic separation or reading layout settings.', 'a11y-widget' ),
+							'text'  => __( 'Try the reading guide, spacing, syllable splitting or reading layout settings.', 'a11y-widget' ),
 						),
 						array(
 							'title' => __( 'Page structure is not obvious', 'a11y-widget' ),
-							'text'  => __( 'Use Page Structure to list titles, markers and quick access to content.', 'a11y-widget' ),
+							'text'  => __( 'Use Page structure to list headings, landmarks and quick links to content.', 'a11y-widget' ),
 						),
 						array(
-							'title' => __( 'A word or acronym blocks understanding', 'a11y-widget' ),
+							'title' => __( 'A word or acronym is hard to understand', 'a11y-widget' ),
 							'text'  => __( 'Open Help, then Glossary, to view the built-in definitions and abbreviations found on the page.', 'a11y-widget' ),
 						),
 						array(
@@ -436,8 +436,8 @@ $runtime_config = array(
 							'text'  => __( 'Reduce page motion, GIFs, autoplay videos and common parallax effects. Experimental brightness monitoring may miss flashes.', 'a11y-widget' ),
 						),
 						array(
-							'title' => __( 'The buttons or slider are too discreet', 'a11y-widget' ),
-							'text'  => __( 'Use engine settings to make buttons bigger, stronger, or customize the slider.', 'a11y-widget' ),
+							'title' => __( 'The buttons or cursor are hard to see', 'a11y-widget' ),
+							'text'  => __( 'Use the motor settings to enlarge buttons, make them stand out, or customize the cursor.', 'a11y-widget' ),
 						),
 						array(
 							'title' => __( 'Listen to a passage', 'a11y-widget' ),
@@ -452,7 +452,7 @@ $runtime_config = array(
 						__( 'Good practice is to try several settings and only keep those that really improve the situation. The widget does not decide for the user.', 'a11y-widget' ),
 					),
 					'items'      => array(
-						__( 'Do not activate all the default settings: certain combinations may be annoying.', 'a11y-widget' ),
+						__( 'Do not turn on every setting at once: some combinations may be uncomfortable.', 'a11y-widget' ),
 						__( 'Prefer a simple, understandable and reversible setting.', 'a11y-widget' ),
 						__( 'Check the result with the keyboard, zoom and long content.', 'a11y-widget' ),
 					),
@@ -461,13 +461,13 @@ $runtime_config = array(
 		),
 		array(
 			'slug'    => 'categories',
-			'label'   => __( 'Module Categories', 'a11y-widget' ),
+			'label'   => __( 'Module categories', 'a11y-widget' ),
 			'heading' => __( 'What each category contains', 'a11y-widget' ),
 			'intro'   => __( 'This summary helps to quickly understand the role of the sections displayed in the module.', 'a11y-widget' ),
 			'panels'  => array(
 				array(
 					'slug'  => 'sections',
-					'title' => __( 'Quick References', 'a11y-widget' ),
+					'title' => __( 'Quick reference', 'a11y-widget' ),
 					'cards' => array(
 						array(
 							'title' => __( 'Profiles', 'a11y-widget' ),
@@ -483,15 +483,15 @@ $runtime_config = array(
 						),
 						array(
 							'title' => __( 'Cognitive', 'a11y-widget' ),
-							'text'  => __( 'Reduction of distractions and adjustments to help concentration. The glossary is stored in Help.', 'a11y-widget' ),
+							'text'  => __( 'Fewer distractions and settings that help concentration. The glossary is in Help.', 'a11y-widget' ),
 						),
 						array(
-							'title' => __( 'Engine', 'a11y-widget' ),
-							'text'  => __( 'More visible buttons, easier to spot areas and reinforced slider.', 'a11y-widget' ),
+							'title' => __( 'Motor', 'a11y-widget' ),
+							'text'  => __( 'More visible buttons, areas that are easier to spot and a stronger cursor.', 'a11y-widget' ),
 						),
 						array(
 							'title' => __( 'Movement', 'a11y-widget' ),
-							'text'  => __( 'Reduction of certain movements and potential visual triggers, without guarantee of elimination of the risk.', 'a11y-widget' ),
+							'text'  => __( 'Reduces some movement and potential visual triggers, without any guarantee of removing the risk.', 'a11y-widget' ),
 						),
 						array(
 							'title' => __( 'Audio/video', 'a11y-widget' ),
@@ -521,7 +521,7 @@ $runtime_config = array(
 			'slug'    => 'clavier',
 			'label'   => __( 'Keyboard and shortcuts', 'a11y-widget' ),
 			'heading' => __( 'Use the module without a mouse', 'a11y-widget' ),
-			'intro'   => __( 'The module is intended to be used on the keyboard. Function shortcuts remain limited to the open panel to reduce conflicts.', 'a11y-widget' ),
+			'intro'   => __( 'The module can be used with a keyboard. Feature shortcuts only work while the panel is open, to reduce conflicts.', 'a11y-widget' ),
 			'panels'  => array(
 				array(
 					'slug'  => 'navigation-clavier',
@@ -536,9 +536,9 @@ $runtime_config = array(
 				),
 				array(
 					'slug'       => 'raccourcis',
-					'title'      => __( 'Function shortcuts', 'a11y-widget' ),
+					'title'      => __( 'Feature shortcuts', 'a11y-widget' ),
 					'paragraphs' => array(
-						__( 'The “Shortcuts” button opens a superimposed window with the combinations available for the functions present. These shortcuts are only active when the panel is open.', 'a11y-widget' ),
+						__( 'The “Shortcuts” button opens an overlay window with the combinations for the available features. These shortcuts only work while the panel is open.', 'a11y-widget' ),
 					),
 					'items'      => array(
 						__( 'Windows / Linux: Alt + key.', 'a11y-widget' ),
@@ -562,19 +562,19 @@ $runtime_config = array(
 					),
 					'items'      => array(
 						__( 'Storage depends on the browser and user profile.', 'a11y-widget' ),
-						__( 'The “Reset” button deletes the preferences saved by the widget.', 'a11y-widget' ),
-						__( 'Another browser, another device or private mode may not find the same settings.', 'a11y-widget' ),
+						__( 'The “Erase all my preferences” button deletes the preferences saved by the widget.', 'a11y-widget' ),
+						__( 'Another browser, another device or private browsing may not have the same settings.', 'a11y-widget' ),
 					),
 				),
 				array(
 					'slug'       => 'limites',
-					'title'      => __( 'Limits to know', 'a11y-widget' ),
+					'title'      => __( 'Limits to know about', 'a11y-widget' ),
 					'paragraphs' => array(
 						__( 'The module is a customization and comfort tool. It does not automatically make a site RGAA/WCAG compliant.', 'a11y-widget' ),
 					),
 					'items'      => array(
 						__( 'It does not replace an accessibility audit or a correction of the theme or content.', 'a11y-widget' ),
-						__( 'The declaration displayed in the widget must refer to an official page and a real audit completed by the administration.', 'a11y-widget' ),
+						__( 'The statement displayed in the widget must link to an official page and a real audit provided by the administrators.', 'a11y-widget' ),
 						__( 'Audio playback does not replace a screen reader: it does not render all roles, states, tables, landmarks and errors.', 'a11y-widget' ),
 						__( 'Visual braille does not drive a hardware braille display.', 'a11y-widget' ),
 						__( 'Motion and light-sensitivity settings do not guarantee the detection or elimination of visual risks.', 'a11y-widget' ),
@@ -590,11 +590,11 @@ $runtime_config = array(
 			'panels'  => array(
 				array(
 					'slug'  => 'recette-demo',
-					'title' => __( 'WordPress Recipe', 'a11y-widget' ),
+					'title' => __( 'WordPress testing', 'a11y-widget' ),
 					'items' => array(
 						__( 'Test long pages, forms, tables, images, animated content and shortcode.', 'a11y-widget' ),
 						__( 'Test using keyboard navigation alone, with 200% zoom, on mobile and with at least one screen reader.', 'a11y-widget' ),
-						__( 'Check that the Reset button returns the modules to their standard state.', 'a11y-widget' ),
+						__( 'Check that “Erase all my preferences” returns the modules to their standard state.', 'a11y-widget' ),
 					),
 				),
 				array(
@@ -686,9 +686,9 @@ $runtime_config = array(
 				data-role="info-search-status"
 				></p>
 			</form>
-			<ul class="a11y-info-overview" aria-label="<?php echo esc_attr__( 'Tutorial Quick Reference', 'a11y-widget' ); ?>">
+			<ul class="a11y-info-overview" aria-label="<?php echo esc_attr__( 'Tutorial quick reference', 'a11y-widget' ); ?>">
 				<li class="a11y-info-overview__item">
-				<strong><?php echo esc_html__( 'To understand', 'a11y-widget' ); ?></strong>
+				<strong><?php echo esc_html__( 'Understand', 'a11y-widget' ); ?></strong>
 				<span><?php echo esc_html__( 'Identify the role of the module and the available settings.', 'a11y-widget' ); ?></span>
 				</li>
 				<li class="a11y-info-overview__item">
@@ -851,7 +851,7 @@ $runtime_config = array(
 		<div class="a11y-info-dialog__inner">
 			<div class="a11y-info-dialog__header a11y-utility-dialog__header">
 				<div class="a11y-info-dialog__title-group">
-					<h3 class="a11y-info-dialog__title" id="a11y-footer-utility-title"><?php echo esc_html__( 'Returns and information', 'a11y-widget' ); ?></h3>
+					<h3 class="a11y-info-dialog__title" id="a11y-footer-utility-title"><?php echo esc_html__( 'Feedback and information', 'a11y-widget' ); ?></h3>
 					<p class="a11y-info-dialog__subtitle" id="a11y-footer-utility-summary"><?php echo esc_html__( 'Send feedback to the site team when collection is enabled.', 'a11y-widget' ); ?></p>
 				</div>
 				<button
@@ -869,7 +869,7 @@ $runtime_config = array(
 
 	<div class="a11y-content" id="a11y-content">
 		<?php
-		$tutorial_intro  = __( 'Shortcuts work when the panel is open. They enable or disable functions without replacing standard keyboard navigation.', 'a11y-widget' );
+		$tutorial_intro  = __( 'Shortcuts work when the panel is open. They turn features on or off without replacing standard keyboard navigation.', 'a11y-widget' );
 		$tutorial_legend = __( 'Windows / Linux: Alt + key. macOS: Ctrl + Option + key. Shortcuts are ignored in input fields.', 'a11y-widget' );
 		$tutorial_empty  = __( 'No shortcuts are available for the currently displayed settings.', 'a11y-widget' );
 		$structure_empty = __( 'Page structure is not available at the moment.', 'a11y-widget' );
@@ -1001,7 +1001,7 @@ $runtime_config = array(
 			<?php echo esc_html__( 'Turn off active settings', 'a11y-widget' ); ?>
 		</button>
 		<details class="a11y-active-history" data-role="active-history" hidden>
-			<summary class="a11y-active-history__summary"><?php echo esc_html__( 'Historical', 'a11y-widget' ); ?></summary>
+			<summary class="a11y-active-history__summary"><?php echo esc_html__( 'History', 'a11y-widget' ); ?></summary>
 			<ol class="a11y-active-history__list" data-role="active-history-list"></ol>
 			<p class="a11y-active-history__empty" data-role="active-history-empty" hidden>
 			<?php echo esc_html__( 'No recent changes.', 'a11y-widget' ); ?>
@@ -1284,14 +1284,21 @@ $runtime_config = array(
 				$is_adjustment     = in_array( $section_id, $adjustment_slugs, true );
 				$is_frequent       = in_array( $section_id, $frequent_need_slugs, true );
 				$section_tier      = $is_frequent ? 'frequent' : ( $is_adjustment ? 'adjustments' : 'advanced' );
-				$is_primary        = ! $is_footer_utility && ! $primary_opened && ( $is_frequent || ( ! in_array( 'profils', array_map( static function( $candidate ) {
-					return isset( $candidate['slug'] ) ? sanitize_title( (string) $candidate['slug'] ) : '';
-				}, $sections ), true ) ) );
+				$is_primary        = ! $is_footer_utility && ! $primary_opened && ( $is_frequent || ( ! in_array(
+					'profils',
+					array_map(
+						static function ( $candidate ) {
+							return isset( $candidate['slug'] ) ? sanitize_title( (string) $candidate['slug'] ) : '';
+						},
+						$sections
+					),
+					true
+				) ) );
 				if ( $is_primary ) {
 					$primary_opened = true;
 				}
-				$tab_class         = 'a11y-tab';
-				$tab_item_classes  = array( 'a11y-tab-item', 'a11y-tab-item--tier-' . $section_tier );
+				$tab_class        = 'a11y-tab';
+				$tab_item_classes = array( 'a11y-tab-item', 'a11y-tab-item--tier-' . $section_tier );
 
 				if ( $is_footer_utility ) {
 					$tab_item_classes[]        = 'a11y-tab-item--footer-utility';
@@ -1314,7 +1321,7 @@ $runtime_config = array(
 						: ( 'adjustments' === $section_tier
 							? __( 'Adjustments', 'a11y-widget' )
 							: __( 'Advanced tools', 'a11y-widget' ) );
-					$tier_hint = 'frequent' === $section_tier
+					$tier_hint    = 'frequent' === $section_tier
 						? __( 'Start with a common need, then refine if necessary.', 'a11y-widget' )
 						: ( 'adjustments' === $section_tier
 							? __( 'Fine-tune display, reading and interaction settings.', 'a11y-widget' )

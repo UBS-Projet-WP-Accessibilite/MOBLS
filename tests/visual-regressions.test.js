@@ -15,7 +15,7 @@ const root = path.resolve(__dirname, '..');
 const css = fs.readFileSync(path.join(root, 'assets', 'widget.css'), 'utf8');
 const artifactDir = process.env.A11Y_VISUAL_ARTIFACTS
   ? path.resolve(process.env.A11Y_VISUAL_ARTIFACTS)
-  : path.resolve(root, '..', '_artifacts', 'a11y-widget-visual-tests');
+  : path.resolve(root, 'artifacts', 'visual-tests');
 
 fs.mkdirSync(artifactDir, { recursive: true });
 
@@ -209,17 +209,17 @@ async function run() {
         headerHeight: header ? header.getBoundingClientRect().height : 0,
         footerHeight: footer ? footer.getBoundingClientRect().height : 0,
         headerCloseVisible: headerClose ? headerClose.getBoundingClientRect().width > 0 : false,
-        footerCloseVisuallyHidden: footerCloseStyle ? (footerCloseStyle.position === 'absolute' || footerCloseStyle.clipPath.includes('inset') || footerCloseStyle.width === '1px') : true,
+        footerCloseRemoved: footerCloseStyle ? footerCloseStyle.display === 'none' : true,
       };
     });
     assert.strictEqual(result.bodyOverflow, false, `${viewport.name}: page must not have horizontal overflow.`);
     assert(result.panelWidth <= viewport.width + 1, `${viewport.name}: panel must fit in viewport width.`);
     assert(result.panelHeight <= viewport.height + 1, `${viewport.name}: panel must fit in viewport height.`);
     if (viewport.width <= 390) {
-      assert(result.panelHeight >= viewport.height * 0.92, `${viewport.name}: mobile sheet must occupy nearly full viewport height.`);
+      assert(result.panelHeight >= viewport.height - 1, `${viewport.name}: mobile sheet must fill the viewport height.`);
       assert(result.panelTop <= 2, `${viewport.name}: mobile sheet must start near the top edge.`);
       assert(result.headerCloseVisible, `${viewport.name}: header close must remain the primary close action.`);
-      assert(result.footerCloseVisuallyHidden, `${viewport.name}: footer close must be demoted on mobile sheet.`);
+      assert(result.footerCloseRemoved, `${viewport.name}: footer close must not take focus while invisible.`);
       assert(result.headerHeight > 0 && result.footerHeight > 0, `${viewport.name}: sticky header/footer chrome must remain present.`);
     }
     assert(result.summaryHeight > 0, `${viewport.name}: active summary must be visible.`);

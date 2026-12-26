@@ -12,6 +12,10 @@ namespace MOBLS\A11yWidget\Runtime;
 use Closure;
 use Throwable;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 // phpcs:disable Generic.Commenting.DocComment.MissingShort -- Internal typed helpers document their parameters and returns inline.
 
 /**
@@ -31,6 +35,8 @@ final class Public_Locale {
 	private Closure $switch_locale;
 	/** @var Closure Locale restore callback. */
 	private Closure $restore_locale;
+	/** @var bool Whether the bundled catalogue replaced a missing WordPress language pack. */
+	private bool $uses_bundled_catalogue = false;
 
 	/**
 	 * @param callable|null $filter         WordPress-compatible filter callback.
@@ -88,9 +94,16 @@ final class Public_Locale {
 	public function with_locale( $setting, callable $callback ) {
 		$locale   = $this->resolve( $setting );
 		$current  = $this->current_locale;
+		$active   = str_replace( '-', '_', (string) $current() );
+		$previous = $this->normalize_locale( $active );
 		$switch   = $this->switch_locale;
 		$restore  = $this->restore_locale;
-		$switched = $locale !== $this->normalize_locale( (string) $current() ) && (bool) $switch( $locale );
+		$switched = $locale !== $active && (bool) $switch( $locale );
+
+		// Never announce a language that the visitor does not receive.
+		if ( ! $switched ) {
+			$locale = $previous;
+		}
 
 		try {
 			return $callback( $locale );
@@ -129,12 +142,29 @@ final class Public_Locale {
 	 * @param string $locale Locale to switch to.
 	 */
 	private function default_switch_locale( string $locale ): bool {
-		return function_exists( 'switch_to_locale' ) && switch_to_locale( $locale );
+		if ( function_exists( 'switch_to_locale' ) && switch_to_locale( $locale ) ) {
+			return true;
+		}
+
+		// WordPress refuses a locale without a core language pack: use the bundled catalogue.
+		$catalogue                    = defined( 'A11Y_WIDGET_PATH' ) ? A11Y_WIDGET_PATH . 'languages/a11y-widget-' . $locale . '.mo' : '';
+		$this->uses_bundled_catalogue = '' !== $catalogue
+			&& function_exists( 'load_textdomain' )
+			&& is_readable( $catalogue )
+			&& load_textdomain( 'a11y-widget', $catalogue );
+
+		return $this->uses_bundled_catalogue;
 	}
 
 	/** Restores the previously active WordPress locale. */
 	private function default_restore_locale(): bool {
-		return function_exists( 'restore_previous_locale' ) && restore_previous_locale();
+		if ( $this->uses_bundled_catalogue ) {
+			$this->uses_bundled_catalogue = false;
+
+			return unload_textdomain( 'a11y-widget' );
+		}
+
+		return function_exists( 'restore_previous_locale' ) && (bool) restore_previous_locale();
 	}
 
 	/**

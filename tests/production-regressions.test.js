@@ -26,6 +26,7 @@ const expectedOptions = [
   'a11y_widget_scope_rules',
   'a11y_widget_public_locale',
   'a11y_widget_delete_data_on_uninstall',
+  'a11y_widget_onboarding_status',
 ];
 
 const registryStart = production.indexOf('function a11y_widget_get_registered_option_names()');

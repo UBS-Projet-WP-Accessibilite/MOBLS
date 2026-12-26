@@ -14,7 +14,7 @@ const requiredCases = [
 ];
 
 const temp = await mkdtemp(path.join(os.tmpdir(), 'manual-g4-gate-'));
-const artifactPath = path.join(temp, 'a11y-widget-1.9.1.zip');
+const artifactPath = path.join(temp, 'a11y-widget-1.9.2.zip');
 const artifact = Buffer.from('deterministic artifact fixture');
 const sha256 = createHash('sha256').update(artifact).digest('hex');
 await writeFile(artifactPath, artifact);
@@ -27,7 +27,7 @@ await Promise.all(requiredCases.map((caseId) => (
 function validResult() {
   return {
     schema_version: 1,
-    plugin_version: '1.9.1',
+    plugin_version: '1.9.2',
     artifact: { filename: path.basename(artifactPath), sha256 },
     cases: Object.fromEntries(requiredCases.map((caseId) => [caseId, {
       status: 'PASS',
@@ -54,7 +54,7 @@ async function rejects(result, pattern, selectedArtifact = artifactPath) {
 
 try {
   const accepted = await validateManualG4Result(await writeResult(validResult()), artifactPath);
-  assert.equal(accepted.pluginVersion, '1.9.1');
+  assert.equal(accepted.pluginVersion, '1.9.2');
   assert.equal(accepted.sha256, sha256);
   assert.deepEqual(accepted.evidence, requiredCases.map((caseId) => path.join('evidence', `${caseId}.png`)));
 
@@ -85,7 +85,7 @@ try {
 
   const wrongVersion = validResult();
   wrongVersion.plugin_version = '1.5.1';
-  await rejects(wrongVersion, /plugin_version must be 1\.9\.1/);
+  await rejects(wrongVersion, /plugin_version must be 1\.9\.2/);
 
   const wrongFilename = validResult();
   wrongFilename.artifact.filename = 'other.zip';

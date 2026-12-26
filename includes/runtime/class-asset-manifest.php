@@ -9,6 +9,10 @@ declare( strict_types=1 );
 
 namespace MOBLS\A11yWidget\Runtime;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Resolves stable asset metadata for the frontend runtime.
  */

@@ -216,6 +216,13 @@ function inspectBlock(block, results, headingState, structureState, languageStat
   });
 }
 
+// WordPress 7.2 keeps Custom HTML markup in innerContent instead of attributes.content.
+function withHtmlContent(block) {
+  if (block.name !== 'core/html' || block.attributes?.content || !Array.isArray(block.innerContent)) return block;
+  const content = block.innerContent.filter(part => typeof part === 'string').join('');
+  return content ? { ...block, attributes: { ...block.attributes, content } } : block;
+}
+
 export function analyzeAuthoringBlocks(blocks = [], i18n = globalThis.wp?.i18n) {
   const results = [];
   const headingState = { previous: null };
@@ -230,7 +237,7 @@ export function analyzeAuthoringBlocks(blocks = [], i18n = globalThis.wp?.i18n) 
     if (!Array.isArray(items)) return;
     items.forEach(block => {
       if (!block || typeof block !== 'object') return;
-      inspectBlock(block, results, headingState, structureState, languageState, translate);
+      inspectBlock(withHtmlContent(block), results, headingState, structureState, languageState, translate);
       visit(block.innerBlocks);
     });
   }

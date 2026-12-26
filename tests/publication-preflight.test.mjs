@@ -18,17 +18,17 @@ async function fixture() {
   const root = await mkdtemp(path.join(os.tmpdir(), 'publication-preflight-'));
   const artifact = Buffer.from('release ZIP fixture');
   const sha256 = createHash('sha256').update(artifact).digest('hex');
-  await writeFile(path.join(root, 'a11y-widget-1.9.1.zip'), artifact);
+  await writeFile(path.join(root, 'a11y-widget-1.9.2.zip'), artifact);
   await writeFile(
-    path.join(root, 'a11y-widget-1.9.1.zip.sha256'),
-    `${sha256}  a11y-widget-1.9.1.zip\n`,
+    path.join(root, 'a11y-widget-1.9.2.zip.sha256'),
+    `${sha256}  a11y-widget-1.9.2.zip\n`,
   );
   await mkdir(path.join(root, 'evidence', 'evidence'), { recursive: true });
 
   const result = {
     schema_version: 1,
-    plugin_version: '1.9.1',
-    artifact: { filename: 'a11y-widget-1.9.1.zip', sha256 },
+    plugin_version: '1.9.2',
+    artifact: { filename: 'a11y-widget-1.9.2.zip', sha256 },
     cases: Object.fromEntries(cases.map((caseId) => [caseId, {
       status: 'PASS',
       environment: 'Real test environment',
@@ -76,10 +76,10 @@ test('requires every release-ready core entry', async () => {
 
 test('rejects malformed and mismatching checksums', async () => {
   await withFixture(async ({ root, sha256 }) => {
-    const checksum = path.join(root, 'a11y-widget-1.9.1.zip.sha256');
-    await writeFile(checksum, `${sha256} *a11y-widget-1.9.1.zip\n`);
+    const checksum = path.join(root, 'a11y-widget-1.9.2.zip.sha256');
+    await writeFile(checksum, `${sha256} *a11y-widget-1.9.2.zip\n`);
     await assert.rejects(validatePublicationPreflight(root), /Invalid checksum file format/);
-    await writeFile(checksum, `${'0'.repeat(64)}  a11y-widget-1.9.1.zip\n`);
+    await writeFile(checksum, `${'0'.repeat(64)}  a11y-widget-1.9.2.zip\n`);
     await assert.rejects(validatePublicationPreflight(root), /Checksum does not match/);
   });
 });
@@ -111,7 +111,7 @@ test('rejects unexpected root entries and additional ZIP files', async () => {
     await assert.rejects(validatePublicationPreflight(root), /Unexpected .*notes\.txt/);
   });
   await withFixture(async ({ root }) => {
-    await cp(path.join(root, 'a11y-widget-1.9.1.zip'), path.join(root, 'other.zip'));
+    await cp(path.join(root, 'a11y-widget-1.9.2.zip'), path.join(root, 'other.zip'));
     await assert.rejects(validatePublicationPreflight(root), /Unexpected .*other\.zip/);
   });
 });

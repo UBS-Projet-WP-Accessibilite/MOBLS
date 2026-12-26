@@ -42,6 +42,17 @@ function a11y_widget_complete_onboarding() {
 }
 
 /**
+ * Register the bundled translations.
+ *
+ * WordPress 6.8 reads them from the Domain Path header. WordPress 6.6 and 6.7
+ * need this call, otherwise a French site shows an English widget.
+ */
+function a11y_widget_load_translations() {
+	// phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- Required for the bundled catalogue on WordPress 6.6 and 6.7.
+	load_plugin_textdomain( 'a11y-widget', false, dirname( plugin_basename( A11Y_WIDGET_PATH . 'a11y-widget.php' ) ) . '/languages' );
+}
+
+/**
  * Return the shared cron lifecycle service.
  *
  * @return \MOBLS\A11yWidget\Runtime\Cron_Lifecycle

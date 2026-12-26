@@ -11,6 +11,10 @@ namespace MOBLS\A11yWidget\Runtime;
 
 use Closure;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Determines whether the current request intends to render the widget.
  */

@@ -113,7 +113,9 @@ export function initialize(scope) {
         const labelKey = labelKeys[(element.getAttribute?.('role') || element.tagName || '').toLowerCase()] || 'generic';
         const kind = copy(feature, `landmark_${labelKey}_label`, `structure_landmark_${labelKey}`);
         const heading = element.querySelector?.('h1, h2, h3, h4, h5, h6');
-        const name = toolkit.getAccessibleName(element) || compact(heading);
+        // Without an explicit name, use the first heading. The full text of a landmark is not a name.
+        const named = element.getAttribute?.('aria-label') || element.getAttribute?.('aria-labelledby');
+        const name = (named && toolkit.getAccessibleName(element)) || compact(heading);
         return { element, kind, name };
       });
   }
@@ -178,7 +180,9 @@ export function initialize(scope) {
       summary.textContent = t('structure_summary', textSetting(feature, 'summary_template'), {
         label: copy(feature, 'summary_label', 'structure_summary_label'),
         headings_count: pageHeadings.length,
+        headings_word: t(pageHeadings.length > 1 ? 'structure_heading_many' : 'structure_heading_one'),
         landmarks_count: pageLandmarks.length,
+        landmarks_word: t(pageLandmarks.length > 1 ? 'structure_landmark_many' : 'structure_landmark_one'),
       });
       renderRows(landmarkList, pageLandmarks, copy(feature, 'empty_landmarks', 'structure_empty_landmarks'), (item) => ({
         title: item.name ? `${item.kind} : ${item.name}` : item.kind,

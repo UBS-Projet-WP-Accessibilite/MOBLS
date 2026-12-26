@@ -29,9 +29,8 @@ La déclaration interne à faire signer est disponible dans [`WORDPRESS_ORG_RIGH
 - `https://wordpress.org/plugins/a11y-widget/` redirige vers la recherche : aucune fiche publique n’attribue actuellement ce slug.
 - `https://plugins.svn.wordpress.org/a11y-widget/` répond 404 : aucun checkout SVN officiel n’est disponible.
 - Le profil `mobls` répond 404. Cette valeur a été retirée de `Contributors` ; ajouter uniquement un identifiant WordPress.org réel et confirmé.
-- Le dépôt de développement retrouvé est `UBS-Projet-WP-Accessibilite/MOBLS`, mais le compte GitHub actuellement authentifié n'a pas le droit d'y pousser. La CI ne peut pas être attestée tant que cet accès n'est pas accordé.
-
-Le manifeste à compléter avec l'URL du run officiel est disponible dans [`PLUGIN_CHECK_CI_1.7.0.md`](PLUGIN_CHECK_CI_1.7.0.md).
+- Le dépôt de développement retrouvé est `UBS-Projet-WP-Accessibilite/MOBLS`.
+- Plugin Check s'exécute sur la machine locale, avec la commande `wp plugin check` sur le contenu du ZIP.
 
 ## Procédure SVN après approbation du slug
 

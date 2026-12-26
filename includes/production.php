@@ -215,7 +215,7 @@ function a11y_widget_get_public_locale() {
 function a11y_widget_get_content_scope_choices() {
 	return array(
 		'body'                => __( 'Full page (compatibility)', 'a11y-widget' ),
-		'main'                => __( 'hand element', 'a11y-widget' ),
+		'main'                => __( 'Main element', 'a11y-widget' ),
 		'[role="main"]'       => __( 'Region with main role', 'a11y-widget' ),
 		'main, [role="main"]' => __( 'Main element or region with main role', 'a11y-widget' ),
 	);
@@ -370,6 +370,7 @@ function a11y_widget_get_registered_option_names() {
 		'a11y_widget_scope_rules',
 		'a11y_widget_public_locale',
 		'a11y_widget_delete_data_on_uninstall',
+		'a11y_widget_onboarding_status',
 	);
 }
 
@@ -471,8 +472,8 @@ function a11y_widget_add_privacy_policy_content() {
 	}
 
 	$content  = '<p>' . esc_html__( 'The widget can save display preferences in the browser\'s local storage. These preferences remain on the device and browsing profile used and are not automatically sent to the site.', 'a11y-widget' ) . '</p>';
-	$content .= '<p>' . esc_html__( 'If feedback collection is activated and a person confirms the sending, the site can keep their rating, their comment, the address of the page concerned, the active profile and the list of active settings. The plugin does not log the IP address itself, but the host or other site tools may log the request.', 'a11y-widget' ) . '</p>';
-	$content .= '<p>' . esc_html__( 'The retention period for returns depends on the setting chosen by the administration. This text is a writing aid: the site operator must adapt it to its configuration, its other processing operations and its confidentiality policy.', 'a11y-widget' ) . '</p>';
+	$content .= '<p>' . esc_html__( 'If feedback collection is enabled and a person confirms sending, the site can keep their rating, their comment, the address of the page concerned, the active profile and the list of active settings. The plugin does not log the IP address itself, but the host or other site tools may log the request.', 'a11y-widget' ) . '</p>';
+	$content .= '<p>' . esc_html__( 'The feedback retention period depends on the setting chosen by the administrators. This text is a writing aid: the site operator must adapt it to its configuration, its other data processing and its privacy policy.', 'a11y-widget' ) . '</p>';
 
 	wp_add_privacy_policy_content(
 		esc_html__( 'A11y Widget', 'a11y-widget' ),

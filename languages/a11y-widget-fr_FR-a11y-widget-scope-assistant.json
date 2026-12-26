@@ -9,14 +9,14 @@
         "lang": "fr_FR",
         "plural-forms": "nplurals=2; plural=(n > 1);"
       },
+      "Scope": [
+        "Périmètre"
+      ],
       "Exemption": [
         "Exemption"
       ],
       "%1$s · %2$s · %3$s": [
         "%1$s · %2$s · %3$s"
-      ],
-      "Scope": [
-        "Périmètre"
       ],
       "Remove": [
         "Retirer"

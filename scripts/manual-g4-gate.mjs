@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const EXPECTED_SCHEMA_VERSION = 1;
-const EXPECTED_PLUGIN_VERSION = '1.9.1';
+const EXPECTED_PLUGIN_VERSION = '1.9.2';
 const REQUIRED_CASES = [
   'zoom_200',
   'zoom_400',

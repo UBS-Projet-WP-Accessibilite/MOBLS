@@ -25,6 +25,12 @@ final class PublicLocaleTest extends TestCase {
 		self::assertSame( 'en_US', $service->resolve( 'auto' ) );
 	}
 
+	public function test_failed_switch_never_announces_another_language(): void {
+		$service = new Public_Locale( null, static fn(): string => 'en_US', static fn(): bool => false );
+
+		self::assertSame( 'en_US', $service->with_locale( 'fr_FR', static fn( string $locale ): string => $locale ) );
+	}
+
 	public function test_locale_is_restored_after_success_and_exception(): void {
 		$current  = 'en_US';
 		$switches = array();

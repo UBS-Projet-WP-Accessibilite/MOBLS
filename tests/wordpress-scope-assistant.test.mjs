@@ -60,7 +60,7 @@ async function choosePublishedPost(page) {
   await select.selectOption(values[0]);
   await Promise.all([
     page.waitForNavigation({ waitUntil: 'domcontentloaded' }),
-    picker.locator('button').click(),
+    picker.locator('button:not([data-scope-page-prev]):not([data-scope-page-next])').click(),
   ]);
   return Number(values[0]);
 }
@@ -97,7 +97,8 @@ async function submitRules(page) {
   await page.reload({ waitUntil: 'domcontentloaded' });
 }
 
-const context = await browser.newContext();
+// WordPress 7.2 admin view transitions stop animation frames in headless Chromium, even without this plugin.
+const context = await browser.newContext({ reducedMotion: 'reduce' });
 const page = await context.newPage();
 let originalJson = '';
 let optionWasChanged = false;

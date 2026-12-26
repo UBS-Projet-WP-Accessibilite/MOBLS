@@ -70,7 +70,7 @@ msgstr "Réduire les distractions"
 msgid "More visible buttons"
 msgstr "Boutons plus visibles"
 
-msgid "Engine"
+msgid "Motor"
 msgstr "Moteur"
 
 msgid "Custom cursor"
@@ -82,7 +82,7 @@ msgstr "Réduction des déclencheurs visuels"
 msgid "Movement"
 msgstr "Mouvement"
 
-msgid "Reading aloud"
+msgid "Read aloud"
 msgstr "Lecture à voix haute"
 
 msgid "Audio/video"
@@ -101,7 +101,7 @@ msgid "Comfortable reading"
 msgstr "Lecture confortable"
 
 msgid "Reading guide, spacing, patterns and comfort audio playback."
-msgstr "Guide de lecture, espacement, patterns et lecture audio de confort."
+msgstr "Guide de lecture, espacement, surlignage et lecture audio de confort."
 
 msgid "Enhanced contrast"
 msgstr "Contraste renforcé"
@@ -112,22 +112,22 @@ msgstr "Luminosité, contraste et atténuation visuelle comme point de départ."
 msgid "Concentration"
 msgstr "Concentration"
 
-msgid "Reduces distractions and helps with reading tracking."
+msgid "Fewer distractions and help to follow the text."
 msgstr "Réduction des distractions et aide au suivi de lecture."
 
 msgid "Text only"
 msgstr "Texte seul"
 
-msgid "Page refocused on the text, with images and media hidden."
+msgid "Page centered on the text, with images and media hidden."
 msgstr "Page recentrée sur le texte, avec images et médias masqués."
 
-msgid "Easy navigation"
+msgid "Easier navigation"
 msgstr "Navigation facilitée"
 
-msgid "More visible buttons and reinforced slider."
+msgid "More visible buttons and a stronger cursor."
 msgstr "Boutons plus visibles et curseur renforcé."
 
-msgid "Visual security"
+msgid "Visual safety"
 msgstr "Sécurité visuelle"
 
 msgid "Reduced animations, automatic videos and potential visual triggers."
@@ -148,13 +148,13 @@ msgstr "Conserver le périmètre actuel"
 msgid "Does not modify the list of visible features. Useful if the panel has already been finely adjusted."
 msgstr "Ne modifie pas la liste des fonctionnalités visibles. Utile si le panneau a déjà été ajusté finement."
 
-msgid "Complete"
+msgid "Full"
 msgstr "Complet"
 
-msgid "All features remain visible. Choose for a demo site or a complete recipe."
+msgid "All features remain visible. Suited to a demo site or full acceptance testing."
 msgstr "Toutes les fonctionnalités restent visibles. À choisir pour un site de démonstration ou une recette complète."
 
-msgid "Common use"
+msgid "Everyday use"
 msgstr "Usage courant"
 
 msgid "Keeps the most useful everyday aids and hides very specialized demonstrations or adjustments."
@@ -163,7 +163,7 @@ msgstr "Garde les aides les plus utiles au quotidien et masque les démonstratio
 msgid "Reading and learning"
 msgstr "Lecture et apprentissage"
 
-msgid "Prioritizes location, text, comfort audio playback and reducing distractions."
+msgid "Prioritizes orientation, text, comfort audio playback and fewer distractions."
 msgstr "Priorise le repérage, le texte, la lecture audio de confort et la réduction des distractions."
 
 msgid "You do not have permission to configure this widget."
@@ -205,13 +205,13 @@ msgstr "Lien fourni par filtre ou non détecté"
 msgid "Action required"
 msgstr "Action requise"
 
-msgid "To watch"
+msgid "Needs attention"
 msgstr "À surveiller"
 
 msgid "Information"
 msgstr "Information"
 
-msgid "Okay"
+msgid "OK"
 msgstr "OK"
 
 msgid "Public JavaScript"
@@ -220,7 +220,7 @@ msgstr "JavaScript public"
 msgid "Public CSS"
 msgstr "CSS public"
 
-msgid "In the budget"
+msgid "Within budget"
 msgstr "Dans le budget"
 
 msgid "Close to budget"
@@ -231,13 +231,13 @@ msgstr "Budget dépassé"
 
 #. translators: 1: current total size, 2: total budget, 3: JS size, 4: JS budget, 5: CSS size, 6: CSS budget
 #, php-format
-msgid "Uncompressed front weight: total %1$s / %2$s, JS %3$s / %4$s, CSS %5$s / %6$s."
+msgid "Uncompressed front-end weight: total %1$s / %2$s, JS %3$s / %4$s, CSS %5$s / %6$s."
 msgstr "Poids front non compressé : total %1$s / %2$s, JS %3$s / %4$s, CSS %5$s / %6$s."
 
-msgid "Widget front script"
+msgid "Widget front-end script"
 msgstr "Script front du widget"
 
-msgid "Widget front styles"
+msgid "Widget front-end styles"
 msgstr "Styles front du widget"
 
 msgid "Public widget template"
@@ -246,13 +246,13 @@ msgstr "Template public du widget"
 msgid "Admin script"
 msgstr "Script admin"
 
-msgid "Admin Styles"
+msgid "Admin styles"
 msgstr "Styles admin"
 
 msgid "Local assets present"
 msgstr "Assets locaux présents"
 
-msgid "The expected front, admin and template files are available in the plugin."
+msgid "The expected front-end, admin and template files are available in the plugin."
 msgstr "Les fichiers front, admin et template attendus sont disponibles dans le plugin."
 
 msgid "Incomplete local assets"
@@ -272,7 +272,7 @@ msgstr "Budget performance public"
 msgid "No features found"
 msgstr "Aucune fonctionnalité trouvée"
 
-msgid "The sections template does not return any displayable functionality."
+msgid "The section template does not return any feature to display."
 msgstr "Le modèle de sections ne renvoie aucune fonctionnalité affichable."
 
 msgid "Check settings"
@@ -281,7 +281,7 @@ msgstr "Contrôler les réglages"
 msgid "All features are hidden"
 msgstr "Toutes les fonctionnalités sont masquées"
 
-msgid "The widget may open without useful action for users."
+msgid "The widget may open with nothing useful for visitors."
 msgstr "Le widget risque de s’ouvrir sans action utile pour les utilisateurs."
 
 msgid "Re-enable features"
@@ -292,18 +292,18 @@ msgstr "Très peu de fonctionnalités visibles"
 
 #. translators: 1: visible feature count, 2: total feature count
 #, php-format
-msgid "%1$d feature(s) visible on %2$d. Check that this perimeter corresponds to the needs of the site."
+msgid "%1$d of %2$d features visible. Check that this scope meets the needs of the site."
 msgstr "%1$d fonctionnalité(s) visible(s) sur %2$d. Vérifiez que ce périmètre correspond bien au besoin du site."
 
-msgid "See features"
+msgid "View features"
 msgstr "Voir les fonctionnalités"
 
-msgid "Viewable Features"
+msgid "Available features"
 msgstr "Fonctionnalités affichables"
 
 #. translators: 1: visible feature count, 2: total feature count
 #, php-format
-msgid "%1$d feature(s) visible on %2$d in the public panel."
+msgid "%1$d of %2$d features visible in the public panel."
 msgstr "%1$d fonctionnalité(s) visible(s) sur %2$d dans le panneau public."
 
 msgid "Modal"
@@ -315,7 +315,7 @@ msgstr "Interactif"
 msgid "Interactive background mode"
 msgstr "Mode arrière-plan interactif"
 
-msgid "The site can still be manipulated behind the panel. Validate this choice using the keyboard before putting it into production."
+msgid "The site stays usable behind the panel. Test this choice with the keyboard before you go live."
 msgstr "Le site reste manipulable derrière le panneau. Validez ce choix au clavier avant une mise en prod."
 
 msgid "Change behavior"
@@ -324,39 +324,39 @@ msgstr "Changer le comportement"
 msgid "Modal background mode"
 msgstr "Mode arrière-plan modal"
 
-msgid "The panel isolates the focus and avoids accidental interactions with the page behind the widget."
+msgid "The panel keeps the focus and prevents accidental interactions with the page behind it."
 msgstr "Le panneau isole le focus et évite les interactions accidentelles avec la page derrière le widget."
 
-msgid "Active automatic injection"
+msgid "Automatic insertion enabled"
 msgstr "Injection automatique active"
 
-msgid "Automatic injection disabled"
+msgid "Automatic insertion disabled"
 msgstr "Injection automatique désactivée"
 
-msgid "The widget is injected via the WordPress footer if the theme calls wp_footer()."
+msgid "The widget is added through the WordPress footer if the theme calls wp_footer()."
 msgstr "Le widget est injecté via le pied de page WordPress si le thème appelle wp_footer()."
 
-msgid "The widget will have to be placed manually, for example with the shortcode [a11y_widget]."
+msgid "The widget must be placed manually, for example with the [a11y_widget] shortcode."
 msgstr "Le widget devra être placé manuellement, par exemple avec le shortcode [a11y_widget]."
 
 msgid "Open public site"
 msgstr "Ouvrir le site public"
 
-msgid "Returns enabled without shelf life"
+msgid "Feedback enabled with no retention limit"
 msgstr "Retours activés sans durée de conservation"
 
-msgid "Collection is active and retention is unlimited. Validate this choice with the team that processes returns."
+msgid "Collection is active and retention is unlimited. Confirm this choice with the team that handles feedback."
 msgstr "La collecte est active et la conservation est illimitée. Validez ce choix avec l’équipe qui traite les retours."
 
 msgid "Set retention"
 msgstr "Régler la conservation"
 
-msgid "Configured user feedback"
+msgid "User feedback configured"
 msgstr "Retours utilisateurs configurés"
 
 #. translators: %d: retention duration in days
 #, php-format
-msgid "Collection is active with retention of %d days."
+msgid "Collection is active. Feedback is kept for %d days."
 msgstr "La collecte est active avec une conservation de %d jours."
 
 msgid "User feedback disabled"
@@ -365,22 +365,22 @@ msgstr "Retours utilisateurs désactivés"
 msgid "No feedback cards are displayed in the public widget."
 msgstr "Aucune carte de feedback n’est affichée dans le widget public."
 
-msgid "Declaration enabled without URL"
+msgid "Statement enabled without a URL"
 msgstr "Déclaration activée sans URL"
 
-msgid "The widget should only display the declaration when a public verifiable page is populated."
+msgid "The widget should only show the statement when a public, verifiable page is provided."
 msgstr "Le widget ne devrait afficher la déclaration que lorsqu’une page publique vérifiable est renseignée."
 
-msgid "Configure the declaration"
+msgid "Configure the statement"
 msgstr "Configurer la déclaration"
 
-msgid "Related public statement"
+msgid "Public statement linked"
 msgstr "Déclaration publique liée"
 
-msgid "A declaration URL can be proposed from the public widget."
+msgid "The public widget can link to the statement."
 msgstr "Une URL de déclaration peut être proposée depuis le widget public."
 
-msgid "Hidden declaration"
+msgid "Statement hidden"
 msgstr "Déclaration masquée"
 
 msgid "The Accessibility Statement card is not displayed in the widget."
@@ -392,28 +392,28 @@ msgstr "RGAA_Audit détecté"
 msgid "RGAA_Audit not detected"
 msgstr "RGAA_Audit non détecté"
 
-msgid "The admin connection is available, without reading the RGAA_Audit criteria, evidence or anomalies by the widget."
+msgid "The admin link is available. The widget does not read RGAA_Audit criteria, evidence or issues."
 msgstr "La liaison admin est disponible, sans lecture des critères, preuves ou anomalies RGAA_Audit par le widget."
 
-msgid "The widget works in standalone mode. Audits, criteria, evidence and anomalies remain outside this diagnosis."
+msgid "The widget works in standalone mode. Audits, criteria, evidence and issues remain outside this check."
 msgstr "Le widget fonctionne en mode autonome. Les audits, critères, preuves et anomalies restent hors de ce diagnostic."
 
 msgid "Open RGAA_Audit"
 msgstr "Ouvrir RGAA_Audit"
 
-msgid "Local diagnosis only"
+msgid "Local check only"
 msgstr "Diagnostic local uniquement"
 
-msgid "This page does not transmit any data to an external service and does not create any additional user collection."
+msgid "This page sends no data to an external service and collects no additional user data."
 msgstr "Cette page ne transmet aucune donnée à un service externe et ne crée aucune collecte utilisateur supplémentaire."
 
 msgid "No blocking points detected on the local configuration of the widget."
 msgstr "Aucun point bloquant détecté sur la configuration locale du widget."
 
-msgid "The widget is usable, with at least one point to validate before putting it into production."
+msgid "The widget is usable, with at least one point to confirm before you go live."
 msgstr "Le widget est utilisable, avec au moins un point à valider avant mise en prod."
 
-msgid "A point blocks or seriously weakens the display of the public widget."
+msgid "One problem blocks or seriously affects the public widget."
 msgstr "Un point bloque ou fragilise fortement l’affichage du widget public."
 
 msgid "Version"
@@ -422,7 +422,7 @@ msgstr "Version"
 msgid "Not provided"
 msgstr "Non renseignée"
 
-msgid "Front weight"
+msgid "Front-end weight"
 msgstr "Poids front"
 
 #. translators: 1: current asset size, 2: asset budget
@@ -430,7 +430,7 @@ msgstr "Poids front"
 msgid "%1$s / %2$s"
 msgstr "%1$s / %2$s"
 
-msgid "Budget perf."
+msgid "Performance budget"
 msgstr "Budget perf."
 
 msgid "Visible features"
@@ -444,7 +444,7 @@ msgstr "%1$d / %2$d"
 msgid "Background mode"
 msgstr "Mode arrière-plan"
 
-msgid "Returns"
+msgid "Feedback"
 msgstr "Retours"
 
 msgid "Activated"
@@ -462,16 +462,16 @@ msgstr "Détecté"
 msgid "Standalone mode"
 msgstr "Mode autonome"
 
-msgid "Declaration enabled without public URL"
+msgid "Statement enabled without a public URL"
 msgstr "Déclaration activée sans URL publique"
 
-msgid "Unrelated audit data"
+msgid "Audit data without a linked report"
 msgstr "Données d’audit sans rapport lié"
 
 msgid "Add a link to the report, audit tool, or verifiable summary before posting detailed status."
 msgstr "Ajoutez un lien vers le rapport, l’outil d’audit ou une synthèse vérifiable avant de publier un statut détaillé."
 
-msgid "Rate entered with an unassessed status"
+msgid "Rate entered while the status is not assessed"
 msgstr "Taux renseigné avec un statut non évalué"
 
 msgid "The rate should come from an actual audit and be consistent with the declared status."
@@ -483,28 +483,28 @@ msgstr "Date d’audit dans le futur"
 msgid "Check the date before displaying the information as audit data."
 msgstr "Vérifiez la date avant d’afficher l’information comme donnée d’audit."
 
-msgid "Possibly old audit"
+msgid "Audit may be outdated"
 msgstr "Audit possiblement ancien"
 
 msgid "Plan a review if the site, theme or content has evolved since this audit."
 msgstr "Prévoyez une revue si le site, le thème ou les contenus ont évolué depuis cet audit."
 
-msgid "No tracking alerts detected"
+msgid "No follow-up alerts"
 msgstr "Aucune alerte de suivi détectée"
 
-msgid "The information provided is consistent for summary public display."
+msgid "The information provided is consistent and ready for the public summary."
 msgstr "Les informations renseignées sont cohérentes pour un affichage public synthétique."
 
-msgid "You do not have permission to modify these returns."
+msgid "You do not have permission to edit this feedback."
 msgstr "Vous n’avez pas l’autorisation de modifier ces retours."
 
-msgid "You do not have permission to delete these returns."
+msgid "You do not have permission to delete this feedback."
 msgstr "Vous n’avez pas l’autorisation de supprimer ces retours."
 
-msgid "You do not have permission to purge these returns."
+msgid "You do not have permission to purge this feedback."
 msgstr "Vous n’avez pas l’autorisation de purger ces retours."
 
-msgid "You do not have permission to export these returns."
+msgid "You do not have permission to export this feedback."
 msgstr "Vous n’avez pas l’autorisation d’exporter ces retours."
 
 msgid "Not specified"
@@ -565,7 +565,7 @@ msgstr "Couleur principale des libellés dans le panneau."
 msgid "Secondary text"
 msgstr "Texte secondaire"
 
-msgid "Color of descriptions and less priority information."
+msgid "Color of descriptions and secondary information."
 msgstr "Couleur des descriptions et informations moins prioritaires."
 
 msgid "Borders"
@@ -574,13 +574,13 @@ msgstr "Bordures"
 msgid "Color of separators, borders and internal cards."
 msgstr "Couleur des séparateurs, bordures et cartes internes."
 
-msgid "Modal mode (site in frozen background)"
+msgid "Modal mode (site frozen in the background)"
 msgstr "Mode modal (site en arrière-plan figé)"
 
 msgid "Hides the background, locks scrolling, and traps the focus in the module."
 msgstr "Masque l’arrière-plan, verrouille le défilement et piège le focus dans le module."
 
-msgid "Interactive mode (manipulatable site)"
+msgid "Interactive mode (site stays usable)"
 msgstr "Mode interactif (site manipulable)"
 
 msgid "Leaves the page active: no mask, no scroll lock and no focus trap."
@@ -607,7 +607,7 @@ msgstr "Déclaration"
 msgid "Configuration"
 msgstr "Configuration"
 
-msgid "Background Site Behavior"
+msgid "Behavior of the site in the background"
 msgstr "Comportement du site en arrière-plan"
 
 msgid "Choose whether opening the module should freeze the site or leave it accessible."
@@ -666,7 +666,7 @@ msgstr "Rayon des coins"
 msgid "Value in pixels, limited to 32 to avoid shapes that are difficult to read."
 msgstr "Valeur en pixels, limitée à 32 pour éviter des formes difficiles à lire."
 
-msgid "Feature View"
+msgid "Feature display"
 msgstr "Affichage des fonctionnalités"
 
 msgid "Show all widget features"
@@ -683,13 +683,13 @@ msgstr "Choisissez les niveaux de titres inclus dans le sommaire automatique du 
 
 #. translators: %s is an HTML heading level such as H2.
 #, php-format
-msgid "Titles %s"
+msgid "Headings %s"
 msgstr "Titres %s"
 
-msgid "Areas to syllable"
+msgid "Areas to split into syllables"
 msgstr "Zones à syllaber"
 
-msgid "Specify CSS selectors, separated by commas, to define the elements affected by syllabic separation."
+msgid "Enter CSS selectors, separated by commas, to choose the elements that are split into syllables."
 msgstr "Indiquez les sélecteurs CSS, séparés par des virgules, pour définir les éléments concernés par la séparation syllabique."
 
 msgid "Accessibility statement"
@@ -698,7 +698,7 @@ msgstr "Déclaration d’accessibilité"
 msgid "Keep here only what should remain visible in the widget. Detailed compliance monitoring remains on the RGAA_Audit side or in the Audit and monitoring submenu."
 msgstr "Gardez ici seulement ce qui doit rester visible dans le widget. Le suivi détaillé de conformité reste côté RGAA_Audit ou dans le sous-menu Audit et suivi."
 
-msgid "Show declaration in widget"
+msgid "Show the statement in the widget"
 msgstr "Afficher la déclaration dans le widget"
 
 msgid "URL of published statement"
@@ -710,7 +710,7 @@ msgstr "Lien public vers la page de déclaration d’accessibilité du site."
 msgid "Open Audit and monitoring"
 msgstr "Ouvrir Audit et suivi"
 
-msgid "The detailed audit information remains in the admin and does not load the widget menu."
+msgid "Detailed audit information stays in the administration and does not clutter the widget menu."
 msgstr "Les informations détaillées d’audit restent dans l’administration et ne chargent pas le menu du widget."
 
 msgid "Activate this collection only if the site team actually processes the feedback received. Otherwise, no feedback card is displayed in the widget."
@@ -719,25 +719,25 @@ msgstr "Activez cette collecte uniquement si l’équipe du site traite réellem
 msgid "Collect feedback in WordPress"
 msgstr "Collecter les retours dans WordPress"
 
-msgid "Shelf life of returns"
+msgid "Feedback retention period"
 msgstr "Durée de conservation des retours"
 
-msgid "This duration powers the daily auto purge and the manual purge button for expired returns."
+msgid "This period controls the daily automatic purge and the manual purge button for expired feedback."
 msgstr "Cette durée alimente la purge automatique quotidienne et le bouton de purge manuelle des retours expirés."
 
-msgid "Open received returns"
+msgid "Open received feedback"
 msgstr "Ouvrir les retours reçus"
 
-msgid "Returns are stored privately in the administration. The widget asks for consent before sending."
+msgid "Feedback is stored privately in the administration. The widget asks for consent before sending."
 msgstr "Les retours sont stockés en privé dans l’administration. Le widget demande un consentement avant l’envoi."
 
-msgid "Retention during uninstallation"
+msgid "Data kept on uninstall"
 msgstr "Conservation lors de la désinstallation"
 
-msgid "Permanently delete settings and returns during uninstallation"
+msgid "Permanently delete settings and feedback on uninstall"
 msgstr "Supprimer définitivement les réglages et retours lors de la désinstallation"
 
-msgid "Option disabled by default. If checked, uninstallation removes plugin options and all private returns; this action is irreversible."
+msgid "Off by default. If checked, uninstalling removes the plugin options and all private feedback. This cannot be undone."
 msgstr "Option désactivée par défaut. Si elle est cochée, la désinstallation supprime les options du plugin et tous les retours privés ; cette action est irréversible."
 
 msgid "No features are available at the moment."
@@ -758,7 +758,7 @@ msgstr "Déplacer la fonctionnalité « %s »"
 
 #. translators: %s: feature label
 #, php-format
-msgid "Hide “%s” functionality from users"
+msgid "Hide the “%s” feature from visitors"
 msgstr "Masquer la fonctionnalité « %s » pour les utilisateurs"
 
 msgctxt "feature state"
@@ -766,7 +766,7 @@ msgid "Visible"
 msgstr "Visible"
 
 msgctxt "feature state"
-msgid "Mask"
+msgid "Hidden"
 msgstr "Masqué"
 
 #. translators: %s: sub-feature label
@@ -798,7 +798,7 @@ msgstr "Collez le contenu d’un export JSON généré par ce widget. Les notes 
 msgid "Config JSON"
 msgstr "JSON de configuration"
 
-msgid "The import only replaces the options recognized by the current schema. Returns received are never deleted or imported."
+msgid "The import only replaces the options recognized by the current schema. Received feedback is never deleted or imported."
 msgstr "L’import remplace uniquement les options reconnues par le schéma courant. Les retours reçus ne sont jamais supprimés ni importés."
 
 msgid "Import this configuration"
@@ -813,13 +813,13 @@ msgstr "Le panneau prend le focus, le site reste en arrière-plan. Recommandé p
 msgid "Interactive mode"
 msgstr "Mode interactif"
 
-msgid "The site remains manipulable while the panel is open. To be reserved for sites already well tested on the keyboard."
+msgid "The site stays usable while the panel is open. Use it only on sites already well tested with a keyboard."
 msgstr "Le site reste manipulable pendant que le panneau est ouvert. À réserver aux sites déjà bien testés au clavier."
 
-msgid "Saved guided setup."
+msgid "Guided setup saved."
 msgstr "Configuration guidée enregistrée."
 
-msgid "Configure the widget's structuring choices without going through all the settings. The detailed RGAA_Audit data remains in the companion application."
+msgid "Set the main widget choices without going through every setting. Detailed RGAA_Audit data stays in the companion application."
 msgstr "Configurez les choix structurants du widget sans parcourir tous les réglages. Les données détaillées RGAA_Audit restent dans l’application compagnon."
 
 msgid "Current status"
@@ -828,12 +828,12 @@ msgstr "État actuel"
 msgid "Open full settings"
 msgstr "Ouvrir les réglages complets"
 
-msgid "Fashion"
+msgid "Mode"
 msgstr "Mode"
 
 #. translators: 1: visible feature count, 2: total feature count
 #, php-format
-msgid "%1$d visible on %2$d"
+msgid "%1$d of %2$d visible"
 msgstr "%1$d visibles sur %2$d"
 
 msgid "Not detected"
@@ -845,12 +845,12 @@ msgstr "Comportement du panneau"
 msgid "Modal mode is the most predictable choice for keyboard and assistive technologies."
 msgstr "Le mode modal est le choix le plus prévisible pour le clavier et les technologies d’assistance."
 
-msgid "Choose a starting perimeter. The complete settings remain available afterwards to adjust feature by feature."
+msgid "Choose a starting scope. The full settings remain available to adjust each feature."
 msgstr "Choisissez un périmètre de départ. Les réglages complets restent disponibles ensuite pour ajuster fonctionnalité par fonctionnalité."
 
 #. translators: %d: visible feature count
 #, php-format
-msgid "%d visible functionality"
+msgid "%d visible feature"
 msgid_plural "%d visible features"
 msgstr[0] "%d fonctionnalité visible"
 msgstr[1] "%d fonctionnalités visibles"
@@ -861,7 +861,7 @@ msgstr "Toutes les fonctionnalités"
 msgid "No change"
 msgstr "Aucun changement"
 
-msgid "Declaration and returns"
+msgid "Statement and feedback"
 msgstr "Déclaration et retours"
 
 msgid "Keep the public statement and user feedback in the widget. Detailed compliance monitoring remains on the administration or RGAA_Audit side."
@@ -870,37 +870,37 @@ msgstr "Gardez la déclaration publique et les retours utilisateurs dans le widg
 msgid "View published statement"
 msgstr "Afficher la déclaration publiée"
 
-msgid "Declaration URL"
+msgid "Statement URL"
 msgstr "URL de la déclaration"
 
-msgid "The wizard does not modify internal notes, evidence, criteria or audit anomalies."
+msgid "The wizard does not change internal notes, evidence, criteria or audit issues."
 msgstr "L’assistant ne modifie pas les notes internes, preuves, critères ou anomalies d’audit."
 
-msgid "Retention of returns"
+msgid "Feedback retention"
 msgstr "Conservation des retours"
 
 msgid "Feedback remains private in WordPress and requires user consent before sending."
 msgstr "Les retours restent privés dans WordPress et nécessitent le consentement de l’utilisateur avant envoi."
 
-msgid "Summary before recording"
+msgid "Summary before saving"
 msgstr "Récapitulatif avant enregistrement"
 
-msgid "The opening mode, visible perimeter, public declaration and returns can be updated."
+msgid "The opening mode, visible scope, public statement and feedback can be updated."
 msgstr "Le mode d’ouverture, le périmètre visible, la déclaration publique et les retours peuvent être mis à jour."
 
 msgid "Existing internal audit notes are retained."
 msgstr "Les notes internes d’audit existantes sont conservées."
 
-msgid "RGAA_Audit is only reported here. No criteria, evidence, anomalies or reports are read by this assistant."
+msgid "This wizard only shows whether RGAA_Audit is present. It reads no criteria, evidence, issues or reports."
 msgstr "RGAA_Audit est seulement signalé ici. Aucun critère, preuve, anomalie ou rapport n’est lu par cet assistant."
 
 msgid "RGAA_Audit connection"
 msgstr "Liaison RGAA_Audit"
 
-msgid "Available for status reading"
+msgid "Available for status only"
 msgstr "Disponible en lecture de statut"
 
-msgid "Undetected, the widget remains autonomous"
+msgid "Not detected, the widget works on its own"
 msgstr "Non détectée, le widget reste autonome"
 
 msgid "Save this configuration"
@@ -909,13 +909,13 @@ msgstr "Enregistrer cette configuration"
 msgid "Cancel"
 msgstr "Annuler"
 
-msgid "Adjust the quick profiles displayed in the widget. They remain convenience shortcuts and do not replace either a user choice or RGAA_Audit."
+msgid "Adjust the quick profiles displayed in the widget. They are comfort shortcuts and replace neither the visitor's choice nor RGAA_Audit."
 msgstr "Ajustez les profils rapides affichés dans le widget. Ils restent des raccourcis de confort et ne remplacent ni un choix utilisateur ni RGAA_Audit."
 
-msgid "Widget-side publishing"
+msgid "Visibility in the widget"
 msgstr "Publication côté widget"
 
-msgid "A deactivated profile disappears from the public panel and can no longer be sent as an active profile in a user feedback."
+msgid "A disabled profile disappears from the public panel and can no longer be sent with user feedback."
 msgstr "Un profil désactivé disparaît du panneau public et ne peut plus être envoyé comme profil actif dans un retour utilisateur."
 
 msgid "Active profiles"
@@ -932,19 +932,19 @@ msgstr "Réglages disponibles"
 msgid "Open the wizard"
 msgstr "Ouvrir l’assistant"
 
-msgid "Complete settings"
+msgid "Full settings"
 msgstr "Réglages complets"
 
 msgid "View this profile"
 msgstr "Afficher ce profil"
 
-msgid "Wording"
+msgid "Label"
 msgstr "Libellé"
 
-msgid "Short help"
+msgid "Short help text"
 msgstr "Aide courte"
 
-msgid "Settings applied"
+msgid "Applied settings"
 msgstr "Réglages appliqués"
 
 msgid "If no settings are checked, the profile's default settings will be restored when saved."
@@ -953,28 +953,28 @@ msgstr "Si aucun réglage n’est coché, les réglages par défaut du profil se
 msgid "Save profiles"
 msgstr "Enregistrer les profils"
 
-msgid "Local diagnostics of the widget configuration. No external calls are made and RGAA_Audit criteria, evidence or anomalies are not read here."
+msgid "Local check of the widget configuration. No external calls are made, and RGAA_Audit criteria, evidence or issues are not read here."
 msgstr "Diagnostic local de la configuration du widget. Aucun appel externe n’est effectué et les critères, preuves ou anomalies RGAA_Audit ne sont pas lus ici."
 
-msgid "Local diagnosis"
+msgid "Local check"
 msgstr "Diagnostic local"
 
-msgid "Local controls"
+msgid "Local checks"
 msgstr "Contrôles locaux"
 
-msgid "Recommended continuation"
+msgid "Recommended next step"
 msgstr "Suite conseillée"
 
-msgid "No blocking action has been reported. Keep a keyboard/front recipe before publishing."
+msgid "No blocking action reported. Still run a keyboard and front-end test before publishing."
 msgstr "Aucune action bloquante n’est remontée. Gardez une recette clavier/front avant publication."
 
-msgid "This screen keeps an audit summary on the administration side. RGAA_Audit remains the reference application for criteria, evidence, anomalies and reports; the public widget remains limited to a summary declaration."
+msgid "This screen keeps an audit summary in the administration. RGAA_Audit remains the reference application for criteria, evidence, issues and reports; the public widget only shows a summary statement."
 msgstr "Cet écran garde une synthèse d’audit côté administration. RGAA_Audit reste l’application de référence pour les critères, preuves, anomalies et rapports ; le widget public reste limité à une déclaration synthétique."
 
-msgid "Tracking Status"
+msgid "Follow-up status"
 msgstr "État du suivi"
 
-msgid "Display in widget"
+msgid "Shown in the widget"
 msgstr "Affichage dans le widget"
 
 msgid "Enabled"
@@ -989,7 +989,7 @@ msgstr "Déclaration publique"
 msgid "URL entered"
 msgstr "URL renseignée"
 
-msgid "Status declared"
+msgid "Declared status"
 msgstr "Statut déclaré"
 
 msgid "Audit date"
@@ -1013,13 +1013,13 @@ msgstr "Ouvrir le rapport d’audit"
 msgid "View project credits"
 msgstr "Voir les crédits du projet"
 
-msgid "Points of vigilance"
+msgid "Points to watch"
 msgstr "Points de vigilance"
 
 msgid "RGAA_Audit integration"
 msgstr "Intégration RGAA_Audit"
 
-msgid "This card only verifies the link with the companion application. The widget remains read-only on this scope: it does not read the criteria grid, does not calculate compliance and does not create an RGAA anomaly automatically."
+msgid "This card only checks the link with the companion application. The widget stays read-only here: it does not read the criteria grid, calculate compliance or create RGAA issues automatically."
 msgstr "Cette carte vérifie uniquement la liaison avec l’application compagnon. Le widget reste en lecture seule sur ce périmètre : il ne lit pas la grille des critères, ne calcule pas de conformité et ne crée pas d’anomalie RGAA automatiquement."
 
 msgid "State"
@@ -1034,19 +1034,19 @@ msgstr "Disponible"
 msgid "Unavailable or hidden"
 msgstr "Indisponible ou masqué"
 
-msgid "Binding mode"
+msgid "Link mode"
 msgstr "Mode de liaison"
 
-msgid "Responsibilities retained"
+msgid "Who does what"
 msgstr "Responsabilités conservées"
 
-msgid "RGAA_Audit remains the source of truth for compliance criteria, evidence, anomalies, reporting and status."
+msgid "RGAA_Audit remains the source of truth for criteria, evidence, issues, reports and compliance statuses."
 msgstr "RGAA_Audit reste la source de vérité pour les critères, preuves, anomalies, rapports et statuts de conformité."
 
-msgid "The widget only displays convenience help, a summary declaration and administrator links."
+msgid "The widget only displays comfort aids, a summary statement and administrator links."
 msgstr "Le widget affiche seulement des aides de confort, une déclaration synthétique et des liens administrateur."
 
-msgid "User feedback remains human signals to be qualified, not automatic RGAA anomalies."
+msgid "User feedback remains a human signal to review, not an automatic RGAA issue."
 msgstr "Les retours utilisateurs restent des signaux humains à qualifier, pas des anomalies RGAA automatiques."
 
 msgid "No RGAA_Audit link is available at the moment. The widget continues to work in standalone mode."
@@ -1058,13 +1058,13 @@ msgstr "Le filtre a11y_widget_rgaa_audit_admin_url permet d’adapter ce lien si
 msgid "These two settings control what can appear in the public widget."
 msgstr "Ces deux réglages contrôlent ce qui peut apparaître dans le widget public."
 
-msgid "Show a Declaration entry in the widget"
+msgid "Show a Statement entry in the widget"
 msgstr "Afficher une entrée Déclaration dans le widget"
 
-msgid "Related audit summary"
+msgid "Linked audit summary"
 msgstr "Synthèse d’audit liée"
 
-msgid "This information is used for administrator monitoring and can reflect an RGAA_Audit report. The public widget does not display the full grid or correction notes."
+msgid "This information is for administrators and can reflect an RGAA_Audit report. The public widget does not display the full grid or correction notes."
 msgstr "Ces informations servent au suivi administrateur et peuvent refléter un rapport RGAA_Audit. Le widget public n’affiche pas la grille complète ni les notes de correction."
 
 msgid "Audit or report URL"
@@ -1073,13 +1073,13 @@ msgstr "URL de l’audit ou du rapport"
 msgid "Link to the report, audit tool or verifiable summary."
 msgstr "Lien vers le rapport, l’outil d’audit ou une synthèse vérifiable."
 
-msgid "Rate indicated"
+msgid "Stated rate"
 msgstr "Taux indiqué"
 
 msgid "Optional percentage, only if it comes from the report."
 msgstr "Pourcentage facultatif, uniquement s’il provient du rapport."
 
-msgid "Directed by"
+msgid "Carried out by"
 msgstr "Réalisé par"
 
 msgid "Audited scope"
@@ -1091,7 +1091,7 @@ msgstr "Notes de suivi internes"
 msgid "Notes for administration. They are not displayed in the public widget."
 msgstr "Notes destinées à l’administration. Elles ne sont pas affichées dans le widget public."
 
-msgid "Save audit trail"
+msgid "Save audit follow-up"
 msgstr "Enregistrer le suivi d’audit"
 
 msgid "This page presents the creators and the framework of the MOBLS project. It is deliberately separated from the public panel and audit screens."
@@ -1112,7 +1112,7 @@ msgstr "MOBLS"
 msgid "Organization"
 msgstr "Organisation"
 
-msgid "South Brittany University"
+msgid "University of South Brittany"
 msgstr "Université Bretagne Sud"
 
 msgid "Supervising professor"
@@ -1127,7 +1127,7 @@ msgstr "IA utilisées"
 msgid "ChatGPT, Gemini, Mistral, Claude, Copilot"
 msgstr "ChatGPT, Gemini, Mistral, Claude, Copilot"
 
-msgid "Perimeter reminder"
+msgid "Scope reminder"
 msgstr "Rappel de périmètre"
 
 msgid "Credits identify the people who created the application. They do not constitute a declaration of RGAA/WCAG conformity and do not modify the settings of the widget."
@@ -1138,10 +1138,10 @@ msgstr "Retour à Audit et suivi"
 
 #. translators: %d: feedback post ID
 #, php-format
-msgid "Return details #%d"
+msgid "Feedback details #%d"
 msgstr "Détail du retour #%d"
 
-msgid "Internal tracking view. This feedback can help prioritize human verification, but it does not automatically become an RGAA anomaly."
+msgid "Internal follow-up view. This feedback can help prioritize a human check, but it never becomes an RGAA issue automatically."
 msgstr "Vue de suivi interne. Ce retour peut aider à prioriser une vérification humaine, mais il ne devient pas une anomalie RGAA automatiquement."
 
 msgid "Back to list"
@@ -1153,7 +1153,7 @@ msgstr "Date"
 msgid "Status"
 msgstr "Statut"
 
-msgid "Help received"
+msgid "Perceived help"
 msgstr "Aide perçue"
 
 msgid "Affected page"
@@ -1165,7 +1165,7 @@ msgstr "Profil actif"
 msgid "None"
 msgstr "Aucun"
 
-msgid "Active functions"
+msgid "Active features"
 msgstr "Fonctions actives"
 
 msgid "No features"
@@ -1186,69 +1186,69 @@ msgstr "Mettre à jour le statut"
 msgid "Internal note"
 msgstr "Note interne"
 
-msgid "Private note for human tracking. It is never displayed in the public widget."
+msgid "Private note for human follow-up. It is never displayed in the public widget."
 msgstr "Note privée pour le suivi humain. Elle n’est jamais affichée dans le widget public."
 
 msgid "Save note"
 msgstr "Enregistrer la note"
 
-msgid "RGAA_Audit reconciliation"
+msgid "Link with RGAA_Audit"
 msgstr "Rapprochement RGAA_Audit"
 
-msgid "Open RGAA_Audit only if this return must be qualified manually in an audit process. No anomaly is created automatically."
+msgid "Open RGAA_Audit only if this feedback must be reviewed manually as part of an audit. No issue is created automatically."
 msgstr "Ouvrez RGAA_Audit uniquement si ce retour doit être qualifié manuellement dans une démarche d’audit. Aucune anomalie n’est créée automatiquement."
 
 msgid "RGAA_Audit is not detected or its link is hidden."
 msgstr "RGAA_Audit n’est pas détecté ou son lien est masqué."
 
-msgid "Return status updated."
+msgid "Feedback status updated."
 msgstr "Statut du retour mis à jour."
 
-msgid "Internal note recorded."
+msgid "Internal note saved."
 msgstr "Note interne enregistrée."
 
-msgid "Return deleted."
+msgid "Feedback deleted."
 msgstr "Retour supprimé."
 
-msgid "Return not found."
+msgid "Feedback not found."
 msgstr "Retour introuvable."
 
-msgid "The retention period is unlimited: no purge by seniority has been carried out."
+msgid "The retention period is unlimited: no age-based purge was run."
 msgstr "La durée de conservation est illimitée : aucune purge par ancienneté n’a été effectuée."
 
 #. translators: %d is the number of archived feedback entries deleted.
 #, php-format
-msgid "%d archived return deleted."
-msgid_plural "%d archived returns deleted."
+msgid "%d archived feedback entry deleted."
+msgid_plural "%d archived feedback entries deleted."
 msgstr[0] "%d retour archivé supprimé."
 msgstr[1] "%d retours archivés supprimés."
 
 #. translators: %d is the number of expired feedback entries deleted.
 #, php-format
-msgid "%d expired return removed."
-msgid_plural "%d expired returns removed."
+msgid "%d expired feedback entry deleted."
+msgid_plural "%d expired feedback entries deleted."
 msgstr[0] "%d retour expiré supprimé."
 msgstr[1] "%d retours expirés supprimés."
 
-msgid "Archived returns deleted."
+msgid "Archived feedback deleted."
 msgstr "Retours archivés supprimés."
 
-msgid "Expired returns removed."
+msgid "Expired feedback deleted."
 msgstr "Retours expirés supprimés."
 
-msgid "This page lists the returns sent from the widget. It is used for human monitoring of needs, not to produce an automatic diagnosis."
+msgid "This page lists the feedback sent from the widget. It supports a human review of needs, not an automatic diagnosis."
 msgstr "Cette page liste les retours envoyés depuis le widget. Elle sert au suivi humain des besoins, pas à produire un diagnostic automatique."
 
-msgid "The requested return cannot be found or is no longer available."
+msgid "The requested feedback cannot be found or is no longer available."
 msgstr "Le retour demandé est introuvable ou n’est plus disponible."
 
 msgid "Collection"
 msgstr "Collecte"
 
-msgid "State :"
+msgid "Status:"
 msgstr "État :"
 
-msgid "activated"
+msgid "enabled"
 msgstr "activée"
 
 msgid "disabled"
@@ -1260,54 +1260,54 @@ msgstr "Quand la collecte est désactivée, la carte Feedback n’apparaît pas 
 msgid "Change collection setting"
 msgstr "Modifier le réglage de collecte"
 
-msgid "Export filter to CSV"
+msgid "Export filtered list to CSV"
 msgstr "Exporter le filtre en CSV"
 
 msgid "Export to CSV"
 msgstr "Exporter en CSV"
 
-msgid "Filter returns by status"
+msgid "Filter feedback by status"
 msgstr "Filtrer les retours par statut"
 
 msgid "All"
 msgstr "Tous"
 
-msgid "Conservation :"
+msgid "Retention:"
 msgstr "Conservation :"
 
 #. translators: %s: next scheduled purge date
 #, php-format
-msgid "Scheduled daily automatic purge. Next pass: %s."
+msgid "Daily automatic purge scheduled. Next run: %s."
 msgstr "Purge automatique quotidienne planifiée. Prochain passage : %s."
 
-msgid "Automatic purge not scheduled at this time. It will be recreated the next time the plugin is loaded."
+msgid "Automatic purge not scheduled yet. It will be recreated the next time the plugin loads."
 msgstr "Purge automatique non planifiée pour le moment. Elle sera recréée au prochain chargement du plugin."
 
-msgid "Permanently delete all archived returns?"
+msgid "Permanently delete all archived feedback?"
 msgstr "Supprimer définitivement tous les retours archivés ?"
 
-msgid "Delete archived returns"
+msgid "Delete archived feedback"
 msgstr "Supprimer les retours archivés"
 
-msgid "Permanently delete returns older than the chosen retention period?"
+msgid "Permanently delete feedback older than the chosen retention period?"
 msgstr "Supprimer définitivement les retours plus anciens que la durée de conservation choisie ?"
 
-msgid "Delete expired returns"
+msgid "Delete expired feedback"
 msgstr "Supprimer les retours expirés"
 
 #. translators: %s is the active feedback status filter label.
 #, php-format
-msgid "Latest returns: %s"
+msgid "Latest feedback: %s"
 msgstr "Derniers retours : %s"
 
 #. translators: %s is the active feedback status filter label.
-msgid "Latest returns"
+msgid "Latest feedback"
 msgstr "Derniers retours"
 
-msgid "No returns to process for this filter."
+msgid "No feedback to process for this filter."
 msgstr "Aucun retour à traiter pour ce filtre."
 
-msgid "Returns sent from the widget will appear here with their status, the page concerned and the active settings."
+msgid "Feedback sent from the widget will appear here with its status, the page concerned and the active settings."
 msgstr "Les retours envoyés depuis le widget apparaîtront ici avec leur statut, la page concernée et les réglages actifs."
 
 msgid "Configure collection"
@@ -1342,35 +1342,35 @@ msgstr "Profil : aucun"
 
 #. translators: %s is the comma-separated list of active feature slugs reported by the widget.
 #, php-format
-msgid "Functions: %s"
+msgid "Features: %s"
 msgstr "Fonctions : %s"
 
 #. translators: %s is the comma-separated list of active feature slugs reported by the widget.
-msgid "Functions: none"
+msgid "Features: none"
 msgstr "Fonctions : aucune"
 
 msgid "Internal note: yes"
 msgstr "Note interne : oui"
 
-msgid "See details"
+msgid "View details"
 msgstr "Voir le détail"
 
-msgid "Change return status"
+msgid "Change feedback status"
 msgstr "Changer le statut du retour"
 
-msgid "To update"
+msgid "Update"
 msgstr "Mettre à jour"
 
-msgid "Delete this return permanently?"
+msgid "Delete this feedback permanently?"
 msgstr "Supprimer définitivement ce retour ?"
 
-msgid "DELETE"
+msgid "Delete"
 msgstr "Supprimer"
 
-msgid "Perimeter Assistant"
+msgid "Scope assistant"
 msgstr "Assistant de périmètre"
 
-msgid "You do not have the necessary authorization."
+msgid "You do not have the required permission."
 msgstr "Vous n’avez pas l’autorisation nécessaire."
 
 msgid "Choose a published page, then visually select a scope or exemption. No content is modified."
@@ -1379,7 +1379,7 @@ msgstr "Choisissez une page publiée, puis sélectionnez visuellement un périm�
 msgid "Page to preview"
 msgstr "Page à prévisualiser"
 
-msgid "Select a published page or article"
+msgid "Select a published page or post"
 msgstr "Sélectionner une page ou un article publié"
 
 msgid "Open preview"
@@ -1391,7 +1391,7 @@ msgstr "Règles préparées"
 msgid "Rule type"
 msgstr "Type de règle"
 
-msgid "Perimeter"
+msgid "Scope"
 msgstr "Périmètre"
 
 msgid "Exemption"
@@ -1417,7 +1417,7 @@ msgstr "Réinitialiser"
 msgid "Page preview"
 msgstr "Prévisualisation de la page"
 
-msgid "Visual perimeter selection"
+msgid "Visual scope selection"
 msgstr "Sélection visuelle du périmètre"
 
 msgid "Choose a post to get started."
@@ -1459,7 +1459,7 @@ msgstr "Légère"
 msgid "Moderate"
 msgstr "Modérée"
 
-msgid "Forte"
+msgid "Strong"
 msgstr "Forte"
 
 msgid "Red-green aid — deutan, strong"
@@ -1513,7 +1513,7 @@ msgstr "Configurer le confort visuel pour la sensibilité à la lumière"
 msgid "Visual comfort theme"
 msgstr "Thème de confort visuel"
 
-msgid "Attenuated standard"
+msgid "Softened standard"
 msgstr "Standard atténué"
 
 msgid "Neutral tones"
@@ -1522,7 +1522,7 @@ msgstr "Tons neutres"
 msgid "Warm amber tint"
 msgstr "Teinte ambrée chaude"
 
-msgid "Use Standard Attenuated Rendering"
+msgid "Use the softened standard display"
 msgstr "Utiliser le rendu standard atténué"
 
 msgid "Switch to soft grayscale"
@@ -1558,10 +1558,10 @@ msgstr "Confort doux"
 msgid "Focus mode"
 msgstr "Mode focus"
 
-msgid "Enhanced attenuation"
+msgid "Stronger attenuation"
 msgstr "Atténuation renforcée"
 
-msgid "Very attenuated mode"
+msgid "Very soft mode"
 msgstr "Mode très atténué"
 
 msgid "Reset visual comfort"
@@ -1573,7 +1573,7 @@ msgstr "Réinitialiser toutes les options de confort visuel"
 msgid "Notification of visual comfort settings"
 msgstr "Notification des réglages de confort visuel"
 
-msgid "Brightness Modes"
+msgid "Brightness modes"
 msgstr "Modes de luminosité"
 
 msgid "Configure brightness options"
@@ -1651,13 +1651,13 @@ msgstr "Guide de lecture"
 msgid "Enable reading guide"
 msgstr "Activer le guide de lecture"
 
-msgid "Reading rule"
+msgid "Reading ruler"
 msgstr "Règle de lecture"
 
-msgid "Rule style"
+msgid "Ruler style"
 msgstr "Style de règle"
 
-msgid "Rod"
+msgid "Bar"
 msgstr "Barre"
 
 msgid "Focus"
@@ -1666,10 +1666,10 @@ msgstr "Focus"
 msgid "Shadow"
 msgstr "Ombre"
 
-msgid "Underlining"
+msgid "Underline"
 msgstr "Soulignement"
 
-msgid "Customizing the rule"
+msgid "Customize the ruler"
 msgstr "Personnalisation de la règle"
 
 msgid "Color"
@@ -1681,32 +1681,32 @@ msgstr "Opacité"
 msgid "Size"
 msgstr "Taille"
 
-msgid "Automatic summary"
+msgid "Automatic table of contents"
 msgstr "Sommaire automatique"
 
-msgid "Close summary"
+msgid "Close table of contents"
 msgstr "Fermer le sommaire"
 
-msgid "Activate summary"
+msgid "Show table of contents"
 msgstr "Activer le sommaire"
 
-msgid "Summary"
+msgid "Contents"
 msgstr "Sommaire"
 
-msgid "Syllabic separation"
+msgid "Syllable splitting"
 msgstr "Séparation syllabique"
 
-msgid "Enable syllabic separation"
+msgid "Enable syllable splitting"
 msgstr "Activer la séparation syllabique"
 
-msgid "Ex. article p, article li"
+msgid "E.g. article p, article li"
 msgstr "Ex. article p, article li"
 
 msgid "Enable focus mode"
 msgstr "Activer le mode focus"
 
 msgid "Spacing, patterns and text styles as a customizable starting point."
-msgstr "Espacement, patterns et styles de texte comme point de départ personnalisable."
+msgstr "Espacement, surlignage et styles de texte comme point de départ personnalisable."
 
 msgid "Configure reading layout and highlighting"
 msgstr "Configurer la mise en page et le surlignage de lecture"
@@ -1724,7 +1724,7 @@ msgid "Take accents into account"
 msgstr "Prendre les accents en compte"
 
 msgid "Choose a pattern or enter up to four characters to start highlighting."
-msgstr "Choisissez un pattern ou saisissez jusqu’à quatre caractères pour commencer le surlignage."
+msgstr "Choisissez un modèle ou saisissez jusqu’à quatre caractères pour commencer le surlignage."
 
 msgid "Soft airy"
 msgstr "Aéré doux"
@@ -1748,7 +1748,7 @@ msgid "Edit each value directly or use the slider. The spacing reference uses 1.
 msgstr "Modifiez chaque valeur directement ou utilisez le curseur. Le repère d’espacement utilise un interligne de 1,5, un espacement de paragraphe de 2, un espacement des lettres de 0,12 et un espacement des mots de 0,16."
 
 msgid "Highlight Patterns"
-msgstr "Patterns de surlignage"
+msgstr "Modèles de surlignage"
 
 msgid "Highlighting avoids code, form controls, and editable content."
 msgstr "Le surlignage évite le code, les contrôles de formulaire et les contenus modifiables."
@@ -1867,7 +1867,7 @@ msgstr "Gris"
 msgid "Dark"
 msgstr "Sombre"
 
-msgid "Clear"
+msgid "Light theme"
 msgstr "Clair"
 
 msgid "Cursor"
@@ -1913,13 +1913,13 @@ msgid "Captures the first frame of GIFs and blocks dynamically added ones."
 msgstr "Capture la première image des GIFs et bloque ceux ajoutés dynamiquement."
 
 msgid "Block video autoplay"
-msgstr "Bloquer l’autoplay des vidéos"
+msgstr "Bloquer la lecture automatique des vidéos"
 
 msgid "Pauses detected HTML videos and changes autoplay parameters in detected YouTube or Vimeo frames."
 msgstr "Met en pause les vidéos HTML détectées et modifie les paramètres de lecture automatique dans les cadres YouTube ou Vimeo détectés."
 
 msgid "Remove parallax effects"
-msgstr "Supprimer les effets parallax"
+msgstr "Supprimer les effets de parallaxe"
 
 msgid "Neutralizes common parallax markers, 3D transformations and fixed backgrounds in the page scope."
 msgstr "Neutralise les marqueurs de parallaxe courants, les transformations 3D et les arrière-plans fixes dans le périmètre de la page."
@@ -1945,7 +1945,7 @@ msgstr "Activer immédiatement toutes les réductions de déclencheurs visuels"
 msgid "Activate all reductions? This will reduce animations, GIFs, videos, parallax effects and page motion, and enable experimental brightness monitoring."
 msgstr "Activer toutes les réductions ? Cela réduira les animations, GIFs, vidéos, effets de parallaxe et mouvements de la page, et activera la surveillance expérimentale de la luminosité."
 
-msgid "Reset discounts"
+msgid "Reset reductions"
 msgstr "Réinitialiser les réductions"
 
 msgid "Reset visual trigger reductions"
@@ -2017,7 +2017,7 @@ msgstr "Visionneuse Braille de MOBLS"
 msgid "Visual example of contracted braille viewer"
 msgstr "Exemple visuel de visionneuse braille contractée"
 
-msgid "MOBLS Show Braille viewer on startup"
+msgid "Show the MOBLS braille viewer on startup"
 msgstr "MOBLS Montrer la visionneuse Braille au démarrage"
 
 msgid "Mode displayed"
@@ -2029,7 +2029,7 @@ msgstr "Braille contracté"
 msgid "Show Braille viewer on startup"
 msgstr "Montrer la visionneuse Braille au démarrage"
 
-msgid "Tracking the selection to a cell"
+msgid "Follow the selection to a cell"
 msgstr "Suivi de la sélection vers une cellule"
 
 msgid "Copy braille transcription"
@@ -2065,7 +2065,7 @@ msgstr "Détacher"
 msgid "Uncontracted Braille"
 msgstr "Braille non contracté"
 
-msgid "Braille Details"
+msgid "Braille details"
 msgstr "Détails Braille"
 
 msgid "Uncontracted Braille (visual demo)"
@@ -2140,7 +2140,7 @@ msgstr "Prêt à lire la page entière."
 msgid "Now reading…"
 msgstr "Lecture en cours…"
 
-msgid "Paused playback"
+msgid "Playback paused"
 msgstr "Lecture en pause"
 
 msgid "Playback stopped"
@@ -2182,7 +2182,7 @@ msgstr "Voix"
 msgid "Voices depend on the browser and system. A remote voice may send the text to an external speech service."
 msgstr "Les voix dépendent du navigateur et du système. Une voix distante peut transmettre le texte à un service de synthèse vocale externe."
 
-msgid "Navigator voice (auto)"
+msgid "Browser voice (auto)"
 msgstr "Voix du navigateur (auto)"
 
 msgid "Loading voices…"
@@ -2233,7 +2233,7 @@ msgstr "Lecture audio désactivée"
 msgid "Reading started"
 msgstr "Lecture démarrée"
 
-msgid "Resume playback"
+msgid "Playback resumed"
 msgstr "Lecture reprise"
 
 msgid "Voice changed"
@@ -2260,7 +2260,7 @@ msgstr "Choisissez un point de départ, puis ajustez les réglages un par un. Un
 msgid "Apply"
 msgstr "Appliquer"
 
-msgid "Applied profile"
+msgid "Profile applied"
 msgstr "Profil appliqué"
 
 msgid "Partially active profile"
@@ -2275,7 +2275,7 @@ msgstr "Partiel"
 msgid "Deactivate this profile"
 msgstr "Désactiver ce profil"
 
-msgid "Applied profile."
+msgid "Profile applied."
 msgstr "Profil appliqué."
 
 msgid "Profile disabled."
@@ -2302,7 +2302,7 @@ msgstr "Le mode de contraste forcé est déjà respecté sans ajouter de filtre.
 msgid "The system prefers a dark interface. No page filters are applied automatically."
 msgstr "Le système préfère une interface sombre. Aucun filtre de page n’est appliqué automatiquement."
 
-msgid "The system prefers a clear interface. No page filters are applied automatically."
+msgid "The system prefers a light interface. No page filters are applied automatically."
 msgstr "Le système préfère une interface claire. Aucun filtre de page n’est appliqué automatiquement."
 
 msgid "The system does not indicate any theme preferences."
@@ -2314,7 +2314,7 @@ msgstr "La préférence de thème n’est pas disponible dans ce navigateur."
 msgid "The system prefers reduced contrast. The suggestion below can apply it."
 msgstr "Le système préfère un contraste réduit. La suggestion ci-dessous permet de l’appliquer."
 
-msgid "The system uses a custom contrast, retained without additional filters."
+msgid "The system uses a custom contrast, kept without any extra filter."
 msgstr "Le système utilise un contraste personnalisé, conservé sans filtre supplémentaire."
 
 msgid "Reduce animations and page movements."
@@ -2332,7 +2332,7 @@ msgstr "Appliquer ces suggestions"
 msgid "System suggestions have been applied. You can still adjust each setting."
 msgstr "Les suggestions système ont été appliquées. Vous pouvez encore ajuster chaque réglage."
 
-msgid "The suggestions could not be implemented. Previous settings have been restored."
+msgid "The suggestions could not be applied. Your previous settings were restored."
 msgstr "Les suggestions n’ont pas pu être appliquées. Les réglages précédents ont été restaurés."
 
 msgid "User feedback entry"
@@ -2347,43 +2347,43 @@ msgstr "Donner un retour sur les réglages du widget"
 msgid "This feedback is transmitted to the WordPress administration of the site to help the team improve the module."
 msgstr "Ce retour est transmis à l’administration WordPress du site pour aider l’équipe à améliorer le module."
 
-msgid "Does the setting help you?"
+msgid "Does this setting help you?"
 msgstr "Le réglage vous aide-t-il ?"
 
 msgid "Partially"
 msgstr "Partiellement"
 
-msgid "Ex. the contrast helps, but the images remain annoying."
+msgid "E.g. the contrast helps, but the images are still distracting."
 msgstr "Ex. le contraste aide, mais les images restent gênantes."
 
 msgid "Send"
 msgstr "Envoyer"
 
-msgid "To erase"
+msgid "Clear"
 msgstr "Effacer"
 
-msgid "Sending the return…"
+msgid "Sending feedback…"
 msgstr "Envoi du retour…"
 
 msgid "Thank you, your feedback has been sent."
 msgstr "Merci, votre retour a été transmis."
 
-msgid "Return cleared."
+msgid "Feedback cleared."
 msgstr "Retour effacé."
 
-msgid "Unable to send the return at the moment."
+msgid "Unable to send your feedback at the moment."
 msgstr "Impossible d’envoyer le retour pour le moment."
 
 msgid "Choose a response before sending."
 msgstr "Choisissez une réponse avant d’envoyer."
 
-msgid "Confirm the return has been sent before continuing."
+msgid "Confirm that you agree to send this feedback before continuing."
 msgstr "Confirmez l’envoi du retour avant de continuer."
 
 msgid "I agree to send this feedback to the site team."
 msgstr "J’accepte d’envoyer ce retour à l’équipe du site."
 
-msgid "The return is stored on the WordPress side with the page concerned and the active settings, without an IP address recorded by this module."
+msgid "Feedback is stored in WordPress with the page concerned and the active settings. This module does not record your IP address."
 msgstr "Le retour est stocké côté WordPress avec la page concernée et les réglages actifs, sans adresse IP enregistrée par ce module."
 
 msgid "User feedback notifications"
@@ -2395,16 +2395,16 @@ msgstr "Centre le texte et propose une commande locale pour révéler chaque vis
 msgid "Enable text-only mode"
 msgstr "Activer le mode texte seul"
 
-msgid "Displays titles and page markers to quickly understand the organization of content."
+msgid "Lists headings and landmarks to help you understand how the page is organized."
 msgstr "Affiche les titres et repères de page pour comprendre rapidement l’organisation du contenu."
 
 msgid "Show page structure"
 msgstr "Afficher la structure de la page"
 
-msgid "This view lists the titles and marks detected on the page. It helps with orientation, without replacing an HTML structure check."
+msgid "This view lists the headings and landmarks found on the page. It helps you find your way, but does not replace an HTML structure check."
 msgstr "Cette vue liste les titres et repères détectés dans la page. Elle aide à s’orienter, sans remplacer une vérification de structure HTML."
 
-msgid "Securities"
+msgid "Headings"
 msgstr "Titres"
 
 msgid "Landmarks"
@@ -2416,10 +2416,10 @@ msgstr "Actualiser"
 msgid "Go"
 msgstr "Aller"
 
-msgid "No titles detected in page content."
+msgid "No headings found in the page content."
 msgstr "Aucun titre détecté dans le contenu de la page."
 
-msgid "No major markers detected on the page."
+msgid "No main landmarks found on the page."
 msgstr "Aucun repère principal détecté dans la page."
 
 msgid "Structure summary"
@@ -2449,13 +2449,13 @@ msgstr "Le glossaire utilise des définitions intégrées et les abréviations o
 msgid "Term to search"
 msgstr "Terme à chercher"
 
-msgid "Ex. RGAA, ARIA, focus…"
+msgid "E.g. RGAA, ARIA, focus…"
 msgstr "Ex. RGAA, ARIA, focus…"
 
 msgid "Use selection"
 msgstr "Utiliser la sélection"
 
-msgid "Integrated glossary"
+msgid "Built-in glossary"
 msgstr "Glossaire intégré"
 
 msgid "Terms found on the page"
@@ -2527,7 +2527,7 @@ msgstr "landmark"
 msgid "region"
 msgstr "région"
 
-msgid "Structuring area of ​​the page, for example navigation, main content or footer."
+msgid "Main area of the page, for example navigation, main content or footer."
 msgstr "Zone structurante de la page, par exemple navigation, contenu principal ou pied de page."
 
 msgid "Alternative text"
@@ -2560,7 +2560,7 @@ msgstr "synthèse vocale"
 msgid "audio playback"
 msgstr "lecture audio"
 
-msgid "Comfortable voice reading that does not replace a screen reader."
+msgid "Comfort read-aloud that does not replace a screen reader."
 msgstr "Lecture vocale de confort qui ne remplace pas un lecteur d’écran."
 
 msgid "Braille Unicode"
@@ -2611,34 +2611,34 @@ msgstr "contenu visuel"
 msgid "Enable visual distraction reduction"
 msgstr "Activer la réduction des distractions visuelles"
 
-msgid "View the published statement and an administrator summary, without an audit grid in the widget."
+msgid "View the published statement and a summary from the administrators, without an audit grid in the widget."
 msgstr "Consulter la déclaration publiée et un résumé administrateur, sans grille d’audit dans le widget."
 
-msgid "Consult the site accessibility declaration"
+msgid "View the site accessibility statement"
 msgstr "Consulter la déclaration d’accessibilité du site"
 
-msgid "This card gives access to the public declaration. Detailed monitoring of the audit remains in the site administration."
+msgid "This card links to the public statement. Detailed audit follow-up stays in the site administration."
 msgstr "Cette carte donne accès à la déclaration publique. Le suivi détaillé de l’audit reste dans l’administration du site."
 
 msgid "The accessibility statement is not yet configured for this site."
 msgstr "La déclaration d’accessibilité n’est pas encore configurée pour ce site."
 
-msgid "The information displayed here is declarative and should be verified in the official declaration."
+msgid "The information shown here is declarative. Check it in the official statement."
 msgstr "Les informations affichées ici sont déclaratives et doivent être vérifiées dans la déclaration officielle."
 
 msgid "Notes"
 msgstr "Notes"
 
-msgid "Open declaration"
+msgid "Open statement"
 msgstr "Ouvrir la déclaration"
 
 msgid "Open audit"
 msgstr "Ouvrir l’audit"
 
-msgid "Display the names of the creators of the MOBLS module."
+msgid "Show the names of the creators of the MOBLS module."
 msgstr "Afficher les noms des créatrices du module MOBLS."
 
-msgid "Consult the creators of the application"
+msgid "View the creators of the application"
 msgstr "Consulter les créatrices de l’application"
 
 msgid "This module was designed and produced as part of the MOBLS project."
@@ -2647,19 +2647,19 @@ msgstr "Ce module a été conçu et réalisé dans le cadre du projet MOBLS."
 msgid "Night modes, warm tint, contrast, grayscale and fine adjustments."
 msgstr "Modes nuit, teinte chaude, contrastes, niveaux de gris et réglages fins."
 
-msgid "Reading rule, automatic summary, syllabic separation and focus mode."
+msgid "Reading ruler, automatic table of contents, syllable splitting and focus mode."
 msgstr "Règle de lecture, sommaire automatique, séparation syllabique et mode focus."
 
 msgid "Customizable font, spacing, patterns, pattern removal and highlighting."
-msgstr "Police, espacement, patterns, suppression de motifs et surlignage personnalisable."
+msgstr "Police, espacement, suppression de motifs et surlignage personnalisable."
 
 msgid "Demonstration in Braille Unicode characters. Does not drive a hardware braille display."
 msgstr "Démonstration en caractères braille Unicode. Ne pilote pas une plage braille matérielle."
 
-msgid "Quick Profiles"
+msgid "Quick profiles"
 msgstr "Profils rapides"
 
-msgid "Returns and information"
+msgid "Feedback and information"
 msgstr "Retours et informations"
 
 #. translators: %s is the public label of a widget feature.
@@ -2712,30 +2712,30 @@ msgstr "Nouveau"
 msgid "Seen"
 msgstr "Vu"
 
-msgid "To be treated"
+msgid "To do"
 msgstr "À traiter"
 
-msgid "Treaty"
+msgid "Done"
 msgstr "Traité"
 
-msgid "Archive"
+msgid "Archived"
 msgstr "Archivé"
 
-msgid "Returns collection is not enabled for this site."
+msgid "Feedback collection is not enabled for this site."
 msgstr "La collecte des retours n’est pas activée pour ce site."
 
 msgid "The session has expired. Reload the page then try again."
 msgstr "La session a expiré. Rechargez la page puis réessayez."
 
-msgid "Wait a few moments before sending another return."
+msgid "Wait a few moments before sending more feedback."
 msgstr "Patientez quelques instants avant d’envoyer un nouveau retour."
 
 #. translators: %s: feedback date
 #, php-format
-msgid "Return widget - %s"
+msgid "Widget feedback - %s"
 msgstr "Retour widget - %s"
 
-msgid "Unable to register the return at the moment."
+msgid "Unable to save your feedback at the moment."
 msgstr "Impossible d’enregistrer le retour pour le moment."
 
 msgid "Loading the panel…"
@@ -2759,7 +2759,7 @@ msgstr "{count} réglages actifs"
 msgid "1 active"
 msgstr "1 actif"
 
-msgid "{count} assets"
+msgid "{count} active"
 msgstr "{count} actifs"
 
 msgid "Undo last change: {label}"
@@ -2786,13 +2786,13 @@ msgstr "La limite de {limit} favoris est atteinte."
 msgid "{action}: {label}"
 msgstr "{action} : {label}"
 
-msgid "To go up"
+msgid "Move up"
 msgstr "Monter"
 
-msgid "To come down"
+msgid "Move down"
 msgstr "Descendre"
 
-msgid "{action} the favorite: {label}"
+msgid "{action} favorite: {label}"
 msgstr "{action} le favori : {label}"
 
 msgid "{label} is already in first position"
@@ -2810,7 +2810,7 @@ msgstr "À droite"
 msgid "The panel is placed on the left."
 msgstr "Le panneau est placé à gauche."
 
-msgid "The sign is placed on the right."
+msgid "The panel is placed on the right."
 msgstr "Le panneau est placé à droite."
 
 #. translators: %d is the number of help sections matching the search.
@@ -2832,10 +2832,10 @@ msgstr "Fermer"
 msgid "Visual example of braille viewer"
 msgstr "Exemple visuel de visionneuse braille"
 
-msgid "title"
+msgid "heading"
 msgstr "titre"
 
-msgid "securities"
+msgid "headings"
 msgstr "titres"
 
 msgid "page landmark"
@@ -2844,7 +2844,7 @@ msgstr "repère"
 msgid "landmarks"
 msgstr "repères"
 
-msgid "{label}: {headings_count} {headings_word}, ​​{landmarks_count} {landmarks_word}."
+msgid "{label}: {headings_count} {headings_word}, {landmarks_count} {landmarks_word}."
 msgstr "{label} : {headings_count} {headings_word}, {landmarks_count} {landmarks_word}."
 
 msgid "{label} {level}"
@@ -2883,7 +2883,7 @@ msgstr "Utilise les couleurs définies dans les champs ci-dessous."
 msgid "Full page (compatibility)"
 msgstr "Page entière (compatibilité)"
 
-msgid "hand element"
+msgid "Main element"
 msgstr "Élément main"
 
 msgid "Region with main role"
@@ -2895,10 +2895,10 @@ msgstr "Élément main ou région avec rôle main"
 msgid "The widget can save display preferences in the browser's local storage. These preferences remain on the device and browsing profile used and are not automatically sent to the site."
 msgstr "Le widget peut enregistrer des préférences d’affichage dans le stockage local du navigateur. Ces préférences restent sur l’appareil et le profil de navigation utilisés et ne sont pas envoyées automatiquement au site."
 
-msgid "If feedback collection is activated and a person confirms the sending, the site can keep their rating, their comment, the address of the page concerned, the active profile and the list of active settings. The plugin does not log the IP address itself, but the host or other site tools may log the request."
+msgid "If feedback collection is enabled and a person confirms sending, the site can keep their rating, their comment, the address of the page concerned, the active profile and the list of active settings. The plugin does not log the IP address itself, but the host or other site tools may log the request."
 msgstr "Si la collecte de retours est activée et qu’une personne confirme l’envoi, le site peut conserver son appréciation, son commentaire, l’adresse de la page concernée, le profil actif et la liste des réglages actifs. Le plugin n’enregistre pas lui-même l’adresse IP, mais l’hébergeur ou d’autres outils du site peuvent journaliser la requête."
 
-msgid "The retention period for returns depends on the setting chosen by the administration. This text is a writing aid: the site operator must adapt it to its configuration, its other processing operations and its confidentiality policy."
+msgid "The feedback retention period depends on the setting chosen by the administrators. This text is a writing aid: the site operator must adapt it to its configuration, its other data processing and its privacy policy."
 msgstr "La durée de conservation des retours dépend du réglage choisi par l’administration. Ce texte est une aide de rédaction : l’exploitant du site doit l’adapter à sa configuration, à ses autres traitements et à sa politique de confidentialité."
 
 msgid "A11y Widget"
@@ -2964,7 +2964,7 @@ msgstr "Comprendre le module en quelques étapes"
 msgid "This module is used to adapt the display, reading and certain interactions of the page according to the user's needs."
 msgstr "Ce module sert à adapter l’affichage, la lecture et certaines interactions de la page selon les besoins de l’utilisateur."
 
-msgid "Recommended route"
+msgid "Recommended steps"
 msgstr "Parcours conseillé"
 
 msgid "Start by searching for a function or opening a category. Activate a setting, see its effect on the page, and then adjust it if necessary."
@@ -2982,8 +2982,8 @@ msgstr "Activer un réglage à la fois pour vérifier son effet réel."
 msgid "Close the module: the settings remain active on the page."
 msgstr "Fermer le module : les réglages restent actifs sur la page."
 
-msgid "Use “Reset” to delete preferences saved by the widget."
-msgstr "Utiliser « Réinitialiser » pour supprimer les préférences enregistrées par le widget."
+msgid "Use “Erase all my preferences” to delete the preferences saved by the widget."
+msgstr "Utiliser « Effacer toutes mes préférences » pour supprimer les préférences enregistrées par le widget."
 
 msgid "Panel navigation"
 msgstr "Navigation dans le panneau"
@@ -3018,7 +3018,7 @@ msgstr "Les effets peuvent varier selon le thème WordPress, le navigateur et le
 msgid "Choose according to need"
 msgstr "Choisir selon le besoin"
 
-msgid "Direct the user to the correct settings"
+msgid "Guide people to the right settings"
 msgstr "Orienter l’utilisateur vers les bons réglages"
 
 msgid "Categories are not diagnostics. They are used to find a useful setting more quickly in a reading or interaction situation."
@@ -3042,16 +3042,16 @@ msgstr "Ouvrir Déclaration d’accessibilité pour consulter le lien officiel, 
 msgid "The text is difficult to follow"
 msgstr "Le texte est difficile à suivre"
 
-msgid "Try the reading guide, spacing, syllabic separation or reading layout settings."
+msgid "Try the reading guide, spacing, syllable splitting or reading layout settings."
 msgstr "Essayer le guide de lecture, l’espacement, la séparation syllabique ou les réglages de mise en page de lecture."
 
 msgid "Page structure is not obvious"
 msgstr "La structure de page n’est pas évidente"
 
-msgid "Use Page Structure to list titles, markers and quick access to content."
+msgid "Use Page structure to list headings, landmarks and quick links to content."
 msgstr "Utiliser Structure de page pour lister les titres, repères et accès rapides au contenu."
 
-msgid "A word or acronym blocks understanding"
+msgid "A word or acronym is hard to understand"
 msgstr "Un mot ou un sigle bloque la compréhension"
 
 msgid "Open Help, then Glossary, to view the built-in definitions and abbreviations found on the page."
@@ -3075,10 +3075,10 @@ msgstr "Il y a trop de mouvement"
 msgid "Reduce page motion, GIFs, autoplay videos and common parallax effects. Experimental brightness monitoring may miss flashes."
 msgstr "Réduire les mouvements de la page, les GIFs, les vidéos en lecture automatique et les effets de parallaxe courants. La surveillance expérimentale de la luminosité peut manquer des flashs."
 
-msgid "The buttons or slider are too discreet"
+msgid "The buttons or cursor are hard to see"
 msgstr "Les boutons ou le curseur sont trop discrets"
 
-msgid "Use engine settings to make buttons bigger, stronger, or customize the slider."
+msgid "Use the motor settings to enlarge buttons, make them stand out, or customize the cursor."
 msgstr "Utiliser les réglages moteur pour agrandir les boutons, renforcer leur apparence ou personnaliser le curseur."
 
 msgid "Listen to a passage"
@@ -3093,7 +3093,7 @@ msgstr "Tester sans surpromesse"
 msgid "Good practice is to try several settings and only keep those that really improve the situation. The widget does not decide for the user."
 msgstr "Le bon usage consiste à essayer plusieurs réglages et à garder uniquement ceux qui améliorent réellement la situation. Le widget ne décide pas à la place de l’utilisateur."
 
-msgid "Do not activate all the default settings: certain combinations may be annoying."
+msgid "Do not turn on every setting at once: some combinations may be uncomfortable."
 msgstr "Ne pas activer tous les réglages par défaut : certaines combinaisons peuvent gêner."
 
 msgid "Prefer a simple, understandable and reversible setting."
@@ -3102,7 +3102,7 @@ msgstr "Préférer un réglage simple, compréhensible et réversible."
 msgid "Check the result with the keyboard, zoom and long content."
 msgstr "Vérifier le résultat avec le clavier, le zoom et les contenus longs."
 
-msgid "Module Categories"
+msgid "Module categories"
 msgstr "Catégories du module"
 
 msgid "What each category contains"
@@ -3111,7 +3111,7 @@ msgstr "Ce que contient chaque catégorie"
 msgid "This summary helps to quickly understand the role of the sections displayed in the module."
 msgstr "Cette synthèse aide à comprendre rapidement le rôle des sections affichées dans le module."
 
-msgid "Quick References"
+msgid "Quick reference"
 msgstr "Repères rapides"
 
 msgid "Profiles"
@@ -3126,13 +3126,13 @@ msgstr "Filtres de perception des couleurs, luminosité, contraste et confort vi
 msgid "Reading guide, page structure, reading layout, text only, hidden images and visual Braille demonstrations."
 msgstr "Guide de lecture, structure de page, mise en page de lecture, texte seul, images masquées et démonstrations visuelles du braille."
 
-msgid "Reduction of distractions and adjustments to help concentration. The glossary is stored in Help."
+msgid "Fewer distractions and settings that help concentration. The glossary is in Help."
 msgstr "Réduction des distractions et réglages d’aide à la concentration. Le glossaire est rangé dans Aide."
 
-msgid "More visible buttons, easier to spot areas and reinforced slider."
+msgid "More visible buttons, areas that are easier to spot and a stronger cursor."
 msgstr "Boutons plus visibles, zones plus faciles à repérer et curseur renforcé."
 
-msgid "Reduction of certain movements and potential visual triggers, without guarantee of elimination of the risk."
+msgid "Reduces some movement and potential visual triggers, without any guarantee of removing the risk."
 msgstr "Réduction de certains mouvements et déclencheurs visuels potentiels, sans garantie de suppression du risque."
 
 msgid "Comfort reading with browser voices. It's not a screen reader."
@@ -3156,7 +3156,7 @@ msgstr "Clavier et raccourcis"
 msgid "Use the module without a mouse"
 msgstr "Utiliser le module sans souris"
 
-msgid "The module is intended to be used on the keyboard. Function shortcuts remain limited to the open panel to reduce conflicts."
+msgid "The module can be used with a keyboard. Feature shortcuts only work while the panel is open, to reduce conflicts."
 msgstr "Le module est prévu pour être utilisé au clavier. Les raccourcis de fonctions restent limités au panneau ouvert pour réduire les conflits."
 
 msgid "Basic commands"
@@ -3177,10 +3177,10 @@ msgstr "Échap : fermer le panneau, l’aide ou les raccourcis selon le contexte
 msgid "Left/Right Arrows: Navigate between category tabs when focus is in the tab list."
 msgstr "Flèches gauche/droite : naviguer entre les onglets de catégories quand le focus est dans la liste d’onglets."
 
-msgid "Function shortcuts"
+msgid "Feature shortcuts"
 msgstr "Raccourcis de fonctions"
 
-msgid "The “Shortcuts” button opens a superimposed window with the combinations available for the functions present. These shortcuts are only active when the panel is open."
+msgid "The “Shortcuts” button opens an overlay window with the combinations for the available features. These shortcuts only work while the panel is open."
 msgstr "Le bouton « Raccourcis » ouvre une fenêtre superposée avec les combinaisons disponibles pour les fonctions présentes. Ces raccourcis ne sont actifs que lorsque le panneau est ouvert."
 
 msgid "Windows / Linux: Alt + key."
@@ -3210,13 +3210,13 @@ msgstr "Les préférences sont enregistrées localement dans le navigateur via l
 msgid "Storage depends on the browser and user profile."
 msgstr "Le stockage dépend du navigateur et du profil utilisateur."
 
-msgid "The “Reset” button deletes the preferences saved by the widget."
-msgstr "Le bouton « Réinitialiser » supprime les préférences enregistrées par le widget."
+msgid "The “Erase all my preferences” button deletes the preferences saved by the widget."
+msgstr "Le bouton « Effacer toutes mes préférences » supprime les préférences enregistrées par le widget."
 
-msgid "Another browser, another device or private mode may not find the same settings."
+msgid "Another browser, another device or private browsing may not have the same settings."
 msgstr "Un autre navigateur, un autre appareil ou un mode privé peut ne pas retrouver les mêmes réglages."
 
-msgid "Limits to know"
+msgid "Limits to know about"
 msgstr "Limites à connaître"
 
 msgid "The module is a customization and comfort tool. It does not automatically make a site RGAA/WCAG compliant."
@@ -3225,11 +3225,11 @@ msgstr "Le module est un outil de personnalisation et de confort. Il ne rend pas
 msgid "It does not replace an accessibility audit or a correction of the theme or content."
 msgstr "Il ne remplace pas un audit d’accessibilité ni une correction du thème ou des contenus."
 
-msgid "The declaration displayed in the widget must refer to an official page and a real audit completed by the administration."
+msgid "The statement displayed in the widget must link to an official page and a real audit provided by the administrators."
 msgstr "La déclaration affichée dans le widget doit renvoyer vers une page officielle et un audit réel renseigné par l’administration."
 
 msgid "Audio playback does not replace a screen reader: it does not render all roles, states, tables, landmarks and errors."
-msgstr "La lecture audio ne remplace pas un lecteur d’écran : elle ne restitue pas tous les rôles, états, tableaux, landmarks et erreurs."
+msgstr "La lecture audio ne remplace pas un lecteur d’écran : elle ne restitue pas tous les rôles, états, tableaux, repères et erreurs."
 
 msgid "Visual braille does not drive a hardware braille display."
 msgstr "Le braille visuel ne pilote pas une plage braille matérielle."
@@ -3246,7 +3246,7 @@ msgstr "Tester, configurer et présenter le module"
 msgid "This help also serves as demonstration support to explain what the widget can do and what it should not promise."
 msgstr "Cette aide sert aussi de support de démonstration pour expliquer ce que le widget peut faire et ce qu’il ne doit pas promettre."
 
-msgid "WordPress Recipe"
+msgid "WordPress testing"
 msgstr "Recette WordPress"
 
 msgid "Test long pages, forms, tables, images, animated content and shortcode."
@@ -3255,8 +3255,8 @@ msgstr "Tester les pages longues, les formulaires, les tableaux, les images, les
 msgid "Test using keyboard navigation alone, with 200% zoom, on mobile and with at least one screen reader."
 msgstr "Tester en navigation clavier seule, avec zoom 200 %, sur mobile et avec au moins un lecteur d’écran."
 
-msgid "Check that the Reset button returns the modules to their standard state."
-msgstr "Vérifier que le bouton Réinitialiser remet bien les modules à leur état standard."
+msgid "Check that “Erase all my preferences” returns the modules to their standard state."
+msgstr "Vérifier que « Effacer toutes mes préférences » remet bien les modules à leur état standard."
 
 msgid "Administrator settings"
 msgstr "Réglages administrateur"
@@ -3291,10 +3291,10 @@ msgstr "Rechercher un tutoriel…"
 msgid "Use these tutorials to understand the module, choose a setting, use the keyboard, and know the widget's limitations."
 msgstr "Utilisez ces tutoriels pour comprendre le module, choisir un réglage, utiliser le clavier et connaître les limites du widget."
 
-msgid "Tutorial Quick Reference"
+msgid "Tutorial quick reference"
 msgstr "Repères rapides du tutoriel"
 
-msgid "To understand"
+msgid "Understand"
 msgstr "Comprendre"
 
 msgid "Identify the role of the module and the available settings."
@@ -3318,7 +3318,7 @@ msgstr "Tutoriels du module"
 msgid "The glossary is not available at the moment."
 msgstr "Le glossaire n’est pas disponible pour le moment."
 
-msgid "Shortcuts work when the panel is open. They enable or disable functions without replacing standard keyboard navigation."
+msgid "Shortcuts work when the panel is open. They turn features on or off without replacing standard keyboard navigation."
 msgstr "Les raccourcis fonctionnent lorsque le panneau est ouvert. Ils activent ou désactivent les fonctions sans remplacer la navigation clavier standard."
 
 msgid "Windows / Linux: Alt + key. macOS: Ctrl + Option + key. Shortcuts are ignored in input fields."
@@ -3367,7 +3367,7 @@ msgstr "Aucun résultat ne correspond à votre recherche pour le moment."
 msgid "Summary of active settings"
 msgstr "Résumé des réglages actifs"
 
-msgid "Historical"
+msgid "History"
 msgstr "Historique"
 
 msgid "No recent changes."
@@ -3392,9 +3392,6 @@ msgstr "Aucune fonctionnalité disponible pour le moment."
 #, js-format
 msgid "%1$s · %2$s · %3$s"
 msgstr "%1$s · %2$s · %3$s"
-
-msgid "Scope"
-msgstr "Périmètre"
 
 msgid "A class name suggests a motion component."
 msgstr "Un nom de classe suggère un composant animé."
@@ -3683,8 +3680,8 @@ msgstr "Ignorer"
 
 #. translators: %d: number of new feedback entries.
 #, php-format
-msgid "%d new return."
-msgid_plural "%d new returns."
+msgid "%d new feedback entry."
+msgid_plural "%d new feedback entries."
 msgstr[0] "%d nouveau retour."
 msgstr[1] "%d nouveaux retours."
 
@@ -3733,12 +3730,6 @@ msgstr "Monter la catégorie %s"
 #, php-format
 msgid "Move category %s down"
 msgstr "Descendre la catégorie %s"
-
-msgid "Move up"
-msgstr "Monter"
-
-msgid "Move down"
-msgstr "Descendre"
 
 #. translators: %s is the widget feature label.
 #, php-format
@@ -3798,7 +3789,7 @@ msgstr "Confirmer l’import"
 msgid "Cancel import"
 msgstr "Annuler l’import"
 
-msgid "The file contains settings for the panel, appearance, summary declaration, scope, and feature order."
+msgid "The file contains settings for the panel, appearance, summary statement, scope, and feature order."
 msgstr "Le fichier contient les réglages du panneau, de l’apparence, de la déclaration résumée, du périmètre et de l’ordre des fonctions."
 
 msgid "Back to setup"
@@ -3813,13 +3804,13 @@ msgstr "Aperçu public du widget MOBLS"
 msgid "Opening mode:"
 msgstr "Mode d’ouverture :"
 
-msgid "Visible perimeter:"
+msgid "Visible scope:"
 msgstr "Périmètre visible :"
 
 msgid "Public statement:"
 msgstr "Déclaration publique :"
 
-msgid "Returns:"
+msgid "Feedback:"
 msgstr "Retours :"
 
 msgid "Save and preview"
@@ -3827,22 +3818,22 @@ msgstr "Enregistrer et prévisualiser"
 
 #. translators: %d is the number of selected feedback entries archived.
 #, php-format
-msgid "%d return archived."
-msgid_plural "%d returns archived."
+msgid "%d feedback entry archived."
+msgid_plural "%d feedback entries archived."
 msgstr[0] "%d retour archivé."
 msgstr[1] "%d retours archivés."
 
-msgid "Selected returns archived."
+msgid "Selected feedback archived."
 msgstr "Les retours sélectionnés ont été archivés."
 
 #. translators: %d is the number of selected feedback entries that could not be archived.
 #, php-format
-msgid "%d selected return was ignored because it is no longer available."
-msgid_plural "%d selected returns were ignored because they are no longer available."
+msgid "%d selected feedback entry was ignored because it is no longer available."
+msgid_plural "%d selected feedback entries were ignored because they are no longer available."
 msgstr[0] "%d retour sélectionné a été ignoré, car il n’est plus disponible."
 msgstr[1] "%d retours sélectionnés ont été ignorés, car ils ne sont plus disponibles."
 
-msgid "Search returns"
+msgid "Search feedback"
 msgstr "Rechercher dans les retours"
 
 msgid "Search"
@@ -3853,21 +3844,21 @@ msgstr "Effacer la recherche"
 
 #. translators: %d: number of feedback entries matching the active filters.
 #, php-format
-msgid "%d return found."
-msgid_plural "%d returns found."
+msgid "%d feedback entry found."
+msgid_plural "%d feedback entries found."
 msgstr[0] "%d retour trouvé."
 msgstr[1] "%d retours trouvés."
 
-msgid "No return matches this search."
+msgid "No feedback matches this search."
 msgstr "Aucun retour ne correspond à cette recherche."
 
-msgid "No returns received yet."
+msgid "No feedback received yet."
 msgstr "Aucun retour reçu pour le moment."
 
-msgid "Selected returns"
+msgid "Selected feedback"
 msgstr "Retours sélectionnés"
 
-msgid "Select all returns on this page"
+msgid "Select all feedback on this page"
 msgstr "Sélectionner tous les retours de cette page"
 
 msgid "Select"
@@ -3875,7 +3866,7 @@ msgstr "Sélectionner"
 
 #. translators: %d: feedback post ID.
 #, php-format
-msgid "Select return #%d"
+msgid "Select feedback #%d"
 msgstr "Sélectionner le retour nº %d"
 
 msgid "Feedback pagination"
@@ -3919,9 +3910,6 @@ msgstr "Réessayer"
 
 msgid "Report a difficulty"
 msgstr "Signaler une difficulté"
-
-msgid "Feedback and information"
-msgstr "Retours et informations"
 
 #. translators: 1: current page, 2: page count, 3: result count.
 #, js-format
@@ -4404,3 +4392,30 @@ msgstr "La source suggère une information ou une interaction disponible uniquem
 
 msgid "The SVG may be decorative, but the source does not explicitly hide it or provide a local name."
 msgstr "Le SVG peut être décoratif, mais la source ne le masque pas explicitement et ne fournit aucun nom local."
+
+msgid "Untitled heading"
+msgstr "Titre sans texte"
+
+msgid "Main content"
+msgstr "Contenu principal"
+
+msgid "Navigation"
+msgstr "Navigation"
+
+msgid "Header"
+msgstr "En-tête"
+
+msgid "Footer"
+msgstr "Pied de page"
+
+msgid "Complementary content"
+msgstr "Contenu complémentaire"
+
+msgid "Search area"
+msgstr "Zone de recherche"
+
+msgid "Form"
+msgstr "Formulaire"
+
+msgid "Reset reading guide"
+msgstr "Réinitialiser le guide de lecture"

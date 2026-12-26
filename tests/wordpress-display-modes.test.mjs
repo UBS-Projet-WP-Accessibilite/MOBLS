@@ -70,6 +70,16 @@ async function assertTargets(page, label) {
   assert.deepEqual(failures, [], `${label}: every visible widget control must provide a 24 by 24 CSS pixel target.`);
 }
 
+async function assertHiddenIsNotRendered(page, label) {
+  const rendered = await page.locator('#a11y-widget-root').evaluate(root => (
+    [...root.querySelectorAll('[hidden]')]
+      .filter(element => globalThis.getComputedStyle(element).display !== 'none')
+      .map(element => element.id || element.className || element.tagName)
+  ));
+
+  assert.deepEqual(rendered, [], `${label}: elements with the hidden attribute must not be displayed.`);
+}
+
 async function assertFocusNotObscured(page, label) {
   const controls = page.locator(`#a11y-widget-root ${focusableSelector}`);
   const count = await controls.count();
@@ -200,6 +210,7 @@ try {
 
       const brightnessToggle = page.locator('[data-feature="luminosite-reglages"]');
       await brightnessToggle.waitFor({ state: 'visible' });
+      await assertHiddenIsNotRendered(page, 'vision section');
       if (!await brightnessToggle.isChecked()) {
         await page.locator('label.a11y-switch:has(input[data-feature="luminosite-reglages"])').click();
 		await page.waitForFunction(() => globalThis.document.querySelector('[data-feature="luminosite-reglages"]')?.checked === true);

@@ -11,6 +11,7 @@ const bundle = await build({
   write: false,
 });
 
+// The module is inline: an external script could arrive after the first frame.
 const html = `<!doctype html>
 <html>
   <head>
@@ -46,7 +47,7 @@ const html = `<!doctype html>
       <div id="animated">Animated page content</div>
     </main>
     <aside id="a11y-widget-root">MOBLS</aside>
-    <script src="/system-preferences.js"></script>
+    <script>${bundle.outputFiles[0].text.replaceAll('</script', '<\\/script')}</script>
   </body>
 </html>`;
 
@@ -54,15 +55,6 @@ const browser = await chromium.launch({ headless: true });
 
 async function routeFixture(page) {
   await page.route('https://mobls.test/**', async route => {
-    const url = new URL(route.request().url());
-    if (url.pathname === '/system-preferences.js') {
-      await route.fulfill({
-        status: 200,
-        contentType: 'text/javascript',
-        body: bundle.outputFiles[0].text,
-      });
-      return;
-    }
     await route.fulfill({ status: 200, contentType: 'text/html', body: html });
   });
 }

@@ -105,7 +105,7 @@ export function initializeCoreFeatures({ document, context, systemPreferences = 
   function createProfiles(feature) {
     const article = cardHeader(document, feature, 'a11y-card--profiles', text(i18n, 'profiles_title'));
     const intro = setting(feature, 'intro');
-    if (intro) append(document, article, 'p', 'a11y-profile__intro', intro);
+    if (intro && intro !== feature?.hint) append(document, article, 'p', 'a11y-profile__intro', intro);
     const list = append(document, article, 'div', 'a11y-profile-list');
     const status = append(document, article, 'div', 'a11y-profile__status');
     status.setAttribute('role', 'status');
@@ -264,7 +264,7 @@ export function initializeCoreFeatures({ document, context, systemPreferences = 
   function createFeedback(feature) {
     const article = cardHeader(document, feature, 'a11y-card--feedback', text(i18n, 'feedback_title'));
     const intro = setting(feature, 'intro');
-    if (intro) append(document, article, 'p', 'a11y-feedback__intro', intro);
+    if (intro && intro !== feature?.hint) append(document, article, 'p', 'a11y-feedback__intro', intro);
     const form = append(document, article, 'form', 'a11y-feedback__form');
     const fieldset = append(document, form, 'fieldset', 'a11y-feedback__fieldset');
     append(document, fieldset, 'legend', 'a11y-feedback__legend', setting(feature, 'rating_label', text(i18n, 'feedback_rating')));
@@ -336,7 +336,7 @@ export function initializeCoreFeatures({ document, context, systemPreferences = 
   function createStatement(feature) {
     const article = cardHeader(document, feature, 'a11y-card--statement', text(i18n, 'statement_title'));
     const intro = setting(feature, 'intro');
-    if (intro) append(document, article, 'p', 'a11y-statement__intro', intro);
+    if (intro && intro !== feature?.hint) append(document, article, 'p', 'a11y-statement__intro', intro);
     const statusText = setting(feature, 'audit_status_text');
     const auditDate = setting(feature, 'audit_date');
     if (statusText || auditDate) append(document, article, 'p', 'a11y-statement__status', [statusText, auditDate].filter(Boolean).join(' · '));
@@ -353,7 +353,7 @@ export function initializeCoreFeatures({ document, context, systemPreferences = 
   function createCredits(feature) {
     const article = cardHeader(document, feature, 'a11y-card--project-credits', text(i18n, 'credits_title'));
     const intro = setting(feature, 'intro');
-    if (intro) append(document, article, 'p', 'a11y-project-credits__intro', intro);
+    if (intro && intro !== feature?.hint) append(document, article, 'p', 'a11y-project-credits__intro', intro);
     const people = configuredList(feature, 'credits_people').length ? configuredList(feature, 'credits_people') : configuredList(feature, 'credits_names');
     if (people.length) {
       const list = append(document, article, 'ul', 'a11y-project-credits__list');

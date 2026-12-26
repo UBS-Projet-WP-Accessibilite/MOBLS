@@ -1,9 +1,9 @@
 === MOBLS A11Y Widget — Personnalisation et confort de lecture ===
 Tags: accessibility, a11y, widget, reading, usability
 Requires at least: 6.6
-Tested up to: 7.0
+Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.9.1
+Stable tag: 1.9.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -61,7 +61,7 @@ No. It keeps the source DOM and critical controls in place. Non-interactive imag
 
 Public preferences are stored locally in the visitor's browser. The plugin does not transmit them to MOBLS or any external service.
 
-When optional feedback is enabled, a submitted rating, comment, page URL, browser user agent, and submission date may be stored in the site's WordPress database. Site administrators control retention and deletion. The plugin registers suggested privacy-policy text in WordPress.
+When optional feedback is enabled, the rating, comment, page URL, active profile, active settings, and submission date are stored in the site's WordPress database. The IP address and browser user agent are not stored: they only feed a one-minute anti-spam fingerprint. Site administrators control retention and deletion. The plugin registers suggested privacy-policy text in WordPress.
 
 == Developer Notes ==
 
@@ -76,6 +76,19 @@ The integration with `RGAA_Audit` remains read-only and separate. The widget doe
 Third-party adapted icon paths, their provenance, and their applicable licences are documented in `THIRD_PARTY_LICENSES.txt`, which is included in every release archive.
 
 == Changelog ==
+
+= 1.9.2 =
+* Fixed: hidden features, feature and section order, logo size, quick profiles, and reading-guide targets set in the administration were ignored on the public site.
+* Fixed: a French site on WordPress 6.6 or 6.7, or a French widget on a site without the French language pack, showed English text announced as French.
+* Fixed: the block-editor checks ignored Custom HTML blocks on WordPress 7.2.
+* Fixed: on small screens, keyboard focus could land on an invisible close button, and the panel left a gap at the bottom.
+* Fixed: in the Reading section, the reading guide and the reading layout had no title and their switches had no name for screen readers. The page structure showed raw codes instead of words.
+* Fixed: the settings of an inactive feature stayed on screen, so sections were very long and the button that shows these settings had no visible effect.
+* Fixed: some classic themes, such as Twenty Twenty-One, replaced the button colors, so active buttons looked inactive and profile descriptions were hard to read.
+* Fixed: on 320px screens, the Vision section was wider than the panel. In forced-colors mode, the panel was slightly taller than the screen.
+* Fixed: the scheduled feedback purge could fail when run through WP-CLI.
+* Improved: rewrote about 290 English interface texts that were poor translations.
+* Tested with WordPress 7.2.
 
 = 1.9.1 =
 * Terra UX source candidate: separated active reset vs full preference wipe, progressive first screen, enriched need search, mobile sheet contract, admin preview/copy alignment.
@@ -142,11 +155,13 @@ Third-party adapted icon paths, their provenance, and their applicable licences 
 
 == Upgrade Notice ==
 
+= 1.9.2 =
+
+Administration settings now apply to the public site again. After updating, check which features are hidden and their order.
+
 = 1.9.0 =
 
-Version 1.9.1 keeps the 1.9 public APIs and preference contracts while hardening public UX (reset separation, progressive first screen, enriched search, mobile sheet). Publication still requires a newly completed manual G4 result for the exact 1.9.1 ZIP.
-
-Version 1.9 preserves existing public APIs, version 1 browser preferences, and configuration schema imports while adding onboarding and administration workflows. Publication still requires a newly completed manual G4 result for the exact 1.9.0 ZIP.
+Adds onboarding and administration workflows. Public APIs, browser preferences, and configuration imports are preserved.
 
 = 1.7.0 =
 

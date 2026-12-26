@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateManualG4Result } from './manual-g4-gate.mjs';
 
-const ARTIFACT = 'a11y-widget-1.9.1.zip';
+const ARTIFACT = 'a11y-widget-1.9.2.zip';
 const CHECKSUM = `${ARTIFACT}.sha256`;
 const RESULT = 'g4-result.json';
 const EVIDENCE = 'evidence';
@@ -84,7 +84,7 @@ export async function validatePublicationPreflight(releaseReadyDirectory) {
   const artifact = await readFile(artifactPath);
   const sha256 = createHash('sha256').update(artifact).digest('hex');
   const checksumText = await readFile(checksumPath, 'utf8');
-  const checksumMatch = /^([a-f0-9]{64}) {2}(a11y-widget-1\.9\.1\.zip)\r?\n$/.exec(checksumText);
+  const checksumMatch = /^([a-f0-9]{64}) {2}(a11y-widget-1\.9\.2\.zip)\r?\n$/.exec(checksumText);
   if (!checksumMatch) {
     throw new Error(`Invalid checksum file format: expected "<lowercase SHA-256>  ${ARTIFACT}" and one trailing newline`);
   }

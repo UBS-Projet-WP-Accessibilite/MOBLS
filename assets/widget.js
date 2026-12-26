@@ -193,7 +193,7 @@
   } : null;
   const sideToggleStatuses = sideToggleBtn ? {
     left: sideToggleBtn.dataset.statusLeft || catalogueText('panel_side_left_status', 'The panel is placed on the left.'),
-    right: sideToggleBtn.dataset.statusRight || catalogueText('panel_side_right_status', 'The sign is placed on the right.')
+    right: sideToggleBtn.dataset.statusRight || catalogueText('panel_side_right_status', 'The panel is placed on the right.')
   } : null;
   const sideToggleText = sideToggleBtn ? sideToggleBtn.querySelector('[data-role="side-toggle-text"]') : null;
   const positionStatus = document.querySelector('[data-role="panel-position-status"]');
@@ -569,7 +569,7 @@
         countEl.hidden = sectionCount === 0;
         countEl.textContent = sectionCount === 1
           ? catalogueText('active_count_one', '1 active')
-          : catalogueText('active_count_many', '{count} assets', { count: sectionCount });
+          : catalogueText('active_count_many', '{count} active', { count: sectionCount });
       }
       const labelEl = toggle.querySelector('.a11y-tab__label');
       const labelText = labelEl ? labelEl.textContent.trim() : '';
@@ -727,15 +727,15 @@
     button.disabled = isUp ? index <= 0 : index >= total - 1;
     button.setAttribute('aria-disabled', button.disabled ? 'true' : 'false');
     const action = isUp
-      ? catalogueText('favorite_move_up', 'To go up')
-      : catalogueText('favorite_move_down', 'To come down');
+      ? catalogueText('favorite_move_up', 'Move up')
+      : catalogueText('favorite_move_down', 'Move down');
     const labelText = button.disabled
       ? catalogueText(
         isUp ? 'favorite_already_first' : 'favorite_already_last',
         isUp ? '{label} is already in first position' : '{label} is already in last position',
         { label }
       )
-      : catalogueText('favorite_move_action', '{action} the favorite: {label}', { action, label });
+      : catalogueText('favorite_move_action', '{action} favorite: {label}', { action, label });
     button.setAttribute('aria-label', labelText);
     button.setAttribute('title', labelText);
     button.addEventListener('click', event => {
@@ -1252,7 +1252,7 @@
     activate_all_label: 'Activate all reductions',
     activate_all_aria: '',
     activate_all_confirm: '',
-    reset_label: 'Reset discounts',
+    reset_label: 'Reset reductions',
     reset_aria: '',
     live_region_label: '',
     gif_placeholder_label: 'Animated GIF disabled',
@@ -3317,7 +3317,7 @@
         srResult.textContent = texts.sr_result_cleared || '';
       }
     }
-    const viewerExample = texts.viewer_example || 'MOBLS Show Braille viewer on startup';
+    const viewerExample = texts.viewer_example || 'Show the MOBLS braille viewer on startup';
     const viewerSource = hasResult ? state.lastOriginal : viewerExample;
     const viewerBrailleText = hasResult ? state.lastBraille : translateBrailleText(viewerSource, instance.mode);
     if(viewerOriginal){
@@ -3863,14 +3863,14 @@
       sr_result_cleared: typeof settings.sr_result_cleared === 'string' ? settings.sr_result_cleared : '',
       viewer_title: typeof settings.viewer_title === 'string' ? settings.viewer_title : catalogueText('braille_viewer_title', 'MOBLS Braille Viewer'),
       viewer_aria: typeof settings.viewer_aria === 'string' ? settings.viewer_aria : catalogueText('braille_viewer_aria', 'Visual example of braille viewer'),
-      viewer_example: typeof settings.viewer_example === 'string' ? settings.viewer_example : 'MOBLS Show Braille viewer on startup',
+      viewer_example: typeof settings.viewer_example === 'string' ? settings.viewer_example : 'Show the MOBLS braille viewer on startup',
       viewer_mode_label: typeof settings.viewer_mode_label === 'string' ? settings.viewer_mode_label : 'Mode displayed',
       viewer_mode_value: typeof settings.viewer_mode_value === 'string' ? settings.viewer_mode_value : '',
       mode_contracted: typeof settings.mode_contracted === 'string' ? settings.mode_contracted : 'Contracted braille',
       mode_uncontracted: typeof settings.mode_uncontracted === 'string' ? settings.mode_uncontracted : 'Uncontracted Braille',
-      compact_label: typeof settings.compact_label === 'string' ? settings.compact_label : 'Braille Details',
+      compact_label: typeof settings.compact_label === 'string' ? settings.compact_label : 'Braille details',
       viewer_startup_label: typeof settings.viewer_startup_label === 'string' ? settings.viewer_startup_label : 'Show Braille viewer on startup',
-      viewer_follow_label: typeof settings.viewer_follow_label === 'string' ? settings.viewer_follow_label : 'Tracking the selection to a cell',
+      viewer_follow_label: typeof settings.viewer_follow_label === 'string' ? settings.viewer_follow_label : 'Follow the selection to a cell',
       viewer_copy_label: typeof settings.viewer_copy_label === 'string' ? settings.viewer_copy_label : catalogueText('braille_copy_aria', 'Copy braille transcription'),
       viewer_copied_label: typeof settings.viewer_copied_label === 'string' ? settings.viewer_copied_label : 'Braille transcription copied.',
       viewer_large_label: typeof settings.viewer_large_label === 'string' ? settings.viewer_large_label : catalogueText('braille_enlarge_aria', 'Enlarge braille dots'),
@@ -4150,7 +4150,7 @@
     status_selection: 'Select some text then press “Read”.',
     status_page: 'Ready to read the whole page.',
     status_playing: 'Now reading…',
-    status_paused: 'Paused playback',
+    status_paused: 'Playback paused',
     status_stopped: 'Playback stopped',
     status_finished: 'Reading finished',
     status_error: catalogueText('tts_error', 'Reading error'),
@@ -4163,7 +4163,7 @@
     rate_increase: 'Increase reading speed',
     voice_label: 'Voice',
     voice_hint: '',
-    voice_default: 'Navigator voice (auto)',
+    voice_default: 'Browser voice (auto)',
     voice_loading: catalogueText('tts_voice_loading', 'Loading voices…'),
     info_tip: '',
     info_shortcuts: '',
@@ -5879,7 +5879,7 @@
   let readingGuideSelectorConfig = Object.assign({}, READING_GUIDE_DEFAULT_SELECTORS);
   let readingGuideTexts = {
     summaryTitleFallback: 'Summary',
-    summaryCloseLabel: 'Close summary'
+    summaryCloseLabel: 'Close table of contents'
   };
   // END LAZY GROUP: reading-config
 
@@ -6045,7 +6045,7 @@
       : ((sideToggleTexts && sideToggleTexts.left) || catalogueText('panel_side_left', 'Left'));
     const status = side === 'left'
       ? ((sideToggleStatuses && sideToggleStatuses.left) || catalogueText('panel_side_left_status', 'The panel is placed on the left.'))
-      : ((sideToggleStatuses && sideToggleStatuses.right) || catalogueText('panel_side_right_status', 'The sign is placed on the right.'));
+      : ((sideToggleStatuses && sideToggleStatuses.right) || catalogueText('panel_side_right_status', 'The panel is placed on the right.'));
     if(label){
       sideToggleBtn.setAttribute('aria-label', label);
       sideToggleBtn.setAttribute('title', label);
@@ -8787,7 +8787,7 @@ ${interactiveSelectors} {
     const closeLabel = typeof rawSettings.summary_close_label === 'string'
       ? rawSettings.summary_close_label.trim()
       : '';
-    readingGuideTexts.summaryCloseLabel = closeLabel || 'Close summary';
+    readingGuideTexts.summaryCloseLabel = closeLabel || 'Close table of contents';
     const syllableSelectorValue = typeof rawSettings.syllable_selector_default === 'string'
       ? rawSettings.syllable_selector_default.trim()
       : '';
@@ -12033,7 +12033,7 @@ ${interactiveSelectors} {
       labelKey: 'profile_focus_label',
       hintKey: 'profile_focus_hint',
       fallbackLabel: 'Concentration',
-      fallbackHint: 'Reduces distractions and helps with reading tracking.',
+      fallbackHint: 'Fewer distractions and help to follow the text.',
       features: ['cognitif-reading-guide', 'cognitif-reduire-distractions']
     },
     {
@@ -12041,22 +12041,22 @@ ${interactiveSelectors} {
       labelKey: 'profile_text_label',
       hintKey: 'profile_text_hint',
       fallbackLabel: 'Text only',
-      fallbackHint: 'Page refocused on the text, with images and media hidden.',
+      fallbackHint: 'Page centered on the text, with images and media hidden.',
       features: ['lecture-texte-seul', 'lecture-masquer-images', 'cognitif-reduire-distractions']
     },
     {
       key: 'motor',
       labelKey: 'profile_motor_label',
       hintKey: 'profile_motor_hint',
-      fallbackLabel: 'Easy navigation',
-      fallbackHint: 'More visible buttons and reinforced slider.',
+      fallbackLabel: 'Easier navigation',
+      fallbackHint: 'More visible buttons and a stronger cursor.',
       features: ['moteur-boutons', 'moteur-curseur']
     },
     {
       key: 'safety',
       labelKey: 'profile_safety_label',
       hintKey: 'profile_safety_hint',
-      fallbackLabel: 'Visual security',
+      fallbackLabel: 'Visual safety',
       fallbackHint: 'Reduced animations, automatic videos and potential visual triggers.',
       features: ['epilepsie-protection']
     }
@@ -12284,7 +12284,7 @@ ${interactiveSelectors} {
     last.className = 'a11y-profile__last';
 
     const applyLabel = getFeatureSetting(feature, 'apply_label', 'Apply');
-    const activeProfileLabel = getFeatureSetting(feature, 'active_profile_label', 'Applied profile');
+    const activeProfileLabel = getFeatureSetting(feature, 'active_profile_label', 'Profile applied');
     const partialProfileLabel = getFeatureSetting(feature, 'partial_profile_label', 'Partially active profile');
     const activeBadgeLabel = getFeatureSetting(feature, 'active_badge_label', 'Active');
     const partialBadgeLabel = getFeatureSetting(feature, 'partial_badge_label', 'Partial');
@@ -12388,7 +12388,7 @@ ${interactiveSelectors} {
         currentProfilePresetKey = profile.key;
         persistLastProfileKey(profile.key);
         syncProfilePresetInstances();
-        const appliedStatus = getFeatureSetting(feature, 'applied_status', 'Applied profile.');
+        const appliedStatus = getFeatureSetting(feature, 'applied_status', 'Profile applied.');
         status.textContent = `${appliedStatus} ${label}`;
       });
 
@@ -12471,7 +12471,7 @@ ${interactiveSelectors} {
 
     const legend = document.createElement('legend');
     legend.className = 'a11y-feedback__legend';
-    legend.textContent = getFeatureSetting(feature, 'rating_label', 'Does the setting help you?');
+    legend.textContent = getFeatureSetting(feature, 'rating_label', 'Does this setting help you?');
     fieldset.appendChild(legend);
 
     const choices = document.createElement('div');
@@ -12551,7 +12551,7 @@ ${interactiveSelectors} {
 
     const note = document.createElement('p');
     note.className = 'a11y-feedback__note';
-    note.textContent = getFeatureSetting(feature, 'privacy_note', 'The return is stored on the WordPress side with the page concerned and the active settings, without an IP address recorded by this module.');
+    note.textContent = getFeatureSetting(feature, 'privacy_note', 'Feedback is stored in WordPress with the page concerned and the active settings. This module does not record your IP address.');
     article.appendChild(note);
 
     const status = document.createElement('div');
@@ -12580,14 +12580,14 @@ ${interactiveSelectors} {
         return;
       }
       if(!consent.checked){
-        status.textContent = getFeatureSetting(feature, 'consent_status', 'Confirm the return has been sent before continuing.');
+        status.textContent = getFeatureSetting(feature, 'consent_status', 'Confirm that you agree to send this feedback before continuing.');
         return;
       }
       const endpoint = getFeatureSetting(feature, 'submit_endpoint', '');
       const action = getFeatureSetting(feature, 'submit_action', 'a11y_widget_submit_feedback');
       const nonce = getFeatureSetting(feature, 'submit_nonce', '');
       if(!endpoint || !nonce || typeof fetch !== 'function'){
-        status.textContent = getFeatureSetting(feature, 'submit_error_status', catalogueText('feedback_submit_error', 'Unable to send the return at the moment.'));
+        status.textContent = getFeatureSetting(feature, 'submit_error_status', catalogueText('feedback_submit_error', 'Unable to send your feedback at the moment.'));
         return;
       }
       const payload = new URLSearchParams();
@@ -12601,7 +12601,7 @@ ${interactiveSelectors} {
       payload.set('active_features', JSON.stringify(getFeedbackActiveFeatures()));
       payload.set('website', honeypot.value || '');
       saveButton.disabled = true;
-      status.textContent = getFeatureSetting(feature, 'sending_status', catalogueText('feedback_sending', 'Sending the return…'));
+      status.textContent = getFeatureSetting(feature, 'sending_status', catalogueText('feedback_sending', 'Sending feedback…'));
       try {
         const response = await fetch(endpoint, {
           method: 'POST',
@@ -12614,7 +12614,7 @@ ${interactiveSelectors} {
           ? json.data.message
           : '';
         if(!response.ok || !json || json.success !== true){
-          status.textContent = message || getFeatureSetting(feature, 'submit_error_status', catalogueText('feedback_submit_error', 'Unable to send the return at the moment.'));
+          status.textContent = message || getFeatureSetting(feature, 'submit_error_status', catalogueText('feedback_submit_error', 'Unable to send your feedback at the moment.'));
           return;
         }
         ratingInputs.forEach(input => { input.checked = false; });
@@ -12623,7 +12623,7 @@ ${interactiveSelectors} {
         honeypot.value = '';
         status.textContent = message || getFeatureSetting(feature, 'saved_status', 'Thank you, your feedback has been sent.');
       } catch(err){
-        status.textContent = getFeatureSetting(feature, 'submit_error_status', catalogueText('feedback_submit_error', 'Unable to send the return at the moment.'));
+        status.textContent = getFeatureSetting(feature, 'submit_error_status', catalogueText('feedback_submit_error', 'Unable to send your feedback at the moment.'));
       } finally {
         saveButton.disabled = false;
       }
@@ -12633,13 +12633,13 @@ ${interactiveSelectors} {
     const clearButton = document.createElement('button');
     clearButton.type = 'button';
     clearButton.className = 'a11y-btn';
-    clearButton.textContent = getFeatureSetting(feature, 'clear_label', 'To erase');
+    clearButton.textContent = getFeatureSetting(feature, 'clear_label', 'Clear');
     clearButton.addEventListener('click', () => {
       ratingInputs.forEach(input => { input.checked = false; });
       comment.value = '';
       consent.checked = false;
       honeypot.value = '';
-      status.textContent = getFeatureSetting(feature, 'cleared_status', 'Return cleared.');
+      status.textContent = getFeatureSetting(feature, 'cleared_status', 'Feedback cleared.');
     });
     actions.appendChild(clearButton);
 
@@ -12721,7 +12721,7 @@ ${interactiveSelectors} {
     }
 
     if(statusText && (hasPublicStatus || auditDate)){
-      const statusParts = [`${getFeatureSetting(feature, 'status_label', 'Status declared')} : ${statusText}`];
+      const statusParts = [`${getFeatureSetting(feature, 'status_label', 'Declared status')} : ${statusText}`];
       if(auditDate){
         statusParts.push(`${getFeatureSetting(feature, 'date_label', 'Audit date')} : ${auditDate}`);
       }
@@ -12740,7 +12740,7 @@ ${interactiveSelectors} {
       declarationLink.href = declarationUrl;
       declarationLink.target = '_blank';
       declarationLink.rel = 'noopener';
-      declarationLink.textContent = getFeatureSetting(feature, 'declaration_label', 'Open declaration');
+      declarationLink.textContent = getFeatureSetting(feature, 'declaration_label', 'Open statement');
       actions.appendChild(declarationLink);
     }
     if(actions.childNodes.length){
@@ -12845,7 +12845,7 @@ ${interactiveSelectors} {
     {
       term: 'Landmark',
       aliases: ['landmark', 'region'],
-      definition: 'Structuring area of ​​the page, for example navigation, main content or footer.'
+      definition: 'Main area of the page, for example navigation, main content or footer.'
     },
     {
       term: 'Alternative text',
@@ -12860,7 +12860,7 @@ ${interactiveSelectors} {
     {
       term: 'TTS',
       aliases: ['text to speech', 'speech synthesis', 'audio playback'],
-      definition: 'Comfortable voice reading that does not replace a screen reader.'
+      definition: 'Comfort read-aloud that does not replace a screen reader.'
     },
     {
       term: 'Braille Unicode',
@@ -13144,7 +13144,7 @@ ${interactiveSelectors} {
       renderStructureList(
         landmarksList,
         landmarks,
-        getFeatureSetting(feature, 'empty_landmarks', catalogueText('structure_empty_landmarks', 'No major markers detected on the page.')),
+        getFeatureSetting(feature, 'empty_landmarks', catalogueText('structure_empty_landmarks', 'No main landmarks found on the page.')),
         item => ({
           title: item.name ? `${item.kind} : ${item.name}` : item.kind,
           detail: '',
@@ -13154,7 +13154,7 @@ ${interactiveSelectors} {
       renderStructureList(
         headingsList,
         headings,
-        getFeatureSetting(feature, 'empty_headings', catalogueText('structure_empty_headings', 'No titles detected in page content.')),
+        getFeatureSetting(feature, 'empty_headings', catalogueText('structure_empty_headings', 'No headings found in the page content.')),
         item => ({
           title: item.text,
           detail: catalogueText('structure_level', '{label} {level}', {
@@ -13292,7 +13292,7 @@ ${interactiveSelectors} {
     const clearButton = document.createElement('button');
     clearButton.type = 'button';
     clearButton.className = 'a11y-btn';
-    clearButton.textContent = getFeatureSetting(feature, 'clear_label', catalogueText('glossary_clear', 'To erase'));
+    clearButton.textContent = getFeatureSetting(feature, 'clear_label', catalogueText('glossary_clear', 'Clear'));
     actions.appendChild(selectionButton);
     actions.appendChild(clearButton);
     article.appendChild(actions);
@@ -13311,7 +13311,7 @@ ${interactiveSelectors} {
     builtinSection.className = 'a11y-glossary-group';
     const builtinTitle = document.createElement('h4');
     builtinTitle.className = 'a11y-glossary-group__title';
-    builtinTitle.textContent = getFeatureSetting(feature, 'builtin_label', catalogueText('glossary_builtin', 'Integrated glossary'));
+    builtinTitle.textContent = getFeatureSetting(feature, 'builtin_label', catalogueText('glossary_builtin', 'Built-in glossary'));
     const builtinList = document.createElement('ul');
     builtinList.className = 'a11y-glossary-list';
     builtinSection.appendChild(builtinTitle);

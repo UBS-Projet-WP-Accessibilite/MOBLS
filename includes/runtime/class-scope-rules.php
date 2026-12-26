@@ -11,6 +11,10 @@ namespace MOBLS\A11yWidget\Runtime;
 
 use Closure;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 // phpcs:disable Generic.Commenting.DocComment.MissingShort -- Internal typed helpers document parameters and returns inline.
 
 /**
