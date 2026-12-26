@@ -3,6 +3,43 @@
  * Expose window.A11yWidget (registerFeature, get, set)
  */
 (function(){
+  const runtimeContext = window.A11yWidgetRuntime && window.A11yWidgetRuntime.context;
+  function createDirectStorageFallback(){
+    const memory = new Map();
+    let nativeStorage = null;
+    try { nativeStorage = window.localStorage; } catch { /* Memory fallback remains available. */ }
+    return {
+      getItem(key){
+        if(nativeStorage){
+          try {
+            const value = nativeStorage.getItem(key);
+            if(value !== null){ memory.set(key, String(value)); }
+            return value;
+          } catch {
+            nativeStorage = null;
+          }
+        }
+        return memory.get(key) ?? null;
+      },
+      setItem(key, value){
+        const normalized = String(value);
+        memory.set(key, normalized);
+        if(nativeStorage){
+          try { nativeStorage.setItem(key, normalized); } catch { nativeStorage = null; }
+        }
+      },
+      removeItem(key){
+        memory.delete(key);
+        if(nativeStorage){
+          try { nativeStorage.removeItem(key); } catch { nativeStorage = null; }
+        }
+      }
+    };
+  }
+
+  const localStorage = runtimeContext && runtimeContext.storage
+    ? runtimeContext.storage
+    : createDirectStorageFallback();
   const STORAGE_KEY = 'a11y-widget-prefs:v1';
   const LAUNCHER_POS_KEY = 'a11y-widget-launcher-pos:v1';
   const PANEL_SIDE_KEY = 'a11y-widget-panel-side:v1';
@@ -10,19 +47,119 @@
   const PROFILE_PRESET_KEY = 'a11y-widget-profile-preset:v1';
   const FAVORITES_KEY = 'a11y-widget-favorites:v1';
   const FAVORITES_LIMIT = 5;
+  const ACTIVE_HISTORY_KEY = 'a11y-widget-active-history:v1';
+  const ACTIVE_HISTORY_LIMIT = 6;
+
+  // BEGIN runtime catalogue helper
+  function createRuntimeCatalogue(configElement){
+    let strings = {};
+    if(configElement){
+      try {
+        const config = JSON.parse(configElement.textContent || '{}');
+        if(config && config.strings && typeof config.strings === 'object' && !Array.isArray(config.strings)){
+          strings = config.strings;
+        }
+      } catch(err){
+        strings = {};
+      }
+    }
+
+    return function catalogueText(key, fallback, replacements){
+      const hasServerValue = Object.prototype.hasOwnProperty.call(strings, key)
+        && strings[key] !== null
+        && strings[key] !== undefined;
+      let text = hasServerValue ? String(strings[key]) : String(fallback === undefined ? key : fallback);
+      if(replacements && typeof replacements === 'object'){
+        Object.keys(replacements).forEach(name => {
+          text = text.split(`{${name}}`).join(String(replacements[name]));
+        });
+      }
+      return text;
+    };
+  }
+  // END runtime catalogue helper
+
+  const runtimeConfigElement = document.querySelector('[data-role="a11y-runtime-config"]');
+  const fallbackCatalogueText = createRuntimeCatalogue(runtimeConfigElement);
+  const catalogueText = runtimeContext && runtimeContext.i18n
+    ? function runtimeCatalogueText(key, fallback, replacements){
+      let text = runtimeContext.i18n.t(key, fallback);
+      if(replacements && typeof replacements === 'object'){
+        Object.keys(replacements).forEach(name => {
+          text = text.split(`{${name}}`).join(String(replacements[name]));
+        });
+      }
+      return text;
+    }
+    : fallbackCatalogueText;
+  const pageContentScope = window.A11yWidgetRuntime && window.A11yWidgetRuntime.contentScope;
+
+  function getContentRoot(){
+    if(pageContentScope && typeof pageContentScope.root === 'function'){
+      const scopedRoot = pageContentScope.root();
+      if(scopedRoot){ return scopedRoot; }
+    }
+    return document.body || document.documentElement;
+  }
+
+  function isContentExempt(element){
+    if(!element || element.nodeType !== 1){ return true; }
+    if(pageContentScope && typeof pageContentScope.isExempt === 'function'){
+      return pageContentScope.isExempt(element);
+    }
+    return !!element.closest('#a11y-widget-root, [data-a11y-exempt]');
+  }
+
+  function queryContentAll(selector){
+    if(pageContentScope && typeof pageContentScope.queryAll === 'function'){
+      return pageContentScope.queryAll(selector);
+    }
+    const scopeRoot = getContentRoot();
+    if(!scopeRoot || typeof selector !== 'string' || !selector){ return []; }
+    try {
+      return Array.from(scopeRoot.querySelectorAll(selector)).filter(element => !isContentExempt(element));
+    } catch {
+      return [];
+    }
+  }
+
+  function queryContentOne(selector){
+    return queryContentAll(selector)[0] || null;
+  }
+
+  function getContentDirectChildren(){
+    const scopeRoot = getContentRoot();
+    if(!scopeRoot || !scopeRoot.children){ return []; }
+    return Array.from(scopeRoot.children).filter(element => !isContentExempt(element) && !element.hasAttribute('data-a11y-filter-exempt'));
+  }
 
   // -------- API publique --------
-  const listeners = new Map(); // key -> Set<fct>
-
+  // Direct-script fallback retained until the classic asset becomes a full ESM graph.
+  const directListeners = new Map();
   const A11yAPI = {
     registerFeature(key, handler){
-      if(!listeners.has(key)) listeners.set(key, new Set());
-      listeners.get(key).add(handler);
-      return () => listeners.get(key)?.delete(handler);
+      if(runtimeContext){ return runtimeContext.registerFeature(key, handler); }
+      if(!directListeners.has(key)){ directListeners.set(key, new Set()); }
+      directListeners.get(key).add(handler);
+      return () => directListeners.get(key)?.delete(handler);
     },
-    get(key){ return document.documentElement.dataset['a11y' + dashToCamel(key)] === 'on'; },
-    set(key, value){ toggleFeature(key, !!value); persist(); }
+    get(key){
+      return runtimeContext
+        ? runtimeContext.get(key)
+        : document.documentElement.dataset['a11y' + dashToCamel(key)] === 'on';
+    },
+    set(key, value){
+      if(runtimeContext){ runtimeContext.set(key, value); return; }
+      toggleFeature(key, !!value);
+      persist();
+    }
   };
+  if(runtimeContext){
+    runtimeContext.setLegacySetter((key, value) => {
+      toggleFeature(key, !!value);
+      persist();
+    });
+  }
   window.A11yWidget = A11yAPI;
 
   function dashToCamel(s){
@@ -30,10 +167,16 @@
   }
 
   // ---------- Elements ----------
-  const root = document.getElementById('a11y-widget-root');
-  const btn = document.getElementById('a11y-launcher');
+  const root = runtimeContext && runtimeContext.refs.root
+    ? runtimeContext.refs.root
+    : document.getElementById('a11y-widget-root');
+  const btn = runtimeContext && runtimeContext.refs.launcher
+    ? runtimeContext.refs.launcher
+    : document.getElementById('a11y-launcher');
   const overlay = document.getElementById('a11y-overlay');
-  const panel = root ? root.querySelector('.a11y-panel') : null;
+  const panel = runtimeContext && runtimeContext.refs.panel
+    ? runtimeContext.refs.panel
+    : (root ? root.querySelector('.a11y-panel') : null);
   const backgroundMode = root && root.dataset ? (root.dataset.backgroundMode || 'modal') : 'modal';
   const isModalBackground = backgroundMode === 'modal';
   const closeBtn = document.getElementById('a11y-close');
@@ -45,12 +188,12 @@
     right: sideToggleBtn.dataset.labelRight || ''
   } : null;
   const sideToggleTexts = sideToggleBtn ? {
-    left: sideToggleBtn.dataset.textLeft || 'À gauche',
-    right: sideToggleBtn.dataset.textRight || 'À droite'
+    left: sideToggleBtn.dataset.textLeft || catalogueText('panel_side_left', 'Left'),
+    right: sideToggleBtn.dataset.textRight || catalogueText('panel_side_right', 'Right')
   } : null;
   const sideToggleStatuses = sideToggleBtn ? {
-    left: sideToggleBtn.dataset.statusLeft || 'Le panneau est placé à gauche.',
-    right: sideToggleBtn.dataset.statusRight || 'Le panneau est placé à droite.'
+    left: sideToggleBtn.dataset.statusLeft || catalogueText('panel_side_left_status', 'The panel is placed on the left.'),
+    right: sideToggleBtn.dataset.statusRight || catalogueText('panel_side_right_status', 'The panel is placed on the right.')
   } : null;
   const sideToggleText = sideToggleBtn ? sideToggleBtn.querySelector('[data-role="side-toggle-text"]') : null;
   const positionStatus = document.querySelector('[data-role="panel-position-status"]');
@@ -63,9 +206,9 @@
   const infoSearchInput = infoDialog ? infoDialog.querySelector('[data-role="info-search-input"]') : null;
   const infoSearchEmpty = infoDialog ? infoDialog.querySelector('[data-role="info-search-empty"]') : null;
   const infoSearchStatus = infoDialog ? infoDialog.querySelector('[data-role="info-search-status"]') : null;
-  const infoSearchResultSingular = infoSearchForm ? (infoSearchForm.dataset.resultSingular || '%d rubrique trouvée dans l’aide.') : '%d rubrique trouvée dans l’aide.';
-  const infoSearchResultPlural = infoSearchForm ? (infoSearchForm.dataset.resultPlural || '%d rubriques trouvées dans l’aide.') : '%d rubriques trouvées dans l’aide.';
-  const infoSearchEmptyText = infoSearchForm ? (infoSearchForm.dataset.emptyText || 'Aucun tutoriel ne correspond à cette recherche.') : 'Aucun tutoriel ne correspond à cette recherche.';
+  const infoSearchResultSingular = infoSearchForm ? (infoSearchForm.dataset.resultSingular || catalogueText('info_search_result_one', '%d topic found in help.')) : catalogueText('info_search_result_one', '%d topic found in help.');
+  const infoSearchResultPlural = infoSearchForm ? (infoSearchForm.dataset.resultPlural || catalogueText('info_search_result_many', '%d topics found in help.')) : catalogueText('info_search_result_many', '%d topics found in help.');
+  const infoSearchEmptyText = infoSearchForm ? (infoSearchForm.dataset.emptyText || catalogueText('info_search_empty', 'No tutorial matches this search.')) : catalogueText('info_search_empty', 'No tutorial matches this search.');
   const infoTriggerOpenLabel = infoTrigger
     ? (infoTrigger.dataset.openLabel || infoTrigger.getAttribute('aria-label') || '')
     : '';
@@ -91,12 +234,18 @@
   const activeSummaryLabel = activeSummary ? activeSummary.querySelector('[data-role="active-summary-label"]') : null;
   const activeResetBtn = document.getElementById('a11y-active-reset');
   const activeUndoBtn = document.getElementById('a11y-active-undo');
+  const activeHistory = activeSummary ? activeSummary.querySelector('[data-role="active-history"]') : null;
+  const activeHistoryList = activeHistory ? activeHistory.querySelector('[data-role="active-history-list"]') : null;
+  const activeHistoryEmpty = activeHistory ? activeHistory.querySelector('[data-role="active-history-empty"]') : null;
   const favoritesPanel = document.querySelector('[data-role="favorites-panel"]');
   const favoritesList = favoritesPanel ? favoritesPanel.querySelector('[data-role="favorites-list"]') : null;
   const favoritesEmpty = favoritesPanel ? favoritesPanel.querySelector('[data-role="favorites-empty"]') : null;
   const favoritesCount = favoritesPanel ? favoritesPanel.querySelector('[data-role="favorites-count"]') : null;
   const footerUtilityToggle = document.getElementById('a11y-footer-utility-toggle');
   const footerUtilitySectionId = footerUtilityToggle ? (footerUtilityToggle.dataset.sectionId || '') : '';
+  const footerUtilityDialog = document.getElementById('a11y-footer-utility-dialog');
+  const footerUtilityDialogContent = footerUtilityDialog ? footerUtilityDialog.querySelector('[data-role="footer-utility-dialog-content"]') : null;
+  const footerUtilityCloseBtn = document.getElementById('a11y-footer-utility-close');
   const tutorialToggle = document.getElementById('a11y-tutorial-toggle');
   const tutorialSection = document.getElementById('a11y-tutorial');
   const shortcutsBackdrop = document.getElementById('a11y-shortcuts-backdrop');
@@ -229,6 +378,7 @@
 
   buildFeatureCatalog();
   let favoriteKeys = normalizeFavoriteKeys(loadFavoriteKeys().filter(key => featureCatalog.has(key)));
+  let activeHistoryItems = loadActiveHistory();
   let lastUndoAction = null;
   let isApplyingUndo = false;
 
@@ -284,9 +434,96 @@
   }
 
   function formatActiveSummary(count){
-    if(count <= 0){ return 'Aucun réglage actif'; }
-    if(count === 1){ return '1 réglage actif'; }
-    return `${count} réglages actifs`;
+    if(count <= 0){ return catalogueText('active_summary_none', 'No active settings'); }
+    if(count === 1){ return catalogueText('active_summary_one', '1 active setting'); }
+    return catalogueText('active_summary_many', '{count} active settings', { count });
+  }
+
+  function normalizeActiveHistoryItem(item){
+    if(!item || typeof item !== 'object'){ return null; }
+    const key = typeof item.key === 'string' ? item.key.trim() : '';
+    if(!key || !featureCatalog.has(key)){ return null; }
+    const timestamp = typeof item.at === 'number' && Number.isFinite(item.at) ? item.at : Date.now();
+    return {
+      key,
+      on: !!item.on,
+      at: Math.max(0, timestamp),
+    };
+  }
+
+  function loadActiveHistory(){
+    try {
+      const raw = localStorage.getItem(ACTIVE_HISTORY_KEY);
+      if(!raw){ return []; }
+      const parsed = JSON.parse(raw);
+      if(!Array.isArray(parsed)){ return []; }
+      return parsed.map(normalizeActiveHistoryItem).filter(Boolean).slice(0, ACTIVE_HISTORY_LIMIT);
+    } catch(err){
+      return [];
+    }
+  }
+
+  function persistActiveHistory(){
+    try { localStorage.setItem(ACTIVE_HISTORY_KEY, JSON.stringify(activeHistoryItems.slice(0, ACTIVE_HISTORY_LIMIT))); } catch(err){ /* ignore */ }
+  }
+
+  function formatActiveHistoryTime(timestamp){
+    const date = new Date(timestamp);
+    if(Number.isNaN(date.getTime())){ return ''; }
+    try {
+      return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    } catch(err){
+      const hours = String(date.getHours()).padStart(2, '0');
+      const minutes = String(date.getMinutes()).padStart(2, '0');
+      return `${hours}:${minutes}`;
+    }
+  }
+
+  function recordActiveHistory(key, on){
+    const item = normalizeActiveHistoryItem({ key, on, at: Date.now() });
+    if(!item){ return; }
+    activeHistoryItems = [item].concat(activeHistoryItems).slice(0, ACTIVE_HISTORY_LIMIT);
+    persistActiveHistory();
+  }
+
+  function renderActiveHistory(){
+    if(!activeHistory || !activeHistoryList){ return; }
+    const validItems = activeHistoryItems.map(normalizeActiveHistoryItem).filter(Boolean).slice(0, ACTIVE_HISTORY_LIMIT);
+    if(validItems.length !== activeHistoryItems.length){
+      activeHistoryItems = validItems;
+      persistActiveHistory();
+    }
+    activeHistory.hidden = validItems.length === 0;
+    if(activeHistoryEmpty){ activeHistoryEmpty.hidden = validItems.length > 0; }
+    activeHistoryList.innerHTML = '';
+    validItems.forEach(item => {
+      const label = getFeatureLabelByKey(item.key);
+      const time = formatActiveHistoryTime(item.at);
+      const row = document.createElement('li');
+      row.className = 'a11y-active-history__item';
+
+      const state = document.createElement('span');
+      state.className = `a11y-active-history__state a11y-active-history__state--${item.on ? 'on' : 'off'}`;
+      state.textContent = item.on
+        ? catalogueText('history_enabled', 'Enabled')
+        : catalogueText('history_disabled', 'Off');
+      row.appendChild(state);
+
+      const labelEl = document.createElement('span');
+      labelEl.className = 'a11y-active-history__label';
+      labelEl.textContent = label;
+      row.appendChild(labelEl);
+
+      if(time){
+        const timeEl = document.createElement('time');
+        timeEl.className = 'a11y-active-history__time';
+        timeEl.dateTime = new Date(item.at).toISOString();
+        timeEl.textContent = time;
+        row.appendChild(timeEl);
+      }
+
+      activeHistoryList.appendChild(row);
+    });
   }
 
   function syncFeatureCardState(card){
@@ -330,19 +567,24 @@
       const countEl = toggle.querySelector('[data-role="section-active-count"]');
       if(countEl){
         countEl.hidden = sectionCount === 0;
-        countEl.textContent = sectionCount === 1 ? '1 actif' : `${sectionCount} actifs`;
+        countEl.textContent = sectionCount === 1
+          ? catalogueText('active_count_one', '1 active')
+          : catalogueText('active_count_many', '{count} active', { count: sectionCount });
       }
       const labelEl = toggle.querySelector('.a11y-tab__label');
       const labelText = labelEl ? labelEl.textContent.trim() : '';
       toggle.classList.toggle('has-active', sectionCount > 0);
       if(labelText){
         toggle.setAttribute('aria-label', sectionCount > 0
-          ? `${labelText}, ${sectionCount === 1 ? '1 réglage actif' : `${sectionCount} réglages actifs`}`
+          ? `${labelText}, ${sectionCount === 1
+            ? catalogueText('active_summary_one', '1 active setting')
+            : catalogueText('active_summary_many', '{count} active settings', { count: sectionCount })}`
           : labelText);
       }
     });
     syncProfilePresetInstances();
     syncUndoButton();
+    renderActiveHistory();
   }
 
   function getFeatureLabelByKey(key){
@@ -359,8 +601,8 @@
     activeUndoBtn.disabled = !hasUndo;
     activeUndoBtn.setAttribute('aria-disabled', hasUndo ? 'false' : 'true');
     const label = hasUndo
-      ? `Annuler le dernier changement : ${getFeatureLabelByKey(lastUndoAction.key)}`
-      : 'Aucun changement à annuler';
+      ? catalogueText('undo_last_change', 'Undo last change: {label}', { label: getFeatureLabelByKey(lastUndoAction.key) })
+      : catalogueText('undo_empty', 'No changes to undo');
     activeUndoBtn.setAttribute('aria-label', label);
     activeUndoBtn.setAttribute('title', label);
   }
@@ -394,8 +636,12 @@
     button.setAttribute('aria-pressed', isFavorite ? 'true' : 'false');
     button.disabled = !isFavorite && !canAdd;
     button.setAttribute('aria-disabled', button.disabled ? 'true' : 'false');
-    const action = isFavorite ? 'Retirer des favoris' : 'Ajouter aux favoris';
-    const limitText = !isFavorite && !canAdd ? 'La limite de 5 favoris est atteinte.' : `${action} : ${label}`;
+    const action = isFavorite
+      ? catalogueText('favorite_remove', 'Remove from favorites')
+      : catalogueText('favorite_add', 'Add to favorites');
+    const limitText = !isFavorite && !canAdd
+      ? catalogueText('favorite_limit', 'The limit of {limit} favorites has been reached.', { limit: FAVORITES_LIMIT })
+      : catalogueText('favorite_action', '{action}: {label}', { action, label });
     button.setAttribute('aria-label', limitText);
     button.setAttribute('title', limitText);
   }
@@ -413,6 +659,21 @@
       if(favoriteKeys.length >= FAVORITES_LIMIT){ return; }
       favoriteKeys = favoriteKeys.concat(key).slice(0, FAVORITES_LIMIT);
     }
+    persistFavoriteKeys();
+    renderFavorites();
+    syncFavoriteButtons();
+  }
+
+  function moveFavorite(key, direction){
+    if(!key || !featureCatalog.has(key)){ return; }
+    const currentIndex = favoriteKeys.indexOf(key);
+    if(currentIndex < 0){ return; }
+    const nextIndex = currentIndex + direction;
+    if(nextIndex < 0 || nextIndex >= favoriteKeys.length){ return; }
+    const nextKeys = favoriteKeys.slice();
+    const moved = nextKeys.splice(currentIndex, 1)[0];
+    nextKeys.splice(nextIndex, 0, moved);
+    favoriteKeys = normalizeFavoriteKeys(nextKeys.filter(item => featureCatalog.has(item)));
     persistFavoriteKeys();
     renderFavorites();
     syncFavoriteButtons();
@@ -436,6 +697,129 @@
     return button;
   }
 
+  function placeFavoriteToggleWithLabel(container, favoriteButton){
+    if(!container || !favoriteButton || !container.children){ return false; }
+    const label = Array.from(container.children).find(child => child && child.classList && child.classList.contains('label'));
+    if(!label || !label.parentNode){ return false; }
+    let titleLine = label.parentNode.classList && label.parentNode.classList.contains('a11y-feature-title-line')
+      ? label.parentNode
+      : null;
+    if(!titleLine){
+      titleLine = document.createElement('span');
+      titleLine.className = 'a11y-feature-title-line';
+      label.parentNode.insertBefore(titleLine, label);
+      titleLine.appendChild(label);
+    }
+    titleLine.insertBefore(favoriteButton, label);
+    return true;
+  }
+
+  function createFavoriteMoveButton(key, direction, index, total){
+    const entry = featureCatalog.get(key);
+    const label = entry && entry.feature ? (entry.feature.label || key) : key;
+    const isUp = direction < 0;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'a11y-favorite-move';
+    button.dataset.favoriteKey = key;
+    button.setAttribute('data-role', isUp ? 'favorite-move-up' : 'favorite-move-down');
+    button.innerHTML = `<span aria-hidden="true">${isUp ? '↑' : '↓'}</span>`;
+    button.disabled = isUp ? index <= 0 : index >= total - 1;
+    button.setAttribute('aria-disabled', button.disabled ? 'true' : 'false');
+    const action = isUp
+      ? catalogueText('favorite_move_up', 'Move up')
+      : catalogueText('favorite_move_down', 'Move down');
+    const labelText = button.disabled
+      ? catalogueText(
+        isUp ? 'favorite_already_first' : 'favorite_already_last',
+        isUp ? '{label} is already in first position' : '{label} is already in last position',
+        { label }
+      )
+      : catalogueText('favorite_move_action', '{action} favorite: {label}', { action, label });
+    button.setAttribute('aria-label', labelText);
+    button.setAttribute('title', labelText);
+    button.addEventListener('click', event => {
+      event.preventDefault();
+      event.stopPropagation();
+      moveFavorite(key, direction);
+    });
+    return button;
+  }
+
+  function addFavoriteReorderControls(card, key, index, total){
+    if(!card || !key || total <= 1){ return; }
+    const titleLine = card.querySelector('.a11y-feature-title-line');
+    if(!titleLine || titleLine.querySelector('[data-role="favorite-reorder"]')){ return; }
+    const controls = document.createElement('span');
+    controls.className = 'a11y-favorite-reorder';
+    controls.setAttribute('data-role', 'favorite-reorder');
+    controls.appendChild(createFavoriteMoveButton(key, -1, index, total));
+    controls.appendChild(createFavoriteMoveButton(key, 1, index, total));
+    titleLine.appendChild(controls);
+  }
+
+  function createMobileCompactDisclosure(label){
+    const details = document.createElement('details');
+    details.className = 'a11y-mobile-compact';
+    details.setAttribute('data-role', 'mobile-compact');
+
+    const summary = document.createElement('summary');
+    summary.className = 'a11y-mobile-compact__summary';
+    const summaryText = document.createElement('span');
+    summaryText.className = 'a11y-mobile-compact__summary-text';
+    const text = document.createElement('span');
+    text.className = 'a11y-mobile-compact__label';
+    text.textContent = label || catalogueText('mobile_settings', 'Settings');
+    summaryText.appendChild(text);
+    const state = document.createElement('span');
+    state.className = 'a11y-mobile-compact__state';
+    state.setAttribute('data-role', 'mobile-compact-state');
+    state.hidden = true;
+    summaryText.appendChild(state);
+    summary.appendChild(summaryText);
+    const icon = document.createElement('span');
+    icon.className = 'a11y-mobile-compact__icon';
+    icon.setAttribute('aria-hidden', 'true');
+    icon.textContent = '⌄';
+    summary.appendChild(icon);
+    details.appendChild(summary);
+
+    const content = document.createElement('div');
+    content.className = 'a11y-mobile-compact__content';
+    details.appendChild(content);
+
+    return { details, content, state };
+  }
+
+  function updateMobileCompactState(stateEl, text){
+    if(!stateEl){ return; }
+    const value = typeof text === 'string' ? text.trim() : '';
+    stateEl.textContent = value;
+    stateEl.hidden = !value;
+  }
+
+  function collectMobileCompactDisclosureFromElement(element, target){
+    if(!element || !target || typeof element.closest !== 'function'){ return; }
+    const direct = element.closest('.a11y-mobile-compact');
+    if(direct){ target.add(direct); }
+    const scope = element.closest('.a11y-subfeature, [data-role="feature-card"]');
+    if(scope && typeof scope.querySelectorAll === 'function'){
+      scope.querySelectorAll('.a11y-mobile-compact').forEach(details => target.add(details));
+    }
+  }
+
+  function openMobileCompactDisclosureForFeature(key){
+    if(!key || !root){ return; }
+    const disclosures = new Set();
+    const controls = queryRenderedFeatureControls(key);
+    controls.inputs.forEach(input => collectMobileCompactDisclosureFromElement(input, disclosures));
+    controls.buttons.forEach(button => collectMobileCompactDisclosureFromElement(button, disclosures));
+    disclosures.forEach(details => {
+      if(!details || details.hidden){ return; }
+      details.open = true;
+    });
+  }
+
   function decorateFeatureCard(card, feature){
     if(!card || !feature || typeof feature.slug !== 'string'){ return card; }
     if(!featureCatalog.has(feature.slug)){ return card; }
@@ -444,7 +828,9 @@
     if(!favoriteButton){ return card; }
     const meta = card.querySelector('[data-role="feature-meta"]') || card.querySelector('.meta');
     if(meta){
-      meta.appendChild(favoriteButton);
+      if(!placeFavoriteToggleWithLabel(meta, favoriteButton)){
+        meta.insertBefore(favoriteButton, meta.firstChild || null);
+      }
     } else {
       card.insertBefore(favoriteButton, card.firstChild || null);
     }
@@ -461,7 +847,7 @@
     return instance;
   }
 
-  function createFavoriteInstance(entry){
+  function createFavoriteInstance(entry, index, total){
     if(!entry || !entry.feature){ return null; }
     const feature = entry.feature;
     const instance = createCustomFeature(feature);
@@ -477,6 +863,7 @@
         badge.textContent = entry.sectionTitle;
         meta.insertBefore(badge, meta.firstChild || null);
       }
+      addFavoriteReorderControls(card, feature.slug, index, total);
     }
     return instance;
   }
@@ -494,9 +881,9 @@
     }
     favoritesPanel.hidden = !validKeys.length;
     if(favoritesEmpty){ favoritesEmpty.hidden = !!validKeys.length; }
-    validKeys.forEach(key => {
+    validKeys.forEach((key, index) => {
       const entry = featureCatalog.get(key);
-      const instance = createFavoriteInstance(entry);
+      const instance = createFavoriteInstance(entry, index, validKeys.length);
       if(instance){ favoritesList.appendChild(instance); }
     });
     syncAllRenderedCardStates();
@@ -705,7 +1092,7 @@
       if(infoGlossaryEmpty){ infoGlossaryEmpty.hidden = false; }
       return;
     }
-    const card = createGlossaryCard(feature);
+    const card = runtimeContext ? runtimeContext.createFeature('dictionary-glossary', feature) : createGlossaryCard(feature);
     if(card){
       infoGlossaryContent.appendChild(card);
       infoGlossaryRendered = true;
@@ -722,7 +1109,7 @@
       if(structureViewEmpty){ structureViewEmpty.hidden = false; }
       return;
     }
-    const card = createPageStructureCard(feature);
+    const card = runtimeContext ? runtimeContext.createFeature('page-structure', feature) : createPageStructureCard(feature);
     if(card){
       structureViewContent.appendChild(card);
       structureViewRendered = true;
@@ -836,6 +1223,7 @@
     panelPartsBySection.set(sectionId, { panel, grid, empty });
   });
 
+  // BEGIN LAZY GROUP: movement-epilepsy-config
   const EPILEPSY_SLUG = 'epilepsie-protection';
   const EPILEPSY_SETTINGS_KEY = 'a11y-widget-epilepsy-settings:v1';
   const EPILEPSY_FEATURE_KEYS = ['stopAnimations', 'stopGifs', 'stopVideos', 'removeParallax', 'reduceMotion', 'blockFlashing'];
@@ -849,29 +1237,29 @@
   ];
   const EPILEPSY_TEXT_DEFAULTS = {
     intro: '',
-    stop_animations_label: 'Arrêter les animations',
+    stop_animations_label: 'Stop animations',
     stop_animations_hint: '',
-    stop_gifs_label: 'Figer les GIFs animés',
+    stop_gifs_label: 'Freeze animated GIFs',
     stop_gifs_hint: '',
-    stop_videos_label: 'Bloquer l’autoplay des vidéos',
+    stop_videos_label: 'Block video autoplay',
     stop_videos_hint: '',
-    remove_parallax_label: 'Supprimer les effets parallax',
+    remove_parallax_label: 'Remove parallax effects',
     remove_parallax_hint: '',
-    reduce_motion_label: 'Réduire les mouvements',
+    reduce_motion_label: 'Reduce page motion',
     reduce_motion_hint: '',
-    block_flashing_label: 'Bloquer les flashs',
+    block_flashing_label: 'Dim sudden visual changes (experimental)',
     block_flashing_hint: '',
-    activate_all_label: 'Activer toutes les réductions',
+    activate_all_label: 'Activate all reductions',
     activate_all_aria: '',
     activate_all_confirm: '',
-    reset_label: 'Réinitialiser',
+    reset_label: 'Reset reductions',
     reset_aria: '',
     live_region_label: '',
-    gif_placeholder_label: 'GIF animé désactivé',
+    gif_placeholder_label: 'Animated GIF disabled',
     gif_placeholder_hint: '',
-    flash_overlay_title: 'Variation lumineuse détectée',
-    flash_overlay_body: 'Une variation lumineuse a été détectée. La page est masquée temporairement pour réduire l’exposition à un déclencheur visuel potentiel.',
-    flash_overlay_dismiss: 'Fermer',
+    flash_overlay_title: 'Sudden visual change detected',
+    flash_overlay_body: 'MOBLS detected a rapid change in average page brightness. This alert is experimental and may miss visual triggers.',
+    flash_overlay_dismiss: 'Close alert',
   };
   let epilepsySettings = loadEpilepsySettings();
   let epilepsyActive = false;
@@ -886,7 +1274,10 @@
   let epilepsyFlashState = { lastBrightness: null, timestamps: [] };
   let epilepsyFlashOverlay = null;
   let epilepsyGifPlaceholderId = 0;
+  const epilepsyMediaState = new Map();
+  // END LAZY GROUP: movement-epilepsy-config
 
+  // BEGIN LAZY GROUP: vision-config
   const MIGRAINE_SLUG = 'vision-migraine';
   const MIGRAINE_SETTINGS_KEY = 'a11y-widget-migraine-settings:v1';
   const MIGRAINE_THEMES = ['none', 'grayscale', 'amber'];
@@ -956,7 +1347,9 @@
   let migrainePatternStyle = null;
   let migraineSpacingStyle = null;
   let migraineIdCounter = 0;
+  // END LAZY GROUP: vision-config
 
+  // BEGIN LAZY GROUP: epilepsy-runtime
   function getDefaultEpilepsySettings(){
     return {
       stopAnimations: false,
@@ -991,7 +1384,9 @@
   }
 
   function persistEpilepsySettings(){
-    try { localStorage.setItem(EPILEPSY_SETTINGS_KEY, JSON.stringify(epilepsySettings)); } catch(err){}
+    try { localStorage.setItem(EPILEPSY_SETTINGS_KEY, JSON.stringify(epilepsySettings)); } catch {
+      // Storage may be blocked; the in-memory state remains authoritative for this page.
+    }
   }
 
   function updateEpilepsyTexts(overrides){
@@ -1053,21 +1448,62 @@
   }
 
   function pauseAutoplayMedia(){
-    const videos = document.querySelectorAll('video');
+    const videos = queryContentAll('video');
     videos.forEach(video => {
-      try { video.pause(); } catch(err){}
+      if(!epilepsyMediaState.has(video)){
+        epilepsyMediaState.set(video, {
+          kind: 'video',
+          autoplay: !!video.autoplay,
+          hadAutoplayAttribute: video.hasAttribute('autoplay'),
+          autoplayAttribute: video.getAttribute('autoplay'),
+          wasPaused: !!video.paused
+        });
+      }
+      try { video.pause(); } catch {
+        // Cross-origin or protected media may reject programmatic pause.
+      }
       video.autoplay = false;
       video.removeAttribute('autoplay');
     });
-    const iframes = document.querySelectorAll('iframe[src*="youtube"], iframe[src*="vimeo"]');
+    const iframes = queryContentAll('iframe[src*="youtube"], iframe[src*="vimeo"]');
     iframes.forEach(iframe => {
       const src = iframe.getAttribute('src') || '';
       if(!src){ return; }
       if(src.includes('autoplay=1')){
+        if(!epilepsyMediaState.has(iframe)){
+          epilepsyMediaState.set(iframe, { kind: 'iframe', src });
+        }
         const next = src.replace(/autoplay=1/g, 'autoplay=0');
         iframe.setAttribute('src', next);
       }
     });
+  }
+
+  function restoreAutoplayMedia(){
+    epilepsyMediaState.forEach((state, element) => {
+      if(!element || !element.isConnected || !state){ return; }
+      if(state.kind === 'iframe'){
+        element.setAttribute('src', state.src);
+        return;
+      }
+      element.autoplay = !!state.autoplay;
+      if(state.hadAutoplayAttribute){
+        element.setAttribute('autoplay', state.autoplayAttribute === null ? '' : state.autoplayAttribute);
+      } else {
+        element.removeAttribute('autoplay');
+      }
+      if(!state.wasPaused && typeof element.play === 'function'){
+        try {
+          const playback = element.play();
+          if(playback && typeof playback.catch === 'function'){
+            playback.catch(() => { /* Playback restoration is best effort. */ });
+          }
+        } catch {
+          // Browsers may require a new user gesture before playback can resume.
+        }
+      }
+    });
+    epilepsyMediaState.clear();
   }
 
   function isGifSource(src){
@@ -1180,8 +1616,7 @@
   }
 
   function freezeAllEpilepsyGifs(){
-    if(!document || !document.body){ return; }
-    const images = document.body.querySelectorAll('img');
+    const images = queryContentAll('img');
     images.forEach(img => {
       if(isGifSource(img.currentSrc || img.src || '')){
         freezeEpilepsyGif(img);
@@ -1190,16 +1625,17 @@
   }
 
   function unfreezeAllEpilepsyGifs(){
-    const images = document.querySelectorAll('img[data-a11y-epilepsy-original-src]');
+    const images = queryContentAll('img[data-a11y-epilepsy-original-src]');
     images.forEach(img => unfreezeEpilepsyGif(img));
   }
 
   function ensureEpilepsyGifObserver(){
-    if(epilepsyGifObserver || typeof MutationObserver === 'undefined' || !document.body){ return; }
+    const scopeRoot = getContentRoot();
+    if(epilepsyGifObserver || typeof MutationObserver === 'undefined' || !scopeRoot){ return; }
     epilepsyGifObserver = new MutationObserver(() => {
       freezeAllEpilepsyGifs();
     });
-    epilepsyGifObserver.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] });
+    epilepsyGifObserver.observe(scopeRoot, { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] });
   }
 
   function disconnectEpilepsyGifObserver(){
@@ -1210,7 +1646,7 @@
   }
 
   function calculateEpilepsyBrightness(){
-    const target = document.body || document.documentElement;
+    const target = getContentRoot();
     if(!target){ return 0.5; }
     const style = window.getComputedStyle(target);
     let color = style ? style.backgroundColor : '';
@@ -1238,14 +1674,14 @@
     title.className = 'a11y-epilepsy__overlay-title';
     const titleId = `a11y-epilepsy-overlay-${Date.now()}`;
     title.id = titleId;
-    title.textContent = epilepsyTexts.flash_overlay_title || 'Variation lumineuse détectée';
+    title.textContent = epilepsyTexts.flash_overlay_title || catalogueText('flash_dialog_title', 'Sudden visual change detected');
     const body = document.createElement('p');
     body.className = 'a11y-epilepsy__overlay-text';
     body.textContent = epilepsyTexts.flash_overlay_body || '';
     const dismiss = document.createElement('button');
     dismiss.type = 'button';
     dismiss.className = 'a11y-epilepsy__overlay-dismiss';
-    dismiss.textContent = epilepsyTexts.flash_overlay_dismiss || 'Fermer';
+    dismiss.textContent = epilepsyTexts.flash_overlay_dismiss || catalogueText('dialog_close', 'Close');
     dismiss.addEventListener('click', () => hideEpilepsyFlashOverlay());
     content.appendChild(title);
     content.appendChild(body);
@@ -1270,7 +1706,7 @@
 
   function handleEpilepsyFlashDetected(){
     showEpilepsyFlashOverlay();
-    const message = epilepsyTexts.flash_overlay_title || 'Variation lumineuse détectée';
+    const message = epilepsyTexts.flash_overlay_title || catalogueText('flash_dialog_title', 'Sudden visual change detected');
     announceEpilepsy(message);
   }
 
@@ -1337,6 +1773,8 @@
       case 'stopVideos': {
         if(enabled){
           pauseAutoplayMedia();
+        } else {
+          restoreAutoplayMedia();
         }
         break;
       }
@@ -1601,7 +2039,7 @@
       input.disabled = !epilepsyActive;
       input.addEventListener('change', () => {
         const labelText = label.textContent || '';
-        const message = labelText ? `${labelText} ${input.checked ? 'activé' : 'désactivé'}` : '';
+        const message = labelText ? `${labelText} ${input.checked ? catalogueText('feature_enabled', 'Enabled') : catalogueText('history_disabled', 'Off')}` : '';
         setEpilepsySetting(def.key, input.checked, { message });
       });
 
@@ -1651,7 +2089,7 @@
     resetBtn.addEventListener('click', () => {
       const changed = resetEpilepsySettings();
       if(changed){
-        const message = texts.reset_label || texts.reset_aria || 'Réinitialisation des réductions de déclencheurs visuels';
+        const message = texts.reset_label || texts.reset_aria || 'Visual trigger reductions reset.';
         announceEpilepsy(message);
       }
     });
@@ -1689,7 +2127,9 @@
 
     return article;
   }
+  // END LAZY GROUP: epilepsy-runtime
 
+  // BEGIN LAZY GROUP: vision-filter-core
   const BRIGHTNESS_SLUG = 'luminosite-reglages';
   const BRIGHTNESS_SETTINGS_KEY = 'a11y-widget-brightness-settings:v1';
   const BRIGHTNESS_MODES = ['normal', 'night', 'blue_light', 'high_contrast', 'low_contrast', 'grayscale'];
@@ -1817,7 +2257,7 @@
       return;
     }
     const nextMap = new Map();
-    const containers = document.querySelectorAll('body > :not([data-a11y-filter-exempt])');
+    const containers = getContentDirectChildren();
     containers.forEach(container => {
       if(!container || !container.isConnected){ return; }
       if(!container.querySelector(NIGHT_MODE_MEDIA_SELECTOR)){ return; }
@@ -2018,9 +2458,9 @@
   const COLORBLIND_TRITANOMALY_SLUG = 'vision-daltonisme-tritanomalie';
   const COLORBLIND_SETTINGS_STORAGE_KEY = 'a11y-widget-colorblind-settings:v1';
   const COLORBLIND_SENSITIVITY_OPTIONS = [
-    { value: 'mild', label: 'L\u00e9ger' },
-    { value: 'moderate', label: 'Mod\u00e9r\u00e9' },
-    { value: 'severe', label: 'S\u00e9v\u00e8re' },
+    { value: 'mild', label: 'Mild' },
+    { value: 'moderate', label: 'Moderate' },
+    { value: 'severe', label: 'Severe' },
   ];
   const COLORBLIND_PHOTOPHOBIA_OPTIONS = COLORBLIND_SENSITIVITY_OPTIONS;
   const COLORBLIND_INTENSITY_RANGES = {
@@ -2155,6 +2595,28 @@
     const rounded = Math.round(value * factor) / factor;
     const fixed = rounded.toFixed(decimals);
     return fixed.replace(/\.0+$|(?<=[^0])0+$/, '').replace(/\.$/, '');
+  }
+
+  function getColorblindOptionLabel(options, value){
+    if(!Array.isArray(options)){ return ''; }
+    const match = options.find(option => option && option.value === value);
+    return match && typeof match.label === 'string' ? match.label : '';
+  }
+
+  function formatColorblindCompactState(slug, settings){
+    const source = settings && typeof settings === 'object' ? settings : getOrCreateColorblindSettings(slug);
+    const parts = [formatColorblindPercentage(normalizeColorblindIntensity(slug, source.intensity))];
+    if(slug === COLORBLIND_TRITANOMALY_SLUG){
+      const sensitivity = normalizeColorblindSensitivity(source.sensitivity);
+      const label = getColorblindOptionLabel(COLORBLIND_SENSITIVITY_OPTIONS, sensitivity);
+      if(label){ parts.push(label); }
+    }
+    if(slug === COLORBLIND_ACHROMATOPSIA_SLUG){
+      const photophobia = normalizeColorblindPhotophobia(source.photophobia);
+      const label = getColorblindOptionLabel(COLORBLIND_PHOTOPHOBIA_OPTIONS, photophobia);
+      if(label){ parts.push(label); }
+    }
+    return parts.join(' · ');
   }
 
   function loadColorblindSettings(){
@@ -2322,6 +2784,9 @@
       refs.textScaleInput.setAttribute('aria-valuetext', display);
       if(refs.textScaleValue){ refs.textScaleValue.textContent = display; }
     }
+    if(refs.compactState){
+      updateMobileCompactState(refs.compactState, formatColorblindCompactState(slug, settings));
+    }
   }
 
   function setColorblindControlsDisabled(slug, disabled){
@@ -2462,79 +2927,6 @@
     });
   }
 
-  function isManagedColorblindSlug(slug){
-    return COLORBLIND_CONTROLLED_SET.has(slug);
-  }
-
-  function getActiveColorblindDisabledSlugs(){
-    const disabled = new Set();
-    const hasAchromatopsia = colorblindActiveFilters.has(COLORBLIND_ACHROMATOPSIA_SLUG);
-    if(hasAchromatopsia){
-      COLORBLIND_EXCLUSIVE_GROUPS.forEach(group => {
-        if(!Array.isArray(group)){ return; }
-        group.forEach(slug => {
-          if(typeof slug === 'string' && slug){
-            disabled.add(slug);
-          }
-        });
-      });
-      return disabled;
-    }
-
-    const hasOtherActive = Array.from(colorblindActiveFilters).some(slug => slug !== COLORBLIND_ACHROMATOPSIA_SLUG);
-    if(hasOtherActive){
-      disabled.add(COLORBLIND_ACHROMATOPSIA_SLUG);
-    }
-
-    COLORBLIND_EXCLUSIVE_GROUPS.forEach(group => {
-      if(!Array.isArray(group)){ return; }
-      const groupActive = group.some(slug => colorblindActiveFilters.has(slug));
-      if(!groupActive){ return; }
-      group.forEach(slug => {
-        if(!colorblindActiveFilters.has(slug) && typeof slug === 'string' && slug){
-          disabled.add(slug);
-        }
-      });
-    });
-
-    return disabled;
-  }
-
-  function updateColorblindToggleAvailability(){
-    if(isUpdatingColorblindAvailability){ return; }
-    isUpdatingColorblindAvailability = true;
-    const disabledSlugs = getActiveColorblindDisabledSlugs();
-    COLORBLIND_CONTROLLED_SLUGS.forEach(slug => {
-      const input = featureInputs.get(slug);
-      const shouldDisable = disabledSlugs.has(slug);
-      const isActive = colorblindActiveFilters.has(slug);
-      if(input){
-        const disableInput = shouldDisable && !isActive;
-        if(input.disabled !== disableInput){
-          input.disabled = disableInput;
-        }
-        const switchEl = input.closest('.a11y-switch');
-        if(switchEl){
-          switchEl.classList.toggle('is-disabled', disableInput);
-          if(disableInput){ switchEl.setAttribute('aria-disabled', 'true'); }
-          else { switchEl.removeAttribute('aria-disabled'); }
-        }
-        const rowEl = input.closest('.a11y-subfeature');
-        if(rowEl){
-          rowEl.classList.toggle('is-disabled', disableInput);
-          if(disableInput){ rowEl.setAttribute('aria-disabled', 'true'); }
-          else { rowEl.removeAttribute('aria-disabled'); }
-        }
-      }
-    });
-    isUpdatingColorblindAvailability = false;
-    disabledSlugs.forEach(slug => {
-      if(colorblindActiveFilters.has(slug)){
-        toggleFeature(slug, false);
-      }
-    });
-  }
-
   function getColorblindShortName(slug){
     if(typeof slug !== 'string'){ return ''; }
     return slug.replace(/^vision-daltonisme-/, '');
@@ -2650,7 +3042,9 @@
     refreshColorblindFilters();
     updateColorblindToggleAvailability();
   }
+  // END LAZY GROUP: vision-filter-core
 
+  // BEGIN LAZY GROUP: braille
   const BRAILLE_SLUGS = {
     contracted: 'braille-contracte',
     uncontracted: 'braille-decontracte',
@@ -2814,7 +3208,9 @@
   }
 
   function persistBrailleSettings(){
-    try { localStorage.setItem(BRAILLE_SETTINGS_KEY, JSON.stringify(brailleSettings)); } catch(err){}
+    try { localStorage.setItem(BRAILLE_SETTINGS_KEY, JSON.stringify(brailleSettings)); } catch {
+      // Storage may be blocked; the in-memory state remains authoritative for this page.
+    }
   }
 
   function resetBrailleSettings(options = {}){
@@ -2890,6 +3286,7 @@
       viewerOriginal,
       viewerCells,
       viewerMode,
+      compactState,
       texts,
     } = instance;
     const active = brailleActiveSlugs.has(instance.slug);
@@ -2920,7 +3317,7 @@
         srResult.textContent = texts.sr_result_cleared || '';
       }
     }
-    const viewerExample = texts.viewer_example || 'MOBLS Montrer la visionneuse Braille au démarrage';
+    const viewerExample = texts.viewer_example || 'Show the MOBLS braille viewer on startup';
     const viewerSource = hasResult ? state.lastOriginal : viewerExample;
     const viewerBrailleText = hasResult ? state.lastBraille : translateBrailleText(viewerSource, instance.mode);
     if(viewerOriginal){
@@ -2929,11 +3326,16 @@
     if(viewerCells){
       buildBrailleCells(viewerCells, viewerBrailleText);
     }
+    const modeValue = texts.viewer_mode_value || (instance.mode === 'contracted'
+      ? (texts.mode_contracted || 'Contracted braille')
+      : (texts.mode_uncontracted || 'Uncontracted Braille'));
     if(viewerMode){
-      const modeLabel = texts.viewer_mode_label || 'Mode affiché';
-      const modeValue = texts.viewer_mode_value || (instance.mode === 'contracted' ? 'Braille contracté' : 'Braille non contracté');
+      const modeLabel = texts.viewer_mode_label || 'Mode displayed';
       instance.viewerModeText = `${modeLabel} : ${modeValue}`;
       viewerMode.textContent = instance.viewerModeText;
+    }
+    if(compactState){
+      updateMobileCompactState(compactState, `Visual mode · ${modeValue}`);
     }
     instance.viewerSourceText = viewerSource;
     instance.viewerBrailleText = viewerBrailleText;
@@ -3347,7 +3749,9 @@
     wrapper.classList.add('is-dragging');
     const pointerId = event.pointerId;
     if(wrapper.setPointerCapture){
-      try { wrapper.setPointerCapture(pointerId); } catch(err){}
+      try { wrapper.setPointerCapture(pointerId); } catch {
+        // Pointer capture is a progressive enhancement.
+      }
     }
     const move = moveEvent => {
       const maxX = Math.max(0, window.innerWidth - rect.width);
@@ -3365,7 +3769,9 @@
       wrapper.removeEventListener('pointerup', stop);
       wrapper.removeEventListener('pointercancel', stop);
       if(wrapper.releasePointerCapture){
-        try { wrapper.releasePointerCapture(stopEvent.pointerId); } catch(err){}
+        try { wrapper.releasePointerCapture(stopEvent.pointerId); } catch {
+          // The pointer may already have been released by the browser.
+        }
       }
     };
     wrapper.addEventListener('pointermove', move);
@@ -3384,7 +3790,7 @@
     wrapper.className = 'a11y-braille-viewer-popout';
     wrapper.setAttribute('tabindex', '-1');
     wrapper.setAttribute('role', 'dialog');
-    wrapper.setAttribute('aria-label', instance.texts.viewer_title || 'Visionneuse Braille de MOBLS');
+    wrapper.setAttribute('aria-label', instance.texts.viewer_title || catalogueText('braille_viewer_title', 'MOBLS Braille Viewer'));
 
     const viewer = document.createElement('div');
     viewer.className = 'a11y-braille-viewer a11y-braille-viewer--detached';
@@ -3398,12 +3804,12 @@
     titlebar.appendChild(icon);
     const title = document.createElement('span');
     title.className = 'a11y-braille-viewer__title';
-    title.textContent = instance.texts.viewer_title || 'Visionneuse Braille de MOBLS';
+    title.textContent = instance.texts.viewer_title || catalogueText('braille_viewer_title', 'MOBLS Braille Viewer');
     titlebar.appendChild(title);
     const closeButton = document.createElement('button');
     closeButton.type = 'button';
     closeButton.className = 'a11y-braille-viewer__tool';
-    closeButton.setAttribute('aria-label', instance.texts.viewer_close_label || 'Fermer la visionneuse Braille détachée');
+    closeButton.setAttribute('aria-label', instance.texts.viewer_close_label || catalogueText('braille_viewer_close', 'Close Detached Braille Viewer'));
     closeButton.textContent = '×';
     closeButton.addEventListener('click', () => closeDetachedBrailleViewer(instance));
     titlebar.appendChild(closeButton);
@@ -3455,19 +3861,22 @@
       live_label: typeof settings.live_label === 'string' ? settings.live_label : '',
       sr_result_prefix: typeof settings.sr_result_prefix === 'string' ? settings.sr_result_prefix : '',
       sr_result_cleared: typeof settings.sr_result_cleared === 'string' ? settings.sr_result_cleared : '',
-      viewer_title: typeof settings.viewer_title === 'string' ? settings.viewer_title : 'Visionneuse Braille de MOBLS',
-      viewer_aria: typeof settings.viewer_aria === 'string' ? settings.viewer_aria : 'Exemple visuel de visionneuse braille',
-      viewer_example: typeof settings.viewer_example === 'string' ? settings.viewer_example : 'MOBLS Montrer la visionneuse Braille au démarrage',
-      viewer_mode_label: typeof settings.viewer_mode_label === 'string' ? settings.viewer_mode_label : 'Mode affiché',
+      viewer_title: typeof settings.viewer_title === 'string' ? settings.viewer_title : catalogueText('braille_viewer_title', 'MOBLS Braille Viewer'),
+      viewer_aria: typeof settings.viewer_aria === 'string' ? settings.viewer_aria : catalogueText('braille_viewer_aria', 'Visual example of braille viewer'),
+      viewer_example: typeof settings.viewer_example === 'string' ? settings.viewer_example : 'Show the MOBLS braille viewer on startup',
+      viewer_mode_label: typeof settings.viewer_mode_label === 'string' ? settings.viewer_mode_label : 'Mode displayed',
       viewer_mode_value: typeof settings.viewer_mode_value === 'string' ? settings.viewer_mode_value : '',
-      viewer_startup_label: typeof settings.viewer_startup_label === 'string' ? settings.viewer_startup_label : 'Montrer la visionneuse Braille au démarrage',
-      viewer_follow_label: typeof settings.viewer_follow_label === 'string' ? settings.viewer_follow_label : 'Suivi de la sélection vers une cellule',
-      viewer_copy_label: typeof settings.viewer_copy_label === 'string' ? settings.viewer_copy_label : 'Copier la transcription braille',
-      viewer_copied_label: typeof settings.viewer_copied_label === 'string' ? settings.viewer_copied_label : 'Transcription braille copiée.',
-      viewer_large_label: typeof settings.viewer_large_label === 'string' ? settings.viewer_large_label : 'Agrandir les points braille',
-      viewer_normal_label: typeof settings.viewer_normal_label === 'string' ? settings.viewer_normal_label : 'Réduire les points braille',
-      viewer_detach_label: typeof settings.viewer_detach_label === 'string' ? settings.viewer_detach_label : 'Détacher la visionneuse Braille',
-      viewer_close_label: typeof settings.viewer_close_label === 'string' ? settings.viewer_close_label : 'Fermer la visionneuse Braille détachée',
+      mode_contracted: typeof settings.mode_contracted === 'string' ? settings.mode_contracted : 'Contracted braille',
+      mode_uncontracted: typeof settings.mode_uncontracted === 'string' ? settings.mode_uncontracted : 'Uncontracted Braille',
+      compact_label: typeof settings.compact_label === 'string' ? settings.compact_label : 'Braille details',
+      viewer_startup_label: typeof settings.viewer_startup_label === 'string' ? settings.viewer_startup_label : 'Show Braille viewer on startup',
+      viewer_follow_label: typeof settings.viewer_follow_label === 'string' ? settings.viewer_follow_label : 'Follow the selection to a cell',
+      viewer_copy_label: typeof settings.viewer_copy_label === 'string' ? settings.viewer_copy_label : catalogueText('braille_copy_aria', 'Copy braille transcription'),
+      viewer_copied_label: typeof settings.viewer_copied_label === 'string' ? settings.viewer_copied_label : 'Braille transcription copied.',
+      viewer_large_label: typeof settings.viewer_large_label === 'string' ? settings.viewer_large_label : catalogueText('braille_enlarge_aria', 'Enlarge braille dots'),
+      viewer_normal_label: typeof settings.viewer_normal_label === 'string' ? settings.viewer_normal_label : catalogueText('braille_reduce_aria', 'Reduce braille dots'),
+      viewer_detach_label: typeof settings.viewer_detach_label === 'string' ? settings.viewer_detach_label : catalogueText('braille_detach_aria', 'Detach the Braille Viewer'),
+      viewer_close_label: typeof settings.viewer_close_label === 'string' ? settings.viewer_close_label : catalogueText('braille_viewer_close', 'Close Detached Braille Viewer'),
     };
 
     const article = document.createElement('article');
@@ -3500,11 +3909,15 @@
 
     article.appendChild(header);
 
+    const compact = createMobileCompactDisclosure(texts.compact_label);
+    compact.details.classList.add('a11y-mobile-compact--braille');
+    article.appendChild(compact.details);
+
     if(texts.intro){
       const intro = document.createElement('p');
       intro.className = 'a11y-braille__intro';
       intro.textContent = texts.intro;
-      article.appendChild(intro);
+      compact.content.appendChild(intro);
     }
 
     const selectionSection = document.createElement('section');
@@ -3530,7 +3943,7 @@
     message.className = 'a11y-braille__message';
     message.hidden = true;
     selectionSection.appendChild(message);
-    article.appendChild(selectionSection);
+    compact.content.appendChild(selectionSection);
 
     const resultSection = document.createElement('section');
     resultSection.className = 'a11y-braille__section a11y-braille__section--result';
@@ -3561,19 +3974,19 @@
     if(texts.live_label){ srResult.setAttribute('aria-label', texts.live_label); }
     resultContainer.appendChild(srResult);
     resultSection.appendChild(resultContainer);
-    article.appendChild(resultSection);
+    compact.content.appendChild(resultSection);
 
     const viewerSection = document.createElement('section');
     viewerSection.className = 'a11y-braille__section a11y-braille__section--viewer';
     const viewerTitle = document.createElement('p');
     viewerTitle.className = 'a11y-braille__title';
-    viewerTitle.textContent = texts.viewer_title || 'Visionneuse Braille de MOBLS';
+    viewerTitle.textContent = texts.viewer_title || catalogueText('braille_viewer_title', 'MOBLS Braille Viewer');
     viewerSection.appendChild(viewerTitle);
 
     const viewerWindow = document.createElement('div');
     viewerWindow.className = 'a11y-braille-viewer';
     viewerWindow.setAttribute('role', 'group');
-    viewerWindow.setAttribute('aria-label', texts.viewer_aria || 'Exemple visuel de visionneuse braille');
+    viewerWindow.setAttribute('aria-label', texts.viewer_aria || catalogueText('braille_viewer_aria', 'Visual example of braille viewer'));
 
     const viewerBar = document.createElement('div');
     viewerBar.className = 'a11y-braille-viewer__titlebar';
@@ -3583,28 +3996,28 @@
     viewerBar.appendChild(viewerIcon);
     const viewerBarTitle = document.createElement('span');
     viewerBarTitle.className = 'a11y-braille-viewer__title';
-    viewerBarTitle.textContent = texts.viewer_title || 'Visionneuse Braille de MOBLS';
+    viewerBarTitle.textContent = texts.viewer_title || catalogueText('braille_viewer_title', 'MOBLS Braille Viewer');
     viewerBar.appendChild(viewerBarTitle);
     const viewerTools = document.createElement('span');
     viewerTools.className = 'a11y-braille-viewer__tools';
     const viewerCopy = document.createElement('button');
     viewerCopy.type = 'button';
     viewerCopy.className = 'a11y-braille-viewer__tool';
-    viewerCopy.setAttribute('aria-label', texts.viewer_copy_label || 'Copier la transcription braille');
-    viewerCopy.textContent = 'Copier';
+    viewerCopy.setAttribute('aria-label', texts.viewer_copy_label || catalogueText('braille_copy_aria', 'Copy braille transcription'));
+    viewerCopy.textContent = catalogueText('braille_copy', 'Copy');
     viewerTools.appendChild(viewerCopy);
     const viewerLarge = document.createElement('button');
     viewerLarge.type = 'button';
     viewerLarge.className = 'a11y-braille-viewer__tool';
     viewerLarge.setAttribute('aria-pressed', 'false');
-    viewerLarge.setAttribute('aria-label', texts.viewer_large_label || 'Agrandir les points braille');
-    viewerLarge.textContent = 'Agrandir';
+    viewerLarge.setAttribute('aria-label', texts.viewer_large_label || catalogueText('braille_enlarge_aria', 'Enlarge braille dots'));
+    viewerLarge.textContent = catalogueText('braille_enlarge', 'Enlarge');
     viewerTools.appendChild(viewerLarge);
     const viewerDetach = document.createElement('button');
     viewerDetach.type = 'button';
     viewerDetach.className = 'a11y-braille-viewer__tool';
-    viewerDetach.setAttribute('aria-label', texts.viewer_detach_label || 'Détacher la visionneuse Braille');
-    viewerDetach.textContent = 'Détacher';
+    viewerDetach.setAttribute('aria-label', texts.viewer_detach_label || catalogueText('braille_detach_aria', 'Detach the Braille Viewer'));
+    viewerDetach.textContent = catalogueText('braille_detach', 'Detach');
     viewerTools.appendChild(viewerDetach);
     viewerBar.appendChild(viewerTools);
     const viewerClose = document.createElement('span');
@@ -3643,7 +4056,7 @@
     viewerWindow.appendChild(viewerFooter);
 
     viewerSection.appendChild(viewerWindow);
-    article.appendChild(viewerSection);
+    compact.content.appendChild(viewerSection);
 
     const instance = {
       slug,
@@ -3663,21 +4076,24 @@
       viewerMode,
       viewerStatus,
       viewerWindow,
+      compactState: compact.state,
       wasConnected: false,
     };
 
     viewerCopy.addEventListener('click', () => {
       copyTextToClipboard(instance.viewerBrailleText || '').then(copied => {
-        setBrailleViewerStatus(instance, copied ? (texts.viewer_copied_label || 'Transcription braille copiée.') : '');
+        setBrailleViewerStatus(instance, copied ? (texts.viewer_copied_label || 'Braille transcription copied.') : '');
       });
     });
     viewerLarge.addEventListener('click', () => {
       const next = viewerLarge.getAttribute('aria-pressed') !== 'true';
       viewerLarge.setAttribute('aria-pressed', next ? 'true' : 'false');
       viewerLarge.setAttribute('aria-label', next
-        ? (texts.viewer_normal_label || 'Réduire les points braille')
-        : (texts.viewer_large_label || 'Agrandir les points braille'));
-      viewerLarge.textContent = next ? 'Réduire' : 'Agrandir';
+        ? (texts.viewer_normal_label || catalogueText('braille_reduce_aria', 'Reduce braille dots'))
+        : (texts.viewer_large_label || catalogueText('braille_enlarge_aria', 'Enlarge braille dots')));
+      viewerLarge.textContent = next
+        ? catalogueText('braille_reduce', 'Reduce')
+        : catalogueText('braille_enlarge', 'Enlarge');
       viewerWindow.classList.toggle('is-large-dots', next);
     });
     viewerDetach.addEventListener('click', () => {
@@ -3702,7 +4118,9 @@
     syncBrailleInstances();
     return article;
   }
+  // END LAZY GROUP: braille
 
+  // BEGIN LAZY GROUP: audio
   const TTS_SLUG = 'audition-text-to-speech';
   const TTS_TEMPLATE_NAME = 'text-to-speech';
   const TTS_STORAGE_KEY = 'a11y-widget-tts-settings:v1';
@@ -3711,7 +4129,7 @@
     { value: 0.25, label: '0.25x' },
     { value: 0.5, label: '0.5x' },
     { value: 0.75, label: '0.75x' },
-    { value: 1, label: 'Normale (1x)' },
+    { value: 1, label: 'Normal (1×)' },
     { value: 1.25, label: '1.25x' },
     { value: 1.75, label: '1.75x' },
     { value: 2, label: '2x' },
@@ -3719,38 +4137,38 @@
   const TTS_RATE_VALUES = TTS_RATE_PRESETS.map(preset => preset.value);
   const TTS_DEFAULT_TEXTS = {
     intro: '',
-    mode_label: 'Mode de lecture',
-    mode_hint: 'Sélectionnez un mode de lecture.',
-    mode_selection: 'Sélection',
-    mode_page: 'Page entière',
-    controls_label: 'Contrôles',
-    play_label: 'Lire',
-    pause_label: 'Pause',
-    resume_label: 'Reprendre',
+    mode_label: 'Reading mode',
+    mode_hint: '“Selection” reads only the highlighted text. “Full Page” reads all main content.',
+    mode_selection: 'Selection',
+    mode_page: 'Full page',
+    controls_label: 'Controls',
+    play_label: 'Read',
+    pause_label: 'Break',
+    resume_label: 'To resume',
     stop_label: 'Stop',
-    status_ready: 'Prêt à lire',
-    status_selection: 'Sélectionnez du texte puis appuyez sur « Lire ».',
-    status_page: 'Prêt à lire la page entière.',
-    status_playing: 'Lecture en cours…',
-    status_paused: 'Lecture en pause',
-    status_stopped: 'Lecture arrêtée',
-    status_finished: 'Lecture terminée',
-    status_error: 'Erreur de lecture',
+    status_ready: 'Ready to read',
+    status_selection: 'Select some text then press “Read”.',
+    status_page: 'Ready to read the whole page.',
+    status_playing: 'Now reading…',
+    status_paused: 'Playback paused',
+    status_stopped: 'Playback stopped',
+    status_finished: 'Reading finished',
+    status_error: catalogueText('tts_error', 'Reading error'),
     volume_label: 'Volume',
-    volume_decrease: 'Diminuer le volume',
-    volume_increase: 'Augmenter le volume',
-    rate_label: 'Vitesse de lecture',
-    rate_hint: '0,5x = lent • 1x = normal • 2x = rapide',
-    rate_decrease: 'Diminuer la vitesse de lecture',
-    rate_increase: 'Augmenter la vitesse de lecture',
-    voice_label: 'Voix',
-    voice_hint: 'Les voix disponibles dépendent de votre système.',
-    voice_default: 'Voix du navigateur (auto)',
-    voice_loading: 'Chargement des voix…',
+    volume_decrease: 'Decrease the volume',
+    volume_increase: 'Increase volume',
+    rate_label: 'Reading speed',
+    rate_hint: '0.5x = slow • 1x = normal • 2x = fast',
+    rate_decrease: 'Decrease reading speed',
+    rate_increase: 'Increase reading speed',
+    voice_label: 'Voice',
+    voice_hint: '',
+    voice_default: 'Browser voice (auto)',
+    voice_loading: catalogueText('tts_voice_loading', 'Loading voices…'),
     info_tip: '',
     info_shortcuts: '',
-    error_no_text: 'Aucun texte à lire pour le moment.',
-    unsupported: 'La synthèse vocale n’est pas disponible sur ce navigateur.',
+    error_no_text: catalogueText('tts_no_text', 'No text to read at the moment.'),
+    unsupported: catalogueText('tts_unsupported', 'Text-to-speech is not available on this browser.'),
     announce_enabled: '',
     announce_disabled: '',
     announce_started: '',
@@ -3863,6 +4281,27 @@
     }
     const normalized = clampRate(value);
     return `${Number(normalized.toFixed(2))}x`;
+  }
+
+  function formatTtsCompactRate(value){
+    const normalized = clampRate(value);
+    if(Math.abs(normalized - 1) < 0.001){ return '1x'; }
+    return `${Number(normalized.toFixed(2))}x`;
+  }
+
+  function formatTtsCompactVoice(){
+    const voiceName = typeof ttsSettings.voice === 'string' ? ttsSettings.voice.trim() : '';
+    if(!voiceName){ return 'voix auto'; }
+    const voice = getTtsVoiceByName(voiceName);
+    return voice && voice.name ? voice.name : voiceName;
+  }
+
+  function formatTtsCompactState(instance){
+    const texts = instance && instance.texts ? instance.texts : TTS_DEFAULT_TEXTS;
+    const modeText = ttsSettings.mode === 'page'
+      ? (texts.mode_page || TTS_DEFAULT_TEXTS.mode_page)
+      : (texts.mode_selection || TTS_DEFAULT_TEXTS.mode_selection);
+    return `${modeText} · ${formatTtsCompactVoice()} · ${formatTtsCompactRate(ttsSettings.rate)}`;
   }
 
   function updateTtsSettings(partial, options={}){
@@ -4244,6 +4683,11 @@
       instance.body.hidden = !visible;
       instance.body.setAttribute('aria-hidden', visible ? 'false' : 'true');
     }
+    if(instance.compactDetails){
+      const visible = !!active;
+      instance.compactDetails.hidden = !visible;
+      instance.compactDetails.setAttribute('aria-hidden', visible ? 'false' : 'true');
+    }
     if(instance.article){
       instance.article.classList.toggle('is-active', !!active);
     }
@@ -4348,6 +4792,9 @@
     }
     if(instance.statusText){
       instance.statusText.textContent = ttsStatus.text || '';
+    }
+    if(instance.compactState){
+      updateMobileCompactState(instance.compactState, formatTtsCompactState(instance));
     }
   }
 
@@ -4753,7 +5200,7 @@
         }
       });
     };
-    addGroup(french.length ? '🇫🇷 Français' : '', french);
+    addGroup(french.length ? '🇫🇷 French' : '', french);
     addGroup(others.length ? '🌍 Autres langues' : '', others);
     const target = typeof ttsSettings.voice === 'string' ? ttsSettings.voice : '';
     if(target && Array.from(select.options).some(option => option.value === target)){
@@ -4846,11 +5293,20 @@
       header.appendChild(switchEl);
     }
 
+    const compactLabel = feature.settings && typeof feature.settings.compact_label === 'string'
+      ? feature.settings.compact_label
+      : 'Audio playback controls';
+    const compact = createMobileCompactDisclosure(compactLabel);
+    compact.details.classList.add('a11y-mobile-compact--tts');
+    compact.details.hidden = true;
+    compact.details.setAttribute('aria-hidden', 'true');
+    article.appendChild(compact.details);
+
     const body = document.createElement('div');
     body.className = 'a11y-tts__body';
     body.hidden = true;
     body.setAttribute('aria-hidden', 'true');
-    article.appendChild(body);
+    compact.content.appendChild(body);
 
     const settings = feature.settings && typeof feature.settings === 'object' ? feature.settings : {};
     const instanceTexts = Object.assign({}, TTS_DEFAULT_TEXTS);
@@ -4887,14 +5343,14 @@
     const modeSelectionBtn = document.createElement('button');
     modeSelectionBtn.type = 'button';
     modeSelectionBtn.className = 'a11y-tts__mode';
-    modeSelectionBtn.textContent = instanceTexts.mode_selection || 'Sélection';
+    modeSelectionBtn.textContent = instanceTexts.mode_selection || 'Selection';
     modeSelectionBtn.setAttribute('aria-pressed', 'false');
     modeButtons.appendChild(modeSelectionBtn);
 
     const modePageBtn = document.createElement('button');
     modePageBtn.type = 'button';
     modePageBtn.className = 'a11y-tts__mode';
-    modePageBtn.textContent = instanceTexts.mode_page || 'Page entière';
+    modePageBtn.textContent = instanceTexts.mode_page || 'Full page';
     modePageBtn.setAttribute('aria-pressed', 'false');
     modeButtons.appendChild(modePageBtn);
 
@@ -4996,7 +5452,7 @@
     volumeMinus.type = 'button';
     volumeMinus.className = 'a11y-tts__slider-btn';
     volumeMinus.textContent = '−';
-    volumeMinus.setAttribute('aria-label', instanceTexts.volume_decrease || 'Diminuer le volume');
+    volumeMinus.setAttribute('aria-label', instanceTexts.volume_decrease || 'Decrease the volume');
     volumeControls.appendChild(volumeMinus);
 
     const volumeSlider = document.createElement('input');
@@ -5013,7 +5469,7 @@
     volumePlus.type = 'button';
     volumePlus.className = 'a11y-tts__slider-btn';
     volumePlus.textContent = '+';
-    volumePlus.setAttribute('aria-label', instanceTexts.volume_increase || 'Augmenter le volume');
+    volumePlus.setAttribute('aria-label', instanceTexts.volume_increase || 'Increase volume');
     volumeControls.appendChild(volumePlus);
 
     const rateGroup = document.createElement('div');
@@ -5108,6 +5564,8 @@
       slug,
       article,
       body,
+      compactDetails: compact.details,
+      compactState: compact.state,
       texts: instanceTexts,
       modeSelectionBtn,
       modePageBtn,
@@ -5246,7 +5704,9 @@
     loadTtsVoices();
   }
   ensureTtsIdleStatus();
+  // END LAZY GROUP: audio
 
+  // BEGIN LAZY GROUP: reading-config
   const DYSLEXIA_SLUG = 'cognitif-dyslexie';
   const DYSLEXIA_SETTINGS_KEY = 'a11y-widget-dyslexie-settings:v1';
   const DYSLEXIA_DEFAULT_COLOR = '#ffeb3b';
@@ -5418,10 +5878,12 @@
   const readingGuideCleanup = [];
   let readingGuideSelectorConfig = Object.assign({}, READING_GUIDE_DEFAULT_SELECTORS);
   let readingGuideTexts = {
-    summaryTitleFallback: 'Sommaire',
-    summaryCloseLabel: 'Fermer le sommaire'
+    summaryTitleFallback: 'Summary',
+    summaryCloseLabel: 'Close table of contents'
   };
+  // END LAZY GROUP: reading-config
 
+  // BEGIN LAZY GROUP: controls-config
   const CURSOR_SLUG = 'moteur-curseur';
   const CURSOR_SETTINGS_KEY = 'a11y-widget-cursor-settings:v1';
   const CURSOR_BASE_SIZE = 24;
@@ -5429,8 +5891,8 @@
   const CURSOR_SIZE_MAX = 2;
   const CURSOR_SIZE_STEP = 0.1;
   const CURSOR_COLORS = {
-    white: { label: 'Blanc', fill: '#ffffff', stroke: '#202124' },
-    black: { label: 'Noir', fill: '#202124', stroke: '#ffffff' },
+    white: { label: 'White cursor', fill: '#ffffff', stroke: '#202124' },
+    black: { label: 'Black cursor', fill: '#202124', stroke: '#ffffff' },
   };
   const CURSOR_ARROW_HOTSPOT = [4, 0];
   const CURSOR_POINTER_HOTSPOT = [12, 12];
@@ -5463,11 +5925,11 @@
   })();
   const BUTTONS_INSIDE_LIST = BUTTONS_TARGET_LIST.map(selector => `${selector} *`);
   const BUTTONS_THEMES = [
-    { key: 'default', name: 'Défaut' },
-    { key: 'grey', name: 'Gris', colors: { bg: '#6c757d', text: '#ffffff' } },
-    { key: 'dark', name: 'Sombre', colors: { bg: '#212529', text: '#ffffff' } },
-    { key: 'light', name: 'Clair', colors: { bg: '#f8f9fa', text: '#212529', border: '#dee2e6' } },
-    { key: 'contrast', name: 'Contrasté', colors: { bg: '#ffc107', text: '#000000' } },
+    { key: 'default', name: 'Standard' },
+    { key: 'grey', name: 'Gray', colors: { bg: '#6c757d', text: '#ffffff' } },
+    { key: 'dark', name: 'Dark', colors: { bg: '#212529', text: '#ffffff' } },
+    { key: 'light', name: 'Clear', colors: { bg: '#f8f9fa', text: '#212529', border: '#dee2e6' } },
+    { key: 'contrast', name: 'Enhanced contrast', colors: { bg: '#ffc107', text: '#000000' } },
   ];
   const BUTTONS_THEME_BY_KEY = new Map(BUTTONS_THEMES.map(theme => [theme.key, theme]));
   const buttonInstances = new Set();
@@ -5487,11 +5949,12 @@
   let cursorSettings = loadCursorSettings();
   let cursorActive = false;
   let cursorStyleElement = null;
+  // END LAZY GROUP: controls-config
 
   const featureInputs = new Map();
   const featureToggleButtons = new Map();
   const renderedSections = new Set();
-  let featureState = loadStoredState();
+  const featureState = runtimeContext ? runtimeContext.state : loadStoredState();
   delete featureState['vision-monophtalmie'];
   let activeSectionId = null;
   let panelSide = 'right';
@@ -5578,11 +6041,11 @@
       ? ((sideToggleLabels && sideToggleLabels.right) || '')
       : ((sideToggleLabels && sideToggleLabels.left) || '');
     const text = targetSide === 'right'
-      ? ((sideToggleTexts && sideToggleTexts.right) || 'À droite')
-      : ((sideToggleTexts && sideToggleTexts.left) || 'À gauche');
+      ? ((sideToggleTexts && sideToggleTexts.right) || catalogueText('panel_side_right', 'Right'))
+      : ((sideToggleTexts && sideToggleTexts.left) || catalogueText('panel_side_left', 'Left'));
     const status = side === 'left'
-      ? ((sideToggleStatuses && sideToggleStatuses.left) || 'Le panneau est placé à gauche.')
-      : ((sideToggleStatuses && sideToggleStatuses.right) || 'Le panneau est placé à droite.');
+      ? ((sideToggleStatuses && sideToggleStatuses.left) || catalogueText('panel_side_left_status', 'The panel is placed on the left.'))
+      : ((sideToggleStatuses && sideToggleStatuses.right) || catalogueText('panel_side_right_status', 'The panel is placed on the right.'));
     if(label){
       sideToggleBtn.setAttribute('aria-label', label);
       sideToggleBtn.setAttribute('title', label);
@@ -5680,7 +6143,9 @@
     dragPointerId = e.pointerId;
     startDragging(e.clientX, e.clientY);
     if(btn.setPointerCapture){
-      try { btn.setPointerCapture(dragPointerId); } catch(err){}
+      try { btn.setPointerCapture(dragPointerId); } catch {
+        // Pointer capture is a progressive enhancement.
+      }
     }
     if(e.pointerType !== 'mouse'){
       e.preventDefault();
@@ -5695,7 +6160,9 @@
   function onPointerUp(e){
     if(e.pointerId !== dragPointerId) return;
     if(btn.releasePointerCapture){
-      try { btn.releasePointerCapture(dragPointerId); } catch(err){}
+      try { btn.releasePointerCapture(dragPointerId); } catch {
+        // The pointer may already have been released by the browser.
+      }
     }
     endDragging();
   }
@@ -5764,19 +6231,18 @@
     const stored = Object.prototype.hasOwnProperty.call(featureState, key) ? !!featureState[key] : false;
     input.checked = stored;
     input.addEventListener('change', () => {
-      toggleFeature(key, input.checked);
+      toggleFeature(key, input.checked, { autoOpenCompact: true });
       syncFeatureControlCardState(input);
     });
-    if(isManagedColorblindSlug(key)){
-      updateColorblindToggleAvailability();
-    }
   }
 
   function updateFeatureToggleButton(button, active){
     if(!button){ return; }
     const isActive = !!active;
     button.setAttribute('aria-pressed', isActive ? 'true' : 'false');
-    button.textContent = isActive ? 'Activé' : 'Activer';
+    button.textContent = isActive
+      ? catalogueText('feature_enabled', 'Enabled')
+      : catalogueText('feature_enable', 'Enable');
     syncFeatureControlCardState(button);
   }
 
@@ -5790,7 +6256,7 @@
     updateFeatureToggleButton(button, stored);
     button.addEventListener('click', () => {
       const nextState = button.getAttribute('aria-pressed') !== 'true';
-      toggleFeature(key, nextState);
+      toggleFeature(key, nextState, { autoOpenCompact: true });
     });
   }
 
@@ -5855,9 +6321,11 @@
     return decorateFeatureCard(article, feature);
   }
 
+  // BEGIN LAZY GROUP: vision-colorblind-ui
   function createColorblindCard(feature){
     const children = Array.isArray(feature.children) ? feature.children : [];
     if(!children.length){ return null; }
+    const settings = feature.settings && typeof feature.settings === 'object' ? feature.settings : {};
 
     const article = document.createElement('article');
     article.className = 'a11y-card a11y-card--colorblind has-children';
@@ -5893,7 +6361,7 @@
       }
 
       const slug = child.slug;
-      const baseId = `a11y-colorblind-${slug.replace(/[^a-z0-9\-]+/gi, '-').toLowerCase()}`;
+      const baseId = `a11y-colorblind-${slug.replace(/[^a-z0-9-]+/gi, '-').toLowerCase()}`;
       const row = document.createElement('div');
       row.className = 'a11y-subfeature a11y-colorblind-item';
       row.dataset.colorblindSlug = slug;
@@ -5918,7 +6386,9 @@
 
       const favoriteButton = createFavoriteToggle(child);
       if(favoriteButton){
-        labelWrapper.appendChild(favoriteButton);
+        if(!placeFavoriteToggleWithLabel(labelWrapper, favoriteButton)){
+          labelWrapper.insertBefore(favoriteButton, labelWrapper.firstChild || null);
+        }
       }
 
       header.appendChild(labelWrapper);
@@ -5928,9 +6398,13 @@
       header.appendChild(switchEl);
       row.appendChild(header);
 
+      const controlsCompact = createMobileCompactDisclosure(catalogueText('mobile_settings', 'Settings'));
+      controlsCompact.details.classList.add('a11y-mobile-compact--colorblind');
+      row.appendChild(controlsCompact.details);
+
       const controls = document.createElement('div');
       controls.className = 'a11y-colorblind-item__controls';
-      row.appendChild(controls);
+      controlsCompact.content.appendChild(controls);
 
       const buildRangeControl = (idSuffix, labelText, range) => {
         const field = document.createElement('div');
@@ -5961,12 +6435,13 @@
       };
 
       const intensityRange = getColorblindIntensityRange(slug);
-      const intensityLabelText = slug === COLORBLIND_ACHROMATOPSIA_SLUG ? 'Confort lumineux' : 'Intensit\u00e9';
+      const intensityLabelText = settings.intensity_label || 'Intensity';
       const intensityControl = buildRangeControl('intensity', intensityLabelText, intensityRange);
       controls.appendChild(intensityControl.field);
 
       const refs = {
         container: row,
+        compactState: controlsCompact.state,
         intensityInput: intensityControl.input,
         intensityValue: intensityControl.value,
       };
@@ -5986,7 +6461,7 @@
         sensitivityLabel.id = sensitivityLabelId;
         sensitivityLabel.className = 'a11y-colorblind-field-label';
         sensitivityLabel.setAttribute('for', `${baseId}-sensitivity-select`);
-        sensitivityLabel.textContent = 'Niveau de sensibilit\u00e9';
+        sensitivityLabel.textContent = 'Sensitivity level';
         sensitivityField.appendChild(sensitivityLabel);
         const sensitivitySelect = document.createElement('select');
         sensitivitySelect.id = `${baseId}-sensitivity-select`;
@@ -6014,7 +6489,7 @@
         photophobiaLabel.id = photophobiaLabelId;
         photophobiaLabel.className = 'a11y-colorblind-field-label';
         photophobiaLabel.setAttribute('for', `${baseId}-photophobia-select`);
-        photophobiaLabel.textContent = 'Niveau de photophobie';
+        photophobiaLabel.textContent = 'Photophobia level';
         photophobiaField.appendChild(photophobiaLabel);
         const photophobiaSelect = document.createElement('select');
         photophobiaSelect.id = `${baseId}-photophobia-select`;
@@ -6033,7 +6508,7 @@
         });
         refs.photophobiaSelect = photophobiaSelect;
 
-        const contrastControl = buildRangeControl('contrast', 'Contraste', COLORBLIND_ACHROM_CONTROL_RANGES.contrast);
+        const contrastControl = buildRangeControl('contrast', settings.contrast_label || 'Contrast', COLORBLIND_ACHROM_CONTROL_RANGES.contrast);
         controls.appendChild(contrastControl.field);
         contrastControl.input.addEventListener('input', () => {
           updateColorblindSettings(slug, { contrast: parseFloat(contrastControl.input.value) }, { forceRefresh: true, persist: false });
@@ -6044,7 +6519,7 @@
         refs.contrastInput = contrastControl.input;
         refs.contrastValue = contrastControl.value;
 
-        const brightnessControl = buildRangeControl('brightness', 'Luminosit\u00e9', COLORBLIND_ACHROM_CONTROL_RANGES.brightness);
+        const brightnessControl = buildRangeControl('brightness', settings.brightness_label || 'Brightness', COLORBLIND_ACHROM_CONTROL_RANGES.brightness);
         controls.appendChild(brightnessControl.field);
         brightnessControl.input.addEventListener('input', () => {
           updateColorblindSettings(slug, { brightness: parseFloat(brightnessControl.input.value) }, { forceRefresh: true, persist: false });
@@ -6055,7 +6530,7 @@
         refs.brightnessInput = brightnessControl.input;
         refs.brightnessValue = brightnessControl.value;
 
-        const textScaleControl = buildRangeControl('textscale', 'Taille du texte', COLORBLIND_ACHROM_CONTROL_RANGES.textScale);
+        const textScaleControl = buildRangeControl('textscale', settings.text_scale_label || 'Text size', COLORBLIND_ACHROM_CONTROL_RANGES.textScale);
         controls.appendChild(textScaleControl.field);
         textScaleControl.input.addEventListener('input', () => {
           updateColorblindSettings(slug, { textScale: parseFloat(textScaleControl.input.value) }, { forceRefresh: true, persist: false });
@@ -6080,6 +6555,7 @@
 
     return article;
   }
+  // END LAZY GROUP: vision-colorblind-ui
 
   function createFeatureGroup(feature){
     const children = Array.isArray(feature.children) ? feature.children : [];
@@ -6137,7 +6613,9 @@
 
       const favoriteButton = createFavoriteToggle(child);
       if(favoriteButton){
-        rowMeta.appendChild(favoriteButton);
+        if(!placeFavoriteToggleWithLabel(rowMeta, favoriteButton)){
+          rowMeta.insertBefore(favoriteButton, rowMeta.firstChild || null);
+        }
       }
 
       const switchEl = buildSwitch(child.slug, child.aria_label || child.label || '', child.label || child.aria_label || '');
@@ -6160,6 +6638,7 @@
     return article;
   }
 
+  // BEGIN LAZY GROUP: reading-dyslexia-style
   let dyslexiaIdCounter = 0;
 
   function sanitizeDyslexiaLetter(value){
@@ -6313,7 +6792,9 @@
     }
     dyslexiaStyleElement.textContent = rules.join('\n');
   }
+  // END LAZY GROUP: reading-dyslexia-style
 
+  // BEGIN LAZY GROUP: cursor-runtime
   function getDefaultCursorSettings(){
     return { size: 1, color: 'black' };
   }
@@ -6545,7 +7026,9 @@ ${interactiveSelectors} {
     }
     syncCursorInstances();
   }
+  // END LAZY GROUP: cursor-runtime
 
+  // BEGIN LAZY GROUP: vision-services
   function getDefaultMigraineSettings(){
     return Object.assign({}, MIGRAINE_DEFAULTS);
   }
@@ -7376,7 +7859,9 @@ ${interactiveSelectors} {
       if(target && !target.disabled){ target.focus(); }
     }
   }
+  // END LAZY GROUP: vision-services
 
+  // BEGIN LAZY GROUP: vision-ui
   function createMigraineCard(feature){
     if(!feature || typeof feature.slug !== 'string' || !feature.slug){ return null; }
 
@@ -7626,7 +8111,7 @@ ${interactiveSelectors} {
     patternsInput.addEventListener('change', () => {
       setMigraineRemovePatterns(patternsInput.checked);
       const label = texts.remove_patterns_label || '';
-      announceMigraine(label ? `${label} ${patternsInput.checked ? 'activé' : 'désactivé'}` : '');
+      announceMigraine(label ? `${label} ${patternsInput.checked ? catalogueText('feature_enabled', 'Enabled') : catalogueText('history_disabled', 'Off')}` : '');
     });
 
     const spacingField = document.createElement('div');
@@ -7659,7 +8144,7 @@ ${interactiveSelectors} {
     spacingInput.addEventListener('change', () => {
       setMigraineIncreaseSpacing(spacingInput.checked);
       const label = texts.increase_spacing_label || '';
-      announceMigraine(label ? `${label} ${spacingInput.checked ? 'activé' : 'désactivé'}` : '');
+      announceMigraine(label ? `${label} ${spacingInput.checked ? catalogueText('feature_enabled', 'Enabled') : catalogueText('history_disabled', 'Off')}` : '');
     });
 
     const presetsField = document.createElement('div');
@@ -7699,7 +8184,7 @@ ${interactiveSelectors} {
       }
       button.addEventListener('click', () => {
         applyMigrainePreset(def.key);
-        const announceText = def.label ? `${def.label} activé` : '';
+        const announceText = def.label ? `${def.label} ${catalogueText('feature_enabled', 'Enabled')}` : '';
         if(announceText){ announceMigraine(announceText); }
       });
       presetGrid.appendChild(button);
@@ -7713,7 +8198,7 @@ ${interactiveSelectors} {
     const resetBtn = document.createElement('button');
     resetBtn.type = 'button';
     resetBtn.className = 'a11y-migraine__reset';
-    resetBtn.textContent = texts.reset_label || 'Réinitialiser';
+    resetBtn.textContent = texts.reset_label || 'Reset visual comfort';
     if(texts.reset_aria){ resetBtn.setAttribute('aria-label', texts.reset_aria); }
     actions.appendChild(resetBtn);
 
@@ -7722,7 +8207,7 @@ ${interactiveSelectors} {
       if(texts.reset_label || texts.reset_aria){
         announceMigraine(texts.reset_label || texts.reset_aria);
       } else {
-        announceMigraine('Réglages migraines réinitialisés');
+        announceMigraine('Visual comfort settings reset.');
       }
     });
 
@@ -7986,7 +8471,7 @@ ${interactiveSelectors} {
     const resetBtn = document.createElement('button');
     resetBtn.type = 'button';
     resetBtn.className = 'a11y-brightness__reset';
-    const resetLabel = texts.reset_label || 'Réinitialiser';
+    const resetLabel = texts.reset_label || 'Reset';
     resetBtn.textContent = resetLabel;
     const resetAria = texts.reset_aria || resetLabel;
     resetBtn.setAttribute('aria-label', resetAria);
@@ -8054,7 +8539,9 @@ ${interactiveSelectors} {
 
     return article;
   }
+  // END LAZY GROUP: vision-ui
 
+  // BEGIN LAZY GROUP: reading-dyslexia-storage
   function loadDyslexiaSettings(){
     const defaults = Object.assign({}, DYSLEXIA_DEFAULTS);
     try {
@@ -8154,6 +8641,7 @@ ${interactiveSelectors} {
     }
     syncDyslexiaInstances();
   }
+  // END LAZY GROUP: reading-dyslexia-storage
 
   function setInputValue(input, value){
     if(input && input.value !== value){
@@ -8167,6 +8655,7 @@ ${interactiveSelectors} {
     }
   }
 
+  // BEGIN LAZY GROUP: reading-runtime-ui
   function clampReadingGuideHeight(value){
     const numeric = Number(value);
     if(!Number.isFinite(numeric)){ return READING_GUIDE_DEFAULTS.height; }
@@ -8298,7 +8787,7 @@ ${interactiveSelectors} {
     const closeLabel = typeof rawSettings.summary_close_label === 'string'
       ? rawSettings.summary_close_label.trim()
       : '';
-    readingGuideTexts.summaryCloseLabel = closeLabel || 'Fermer le sommaire';
+    readingGuideTexts.summaryCloseLabel = closeLabel || 'Close table of contents';
     const syllableSelectorValue = typeof rawSettings.syllable_selector_default === 'string'
       ? rawSettings.syllable_selector_default.trim()
       : '';
@@ -8746,7 +9235,7 @@ ${interactiveSelectors} {
   function resolveReadingGuideSummaryContainer(){
     const attrSelector = getReadingGuideAttributeSelector('tocAttribute');
     if(attrSelector){
-      const node = document.querySelector(attrSelector);
+      const node = queryContentOne(attrSelector);
       if(node){ return node; }
     }
     if(readingGuideSummaryEl && readingGuideSummaryEl.isConnected){
@@ -8756,7 +9245,8 @@ ${interactiveSelectors} {
     nav.className = 'a11y-reading-guide-summary';
     nav.setAttribute('aria-live', 'polite');
     nav.dataset.readingGuideInjected = 'true';
-    document.body.appendChild(nav);
+    const scopeRoot = getContentRoot();
+    if(scopeRoot){ scopeRoot.appendChild(nav); }
     return nav;
   }
 
@@ -8945,15 +9435,18 @@ ${interactiveSelectors} {
 
     const attrSelector = getReadingGuideAttributeSelector('contentAttribute');
     if(attrSelector){
-      document.querySelectorAll(attrSelector).forEach(addScope);
+      queryContentAll(attrSelector).forEach(addScope);
     }
 
-    document.querySelectorAll('[data-reading-guide-content]').forEach(addScope);
+    queryContentAll('[data-reading-guide-content]').forEach(addScope);
 
-    const main = document.querySelector('main');
+    const configuredRoot = getContentRoot();
+    const main = configuredRoot && configuredRoot.matches && configuredRoot.matches('main, [role="main"]')
+      ? configuredRoot
+      : queryContentOne('main, [role="main"]');
     if(main){ addScope(main); }
 
-    if(document.body){ addScope(document.body); }
+    if(configuredRoot){ addScope(configuredRoot); }
 
     return scopes.filter(Boolean);
   }
@@ -8999,181 +9492,138 @@ ${interactiveSelectors} {
     buildReadingGuideSummary(container, headings, selector);
   }
 
-  const FRENCH_HYPHENATION_DATA = {
-    // Hyphenation patterns sourced from https://github.com/bramstein/hyphenation-patterns (MIT License).
-    leftmin: 2,
-    rightmin: 3,
-    patterns: {
-      2: "1ç1j1q",
-      3: "1gè’â41zu1zo1zi1zè1zé1ze1za’y4_y41wu1wo1wi1we1wa1vy1vû1vu1vô1vo1vî1vi1vê1vè1vé1ve1vâ1va’û4_û4’u4_u41ba1bâ1ty1be1bé1bè1bê1tû1tu1tô1bi1bî1to1tî1ti1tê1tè1té1te1tà1tâ1ta1bo1bô1sy1sû1su1sœ1bu1bû1by2’21ca1câ1sô1ce1cé1cè1cê1so1sî1si1sê1sè1sé1se1sâ1sa1ry1rû1ru1rô1ro1rî1ri1rê1rè1ré1re1râ1ra’a41py1pû1pu1pô1po1pî1pi1pê1pè1pé1pe1pâ1pa_ô41ci1cî’ô4’o4_o41nyn1x1nû1nu1nœ1nô1no1nî1ni1nê1nè1né1ne1nâ1co1cô1na1my1mû1mu1mœ1mô1mo1mî1mi1cœ1mê1mè1mé1me1mâ1ma1ly1lû1lu1lô1lo1lî1li1lê1lè1cu1cû1cy1lé1d’1da1dâ1le1là1de1dé1dè1dê1lâ1la1ky1kû1ku1kô1ko1kî1ki1kê1kè1ké1ke1kâ1ka2jk_a4’î4_î4’i4_i41hy1hû1hu1hô1ho1hî1hi1hê1hè1hé1he1hâ1ha1gy1gû1gu1gô1go1gî1gi1gê_â41gé1ge1gâ1ga1fy1di1dî1fû1fu1fô1fo’e41fî1fi1fê1fè1do1dô1fé1fe1fâ1fa’è41du1dû1dy_è4’é4_é4’ê4_ê4_e41zy",
-      4: "1f2lab2h2ckg2ckp2cksd1s22ckb4ck_1c2k2chw4ze_4ne_2ckt1c2lad2hm1s22cht2chsch2r2chp4pe_1t2r1p2h_ph44ph_ph2l2phnph2r2phs1d2r2pht2chn4fe_2chm1p2l1p2r4me_1w2rch2l2chg1c2r2chb4ch_1f2r4le_4re_4de_f1s21k2r4we_1r2h_kh44kh_1k2h4ke_1c2h_ch44ge_4je_4se_1v2r_sh41s2h4ve_4sh_2shm2shr2shs4ce_il2l1b2r4be_1b2l4he_4te__th41t2h4th_g1s21g2r2thl1g2l2thm2thnth2r1g2n2ths2ckf",
-      5: "2ck3h4rhe_4kes_4wes_4res_4cke_éd2hi4vre_4jes_4tre_4zes_4ges_4des_i1oxy4gle_d1d2h_cul44gne_4fre_o1d2l_sch44nes_4les_4gre_1s2ch_réu24sch_4the_1g2hy4gue_2schs4cle_1g2ho1g2hi1g2he4ses_4tes_1g2ha4ves_4she_4che_4cre_4ces_t1t2l4hes_l1s2t4bes_4ble__con4xil3lco1ap4que_vil3l4fle_co1arco1exco1enco1auco1axco1ef4pes_co1é2per3h4mes__pe4r4bre_4pre_4phe_1p2né4ple__dé2smil3llil3lhil3l4dre_cil3lgil3l4fes_",
-      6: "’in1o2rcil4l4phre_4dres_l3lioni1algi2fent_émil4l4phle_rmil4l4ples_4phes_1p2neuextra14pres_y1asthpé2nul2xent__mé2sa2pent_y1algi4chre_1m2nès4bres_1p2tèr1p2tér4chle_’en1o24fles_oxy1a2avil4l_en1o24ques_uvil4lco1a2d4bles__in1a2’in1a21s2por_cons4_bi1u2’as2ta_in1e2’in1e2_in1é2’in1é21s2lov1s2lavco1acq2cent__as2ta_co1o24ches_hémi1é_in2er’in2er2s3homo1ioni_in1i2’in1i22went_4shes__ré1a2_ré1é2_ré1e2_ré2el_in1o2ucil4lco1accu2s3tr_ré2er_ré2èr4cles_2vent__ré1i22sent_2tent_2gent__ré1o24gues__re1s24sche_4thes_’en1a2e2s3ch4gres_1s2cop2lent__en1a22nent__in1u2’in1u24gnes_4cres_wa2g3n4fres_4tres_4gles_1octet_dé1o2_dé1io4thre__bi1au2jent__dé1a22zent_4vres_2dent_4ckes_4rhes__dy2s3sub1s22kent_2rent_2bent_3d2hal",
-      7: "a2g3nos3d2houdé3rent__dé3s2t_dé3s2pé3dent_2r3heur2r3hydri1s2tat2frent_io1a2ctla2w3re’in2u3l_in2u3l2crent_’in2uit_in2uit1s2caph1s2clér_ré2ussi2s3ché_re2s3t_re2s3s4sches_é3cent__seu2le’in2ond_in2ond’in2i3t_in2i3t’in2i3q_ré2aux_in2i3q2shent__di1alduni1a2x’in2ept2flent__in2eptuni1o2v2brent_co2nurb2chent_2quent_1s2perm1s2phèr_ma2c3kuevil4l1s2phér1s2piel1s2tein1s2tigm4chles_1s2tock1s2tyle1p2sych_pro1é2_ma2r1x_stil3lpusil3libril3lcyril3l_pré1s2thril3l_mé3san_pré1u2_mé2s1i_pré1o2_pré1i2piril3lpupil3lâ2ment__pré1e2_pré1é2_pré2au_pré1a22prent_2vrent_supero2_di1e2npoly1u2è2ment_poly1s2poly1o2poly1i2poly1è2poly1é2poly1e2poly1a2supe4r1capil3l2plent_armil5lsemil4lmil4letvacil4l_di2s3h3ph2tis2dlent_a2s3tro4phres_l2ment_i1è2drei1arthr2drent_4phles_supers2ô2ment_extra2i2phent_su3r2ah_su2r3hextra2chypo1u21alcool_per1u2_per1o2_per1i2_per1é2hypo1s2_per1a2hypo1o2hypo1i2hypo1é2_penta_hypo1e2hypo1a2y1s2tome2s3cophyperu2hype4r1hypers2hypero21m2némohyperi21m2nési4chres_a1è2drehyperé2hypere2hypera2’oua1ou_oua1ouo1s2tomo1s2timo1s2tato1s2tasomni1s2tung2s3_dé3s2c2blent__bio1a2télé1e2télé1i22clent_télé1s22guent_1é2nerg2grent_2trent__dé2s1œ2t3heuro1è2dre2gnent_2glent_4thres__bi1a2t1é2drie_bi1a2c_i2g3nin3s2at_’i2g3ni2ckent__i2g3né’ab3réa’i2g3né_ab3réa_per1e2",
-      8: "_ma2l1ap_dy2s1u2_dy2s1o2_dy2s1i2n3s2ats__dy2s1a2distil3l1é2lectrinstil3l1s2trophe2n1i2vro2b3long1s2tomos_ae3s4ch’ae3s4ch_eu2r1a2ombud2s3’eu2r1a2_mono1s2_mono1u2o1s2téro_mono1o2eu1s2tato1s2tradfritil3l1a2l1algi_mono1i2_mono1é2_ovi1s2c’ovi1s2c_mono1e2_mono1a2co1assocpaléo1é2boutil3l1s2piros_ré2i3fi_pa2n1ischevil4l1s2patiaca3ou3t2_di1a2cé_para1s2_pa2r3héco1assur_su2b1é2tu2ment_su2ment__su2b1in_su2b3lupapil3lire3pent_’inte4r3_su2b1urab3sent__su2b1a2di2s3cophu2ment_fu2ment__intera2au2ment_as2ment_or2ment_’intera2_intere2pé1r2é2q_péri1os_péri1s2ja3cent__anti1a2_péri1u2’anti1a2er2ment__anti1e2ac3cent_ar2ment_to2ment_’intere2ré3gent_papil3leom2ment_’anti1e2photo1s2_anti1é2_interé2’anti1é2_anti1s2’anti1s23ph2talé’interé2ri2ment__interi2’interi2mi2ment_apo2s3tri2s3chio_pluri1ai2s3chia_intero2’intero2_inte4r3po1astre_interu2’interu2_inters2ai2ment_’inters2papil3la_tri1o2n_su2r1a2_pon2tet_pos2t3h_dés2a3mes3cent__pos2t3r_post1s2_tri1a2tta2ment__tri1a2nra2ment_is3cent__su2r1e2_tri1a2cfa2ment_da2ment__su3r2et_su2r1é2_mé2s1es_mé2g1oh_su2r1of_su2r1ox_re3s4ty_re3s4tu_ma2l1oc’a2g3nat_dé2s1é2_ma2l1entachy1a2_pud1d2ltchin3t2_re3s4trtran2s3p_bi2s1a2tran2s3hhémo1p2té3quent__a2g3nat_dé2s1i2télé1o2bo2g3nosiradio1a2télé1o2ppu2g3nacru3lent__sta2g3nre3lent__ré2a3le_di1a2mi",
-      9: "_ré2a3lit_dé3s2o3lthermo1s2_dé3s2ist_dé3s2i3rmit3tent_éni3tent__do3lent__ré2a3lisopu3lent__pa3tent__re2s3cap_la3tent__co2o3lie_re2s3cou_re2s3cri_ma2g3num_re2s3pir_dé3s2i3dco2g3nititran2s1a2tran2s1o2_dé3s2exu_re3s4tab_re3s4tag_dé3s2ert_re3s4tat_re3s4tén_re3s4tér_re3s4tim_re3s4tip_re3s4toc_re3s4toptran2s1u2_no2n1obs_ma2l1a2v_ma2l1int_prou3d2hpro2s3tativa3lent__ta3lent__rétro1a2_pro1s2cé_ma2l1o2dcci3dent__pa3rent__su2r1int_su2r1inf_su2r1i2mtor3rent_cur3rent__mé2s1u2stri3dent__dé3s2orm_su3r2ell_ar3dent__su3r2eaupru3dent__pré2a3lacla2ment__su3r2a3t_pos2t1o2_pos2t1inqua2ment_ter3gent_ser3gent_rai3ment_abî2ment_éci2ment_’ar3gent__ar3gent_rin3gent_tan3gent_éli2ment_ani2ment_’apo2s3ta_apo2s3tavélo1s2kivol2t1amp_dé3s2orp_dé2s1u2n_péri2s3ssesqui1a2’ana3s4trfir2ment_écu2ment_ser3pent_pré3sent_’ar3pent__ar3pent_’in1s2tab_in1s2tab’in2o3cul_in2o3culplu2ment_bou2ment_’in2exora_in2exora_su2b3linbru2ment__su3b2é3r_milli1am’in2effab_in2effab’in2augur_di1a2cid_in2augur_pa2n1opt’in2a3nit_in2a3nit1informat_ana3s4trvanil3lis_di1a2tom_su3b2altvanil3linstéréo1s2_pa2n1a2fo1s2tratuépi2s3cop_ci2s1alp1s2tructu1é2lément1é2driquepapil3lomllu2ment_",
-      10: "1s2tandardimmi3nent__émi3nent_imma3nent_réma3nent_épi3s4cope_in2i3miti’in2i3miti_res3sent_moye2n1â2gréti3cent__dé3s2a3crmon2t3réalinno3cent__mono1ï2dé_pa2n1a2méimpu3dent__pa2n1a2ra_amino1a2c’amino1a2c_pa2n1o2phinci3dent__ser3ment_appa3rent_déca3dent__dacryo1a2_dé3s2astr_re4s5trin_dé3s2é3gr_péri2s3ta_sar3ment__dé3s2oufr_re3s4tandchro2ment__com3ment__re2s3quil_re2s3pons_gem2ment__re2s3pect_re2s3ciso_dé3s2i3gn_dé3s2i3ligram2ment__dé3s2invo_re2s3cisi_tran3s2act’anti2enneindo3lent__sou3vent_indi3gent_dili3gent_flam2ment_impo3tent_inso3lent_esti2ment_’on3guent__on3guent_inti2ment__dé3s2o3défécu3lent_veni2ment_reli2ment_vidi2ment_chlo2r3é2tpu2g3nablechlo2r3a2cryth2ment_o2g3nomonicarê2ment__méta1s2ta_ma2l1aisé_macro1s2célo3quent_tran3s2ats_anti2enne",
-      11: "_contre1s2cperti3nent_conti3nent__ma2l1a2dro_in2é3lucta_psycho1a2n_dé3s2o3pil’in2é3luctaperma3nent__in2é3narratesta3ment__su2b3liminrésur3gent_’in2é3narraimmis4cent__pro2g3nathchien3dent_sporu4lent_dissi3dent_corpu3lent_archi1é2pissubli2ment_indul3gent_confi3dent__syn2g3nathtrucu3lent_détri3ment_nutri3ment_succu3lent_turbu3lent__pa2r1a2che_pa2r1a2chèfichu3ment__entre3gent_conni3vent_mécon3tent_compé3tent__re4s5trict_dé3s2i3nen_re2s3plend1a2nesthésislalo2ment__dé3s2ensib_re4s5trein_phalan3s2tabsti3nent_",
-      12: "polyva3lent_équiva4lent_monova3lent_amalga2ment_omnipo3tent__ma2l1a2dreséquipo3tent__dé3s2a3tellproémi3nent_contin3gent_munifi3cent__ma2g3nicideo1s2trictionsurémi3nent_préémi3nent__bai2se3main",
-      13: "acquies4cent_intelli3gent_tempéra3ment_transpa3rent__ma2g3nificatantifer3ment_",
-      14: "privatdo3cent_diaphrag2ment_privatdo3zent_ventripo3tent__contre3maître",
-      15: "grandilo3quent_",
-      16: "_chè2vre3feuille"
+  const MAX_HEURISTIC_WORD_LENGTH = 96;
+  const LETTER_PATTERN = '[A-Za-zÀ-ÖØ-öø-ÿ]';
+  
+  function foldFrenchCharacter(character){
+    const lower = character.toLowerCase();
+    const groups = {
+      a: 'aàâäáãåæ',
+      e: 'eéèêë',
+      i: 'iîïíì',
+      o: 'oôöóòõœ',
+      u: 'uùûüú',
+      y: 'yÿ',
+      c: 'cç',
+    };
+    for(const folded in groups){
+      if(groups[folded].includes(lower)){ return folded; }
     }
-  };
-
-  function stripFrenchDiacritics(str){
-    if(typeof str !== 'string'){ return ''; }
-    const normalized = typeof str.normalize === 'function' ? str.normalize('NFD') : str;
-    return normalized
-      .replace(/[\u0300-\u036f]/g, '')
-      .replace(/œ/g, 'oe')
-      .replace(/æ/g, 'ae');
+    return lower;
   }
-
-  function createHyphenationTrie(patternObject){
-    const tree = { _points: [] };
-    if(!patternObject){ return tree; }
-    for(const sizeKey in patternObject){
-      if(!Object.prototype.hasOwnProperty.call(patternObject, sizeKey)){ continue; }
-      const patternString = patternObject[sizeKey];
-      if(typeof patternString !== 'string' || !patternString){ continue; }
-      const size = Number(sizeKey) || 0;
-      if(!size){ continue; }
-      const chunkRegex = new RegExp(`.{1,${size}}`, 'g');
-      const chunks = patternString.match(chunkRegex);
-      if(!chunks){ continue; }
-      for(let i = 0; i < chunks.length; i++){
-        const chunk = chunks[i];
-        const chars = chunk.replace(/[0-9]/g, '').split('');
-        const points = chunk.split(/\D/);
-        let node = tree;
-        for(let c = 0; c < chars.length; c++){
-          const codePoint = chars[c].charCodeAt(0);
-          if(!node[codePoint]){ node[codePoint] = {}; }
-          node = node[codePoint];
-        }
-        node._points = [];
-        for(let p = 0; p < points.length; p++){
-          node._points[p] = points[p] ? Number(points[p]) : 0;
-        }
+  
+  function isCombiningMark(character){
+    const code = character.charCodeAt(0);
+    return code >= 0x0300 && code <= 0x036f;
+  }
+  
+  function isFrenchVowel(character){
+    return 'aeiouy'.includes(foldFrenchCharacter(character));
+  }
+  
+  function significantCharacterBefore(characters, index){
+    for(let i = index; i >= 0; i--){
+      if(!isCombiningMark(characters[i])){ return characters[i]; }
+    }
+    return '';
+  }
+  
+  function findFrenchVowelNuclei(characters){
+    const nuclei = [];
+    let index = 0;
+    while(index < characters.length){
+      if(!isFrenchVowel(characters[index])){ index++; continue; }
+      const start = index;
+      index++;
+      while(index < characters.length){
+        if(isCombiningMark(characters[index])){ index++; continue; }
+        if(!isFrenchVowel(characters[index])){ break; }
+        index++;
       }
+      nuclei.push({ start, end: index });
     }
-    return tree;
+    return nuclei;
   }
-
-  function createHyphenationExceptions(exceptionsString){
-    const map = new Map();
-    if(typeof exceptionsString !== 'string' || !exceptionsString.trim()){ return map; }
-    const entries = exceptionsString.split(/,\s?/g);
-    for(let i = 0; i < entries.length; i++){
-      const entry = entries[i];
-      if(!entry){ continue; }
-      const normalized = entry.replace(/\u2027/g, '').toLowerCase();
-      const segments = entry.split('\u2027');
-      map.set(normalized, segments);
+  
+  function chooseFrenchBoundary(characters, leftNucleus, rightNucleus){
+    const consonants = [];
+    for(let i = leftNucleus.end; i < rightNucleus.start; i++){
+      if(!isCombiningMark(characters[i])){ consonants.push(i); }
     }
-    return map;
+    if(!consonants.length){ return -1; }
+  
+    const previousVowel = foldFrenchCharacter(significantCharacterBefore(characters, leftNucleus.end - 1));
+    const foldedCluster = consonants.map(index => foldFrenchCharacter(characters[index])).join('');
+    if(previousVowel === 'i' && /^ll/.test(foldedCluster)){ return -1; }
+    if(consonants.length === 1){ return consonants[0]; }
+  
+    const last = foldedCluster.slice(-1);
+    const beforeLast = foldedCluster.slice(-2, -1);
+    if(last === beforeLast){ return consonants[consonants.length - 1]; }
+    if(['ch', 'ph', 'th', 'gn'].includes(`${beforeLast}${last}`)){
+      return consonants[consonants.length - 2];
+    }
+    if((last === 'l' || last === 'r') && !'lr'.includes(beforeLast)){
+      return consonants[consonants.length - 2];
+    }
+    return consonants[consonants.length - 1];
   }
-
-  function applyHyphenationException(word, segments){
-    if(!Array.isArray(segments) || !segments.length){ return [word]; }
-    const pieces = [];
-    let offset = 0;
-    for(let i = 0; i < segments.length; i++){
-      const segment = segments[i];
-      if(!segment){ continue; }
-      const end = offset + segment.length;
-      pieces.push(word.slice(offset, end));
-      offset = end;
-    }
-    if(!pieces.length){ return [word]; }
-    if(offset < word.length){ pieces[pieces.length - 1] += word.slice(offset); }
-    return pieces;
-  }
-
-  const FRENCH_HYPHENATION_TRIE = createHyphenationTrie(FRENCH_HYPHENATION_DATA.patterns);
-  const FRENCH_HYPHENATION_LEFT_MIN = FRENCH_HYPHENATION_DATA.leftmin || 2;
-  const FRENCH_HYPHENATION_RIGHT_MIN = FRENCH_HYPHENATION_DATA.rightmin || 3;
-  const FRENCH_HYPHENATION_EXCEPTIONS = createHyphenationExceptions(FRENCH_HYPHENATION_DATA.exceptions);
-
-  function hyphenateFrenchWord(word){
-    if(typeof word !== 'string' || !word){ return [word]; }
-    const lowerWord = word.toLowerCase();
-    if(FRENCH_HYPHENATION_EXCEPTIONS.has(lowerWord)){
-      return applyHyphenationException(word, FRENCH_HYPHENATION_EXCEPTIONS.get(lowerWord));
-    }
-    if(word.indexOf('\u00AD') !== -1){ return [word]; }
-
-    const padded = `_${word}_`;
-    const characters = padded.toLowerCase().split('');
-    const originalCharacters = padded.split('');
-    const length = characters.length;
-    const points = new Array(length).fill(0);
-    const codePoints = new Array(length);
-    for(let i = 0; i < length; i++){
-      codePoints[i] = characters[i].charCodeAt(0);
-    }
-
-    for(let i = 0; i < length; i++){
-      let node = FRENCH_HYPHENATION_TRIE;
-      for(let j = i; j < length; j++){
-        node = node[codePoints[j]];
-        if(!node){ break; }
-        const nodePoints = node._points;
-        if(nodePoints){
-          for(let k = 0; k < nodePoints.length; k++){
-            const value = nodePoints[k] || 0;
-            if(value > (points[i + k] || 0)){
-              points[i + k] = value;
-            }
-          }
-        }
-      }
-    }
-
-    const result = [''];
-    for(let i = 1; i < length - 1; i++){
-      const shouldBreak = i > FRENCH_HYPHENATION_LEFT_MIN && i < (length - FRENCH_HYPHENATION_RIGHT_MIN) && (points[i] % 2 === 1);
-      if(shouldBreak){
-        result.push(originalCharacters[i]);
-      } else {
-        result[result.length - 1] += originalCharacters[i];
-      }
+  
+  function foldFrenchText(text){
+    let result = '';
+    for(const character of text){
+      if(!isCombiningMark(character)){ result += foldFrenchCharacter(character); }
     }
     return result;
   }
-
+  
   function mergeFrenchTerminalMuteE(syllables){
     if(!Array.isArray(syllables) || syllables.length < 2){ return syllables; }
-    for(let i = 1; i < syllables.length; i++){
-      const syllable = syllables[i];
-      if(typeof syllable !== 'string'){ continue; }
-      const lower = stripFrenchDiacritics(syllable.toLowerCase());
-      if(lower === 'e' || lower === 'es' || lower === 'ent'){
-        syllables[i - 1] += syllable;
-        syllables.splice(i, 1);
-        i--;
-      }
+    const terminal = foldFrenchText(syllables[syllables.length - 1]);
+    if(terminal === 'e' || terminal === 'es' || terminal === 'ent' || /^[^aeiouy]+e(?:s)?$/.test(terminal)){
+      syllables[syllables.length - 2] += syllables.pop();
     }
     return syllables;
   }
-
+  
   function syllabifyReadingGuideWord(word){
-    if(typeof word !== 'string' || word.length < 4){ return word; }
-    const hyphenated = hyphenateFrenchWord(word);
-    if(!Array.isArray(hyphenated) || !hyphenated.length){ return word; }
-    const syllables = hyphenated.filter(Boolean);
-    if(!syllables.length){ return word; }
+    if(typeof word !== 'string' || word.length < 4 || word.length > MAX_HEURISTIC_WORD_LENGTH || word.includes('\u00AD')){
+      return word;
+    }
+    const characters = Array.from(word);
+    const nuclei = findFrenchVowelNuclei(characters);
+    if(nuclei.length < 2){ return word; }
+  
+    const boundaries = [];
+    for(let i = 0; i < nuclei.length - 1; i++){
+      const boundary = chooseFrenchBoundary(characters, nuclei[i], nuclei[i + 1]);
+      if(boundary > 0 && boundary < characters.length){ boundaries.push(boundary); }
+    }
+    if(!boundaries.length){ return word; }
+  
+    const syllables = [];
+    let start = 0;
+    for(const boundary of boundaries){
+      if(boundary > start){ syllables.push(characters.slice(start, boundary).join('')); start = boundary; }
+    }
+    syllables.push(characters.slice(start).join(''));
     mergeFrenchTerminalMuteE(syllables);
+    if(syllables.length > 1 && Array.from(syllables[0]).filter(character => !isCombiningMark(character)).length === 1){
+      const accentedInitial = /^[À-ÖØ-öø-ÿ]/.test(syllables[0]) || Array.from(syllables[0]).some(isCombiningMark);
+      if(accentedInitial){
+        const firstSyllable = syllables.shift();
+        syllables[0] = firstSyllable + syllables[0];
+      }
+    }
     return syllables.join('·');
   }
-
+  
   function insertReadingGuideMiddots(text){
     if(typeof text !== 'string' || !text.trim()){ return text; }
-    return text.replace(/([A-Za-zÀ-ÖØ-öø-ÿ]{4,})/g, match => syllabifyReadingGuideWord(match));
+    const wordRegex = new RegExp(`(${LETTER_PATTERN}${LETTER_PATTERN.replace(']', '\\u0300-\\u036f]')}{3,})`, 'g');
+    return text.replace(wordRegex, match => syllabifyReadingGuideWord(match));
   }
-
+  
   function applyReadingGuideSyllablesToElement(element){
     if(!element || !(element instanceof Element)){ return; }
     const skipContainers = ['#a11y-widget-root', '#a11y-overlay'];
@@ -9222,15 +9672,15 @@ ${interactiveSelectors} {
     const elements = new Set();
     if(selector){
       try {
-        document.querySelectorAll(selector).forEach(el => elements.add(el));
+        queryContentAll(selector).forEach(el => elements.add(el));
       } catch(err){ /* ignore invalid selector */ }
     }
     const attrSelector = getReadingGuideAttributeSelector('syllableAttribute');
     if(attrSelector){
-      document.querySelectorAll(attrSelector).forEach(el => elements.add(el));
+      queryContentAll(attrSelector).forEach(el => elements.add(el));
     }
     if(!elements.size){
-      document.querySelectorAll(READING_GUIDE_DEFAULTS.syllableSelector).forEach(el => elements.add(el));
+      queryContentAll(READING_GUIDE_DEFAULTS.syllableSelector).forEach(el => elements.add(el));
     }
     elements.forEach(el => applyReadingGuideSyllablesToElement(el));
   }
@@ -9742,7 +10192,6 @@ ${interactiveSelectors} {
   }
 
   function syncDyslexiaInstances(){
-    pruneDyslexiaInstances();
     dyslexiaInstances.forEach(instance => updateDyslexiaInstanceUI(instance));
   }
 
@@ -9959,7 +10408,7 @@ ${interactiveSelectors} {
   }
 
   function clearDyslexiaHighlights(){
-    const highlights = document.querySelectorAll('.a11y-letter-highlight');
+    const highlights = queryContentAll('.a11y-letter-highlight');
     highlights.forEach(span => {
       const parent = span.parentNode;
       if(!parent){ return; }
@@ -10080,7 +10529,7 @@ ${interactiveSelectors} {
 
   function updateDyslexiaHighlightColors(){
     const color = dyslexiaSettings.color || DYSLEXIA_DEFAULT_COLOR;
-    document.querySelectorAll('.a11y-letter-highlight').forEach(span => {
+    queryContentAll('.a11y-letter-highlight').forEach(span => {
       span.style.setProperty('--a11y-dyslexie-color', color);
       span.style.backgroundColor = color;
       span.style.boxShadow = `0 0 0 2px ${color}`;
@@ -10495,15 +10944,15 @@ ${interactiveSelectors} {
     presetField.className = 'a11y-dyslexie__fieldset a11y-dyslexie__fieldset--presets';
     const presetLegend = document.createElement('legend');
     presetLegend.className = 'a11y-dyslexie__legend';
-    presetLegend.textContent = texts.preset_label || 'Réglages rapides';
+    presetLegend.textContent = texts.preset_label || 'Quick settings';
     presetField.appendChild(presetLegend);
     const presetGrid = document.createElement('div');
     presetGrid.className = 'a11y-dyslexie__button-grid';
     const presetButtonEntries = [];
     [
-      { key: 'soft', label: texts.preset_soft_label || 'Aéré doux' },
-      { key: 'strong', label: texts.preset_strong_label || 'Aéré fort' },
-      { key: 'calm', label: texts.preset_calm_label || 'Sans motifs' },
+      { key: 'soft', label: texts.preset_soft_label || 'Soft airy' },
+      { key: 'strong', label: texts.preset_strong_label || 'Strong airy' },
+      { key: 'calm', label: texts.preset_calm_label || 'Without reasons' },
     ].forEach(preset => {
       const button = document.createElement('button');
       button.type = 'button';
@@ -10524,16 +10973,16 @@ ${interactiveSelectors} {
     patternField.className = 'a11y-dyslexie__fieldset a11y-dyslexie__fieldset--patterns';
     const patternLegend = document.createElement('legend');
     patternLegend.className = 'a11y-dyslexie__legend';
-    patternLegend.textContent = texts.pattern_label || 'Patterns de surlignage';
+    patternLegend.textContent = texts.pattern_label || 'Highlight Patterns';
     patternField.appendChild(patternLegend);
     const patternGrid = document.createElement('div');
     patternGrid.className = 'a11y-dyslexie__button-grid';
     const patternButtonEntries = [];
     [
-      { key: 'none', label: texts.pattern_none_label || 'Aucun' },
-      { key: 'graphemes', label: texts.pattern_graphemes_label || 'Graphèmes' },
+      { key: 'none', label: texts.pattern_none_label || 'None' },
+      { key: 'graphemes', label: texts.pattern_graphemes_label || 'Graphemes' },
       { key: 'confusions', label: texts.pattern_confusions_label || 'Confusions' },
-      { key: 'morphemes', label: texts.pattern_morphemes_label || 'Morphèmes' },
+      { key: 'morphemes', label: texts.pattern_morphemes_label || 'Morphemes' },
     ].forEach(pattern => {
       const button = document.createElement('button');
       button.type = 'button';
@@ -10802,7 +11251,7 @@ ${interactiveSelectors} {
     alignInput.id = `${baseId}-align-left`;
     alignInput.className = 'a11y-dyslexie__checkbox-input';
     const alignText = document.createElement('span');
-    alignText.textContent = texts.align_left_label || 'Aligner le texte à gauche';
+    alignText.textContent = texts.align_left_label || 'Align Left';
     alignLabel.appendChild(alignInput);
     alignLabel.appendChild(alignText);
     layoutOptions.appendChild(alignLabel);
@@ -10875,7 +11324,7 @@ ${interactiveSelectors} {
     const resetButton = document.createElement('button');
     resetButton.type = 'button';
     resetButton.className = 'a11y-dyslexie__reset';
-    const resetText = texts.reset_label || 'Réinitialiser';
+    const resetText = texts.reset_label || 'Reset text settings';
     resetButton.textContent = resetText;
     resetButton.setAttribute('aria-label', resetText);
     actions.appendChild(resetButton);
@@ -10954,7 +11403,9 @@ ${interactiveSelectors} {
 
     return article;
   }
+  // END LAZY GROUP: reading-runtime-ui
 
+  // BEGIN LAZY GROUP: controls-ui
   function createCursorCard(feature){
     if(!feature || typeof feature.slug !== 'string' || !feature.slug){ return null; }
 
@@ -11000,6 +11451,8 @@ ${interactiveSelectors} {
       size_label: typeof settings.size_label === 'string' ? settings.size_label : '',
       size_help: typeof settings.size_help === 'string' ? settings.size_help : '',
       color_label: typeof settings.color_label === 'string' ? settings.color_label : '',
+      color_black_label: typeof settings.color_black_label === 'string' ? settings.color_black_label : '',
+      color_white_label: typeof settings.color_white_label === 'string' ? settings.color_white_label : '',
       color_help: typeof settings.color_help === 'string' ? settings.color_help : '',
     };
 
@@ -11065,7 +11518,7 @@ ${interactiveSelectors} {
       swatch.className = 'a11y-cursor__swatch';
       const text = document.createElement('span');
       text.className = 'a11y-cursor__option-text';
-      text.textContent = colorData && colorData.label ? colorData.label : colorKey;
+      text.textContent = texts[`color_${colorKey}_label`] || (colorData && colorData.label ? colorData.label : colorKey);
       optionLabel.appendChild(radio);
       optionLabel.appendChild(swatch);
       optionLabel.appendChild(text);
@@ -11248,7 +11701,7 @@ ${interactiveSelectors} {
 
   function updateButtonInstanceUI(instance){
     if(!instance){ return; }
-    const { article, controls, sizeSlider, sizeValue, themeName, prevBtn, nextBtn, resetBtn } = instance;
+    const { article, controls, sizeSlider, sizeValue, themeName, themeLabels, prevBtn, nextBtn, resetBtn } = instance;
     const active = buttonActive;
     const theme = getButtonTheme(buttonSettings.theme);
 
@@ -11273,7 +11726,7 @@ ${interactiveSelectors} {
     }
 
     if(themeName){
-      themeName.textContent = theme && theme.name ? theme.name : normalizeButtonTheme(buttonSettings.theme);
+      themeName.textContent = (theme && themeLabels && themeLabels[theme.key]) || (theme && theme.name) || normalizeButtonTheme(buttonSettings.theme);
     }
 
     const disableControls = !active;
@@ -11398,6 +11851,11 @@ ${interactiveSelectors} {
       theme_prev: typeof settings.theme_prev === 'string' ? settings.theme_prev : '',
       theme_next: typeof settings.theme_next === 'string' ? settings.theme_next : '',
       reset_label: typeof settings.reset_label === 'string' ? settings.reset_label : '',
+      theme_default_label: typeof settings.theme_default_label === 'string' ? settings.theme_default_label : '',
+      theme_grey_label: typeof settings.theme_grey_label === 'string' ? settings.theme_grey_label : '',
+      theme_dark_label: typeof settings.theme_dark_label === 'string' ? settings.theme_dark_label : '',
+      theme_light_label: typeof settings.theme_light_label === 'string' ? settings.theme_light_label : '',
+      theme_contrast_label: typeof settings.theme_contrast_label === 'string' ? settings.theme_contrast_label : '',
     };
 
     const baseId = `a11y-buttons-${++buttonIdCounter}`;
@@ -11446,7 +11904,7 @@ ${interactiveSelectors} {
     const prevBtn = document.createElement('button');
     prevBtn.type = 'button';
     prevBtn.className = 'a11y-buttons__theme-button a11y-buttons__theme-button--prev';
-    const prevLabel = texts.theme_prev || 'Thème précédent';
+    const prevLabel = texts.theme_prev || 'Previous theme';
     prevBtn.setAttribute('aria-label', prevLabel);
     prevBtn.title = prevLabel;
     const prevIcon = document.createElement('span');
@@ -11471,7 +11929,7 @@ ${interactiveSelectors} {
     const nextBtn = document.createElement('button');
     nextBtn.type = 'button';
     nextBtn.className = 'a11y-buttons__theme-button a11y-buttons__theme-button--next';
-    const nextLabel = texts.theme_next || 'Thème suivant';
+    const nextLabel = texts.theme_next || 'Next theme';
     nextBtn.setAttribute('aria-label', nextLabel);
     nextBtn.title = nextLabel;
     const nextIcon = document.createElement('span');
@@ -11503,7 +11961,7 @@ ${interactiveSelectors} {
     const resetBtn = document.createElement('button');
     resetBtn.type = 'button';
     resetBtn.className = 'a11y-buttons__reset';
-    const resetLabel = texts.reset_label || 'Réinitialiser';
+    const resetLabel = texts.reset_label || 'Reset buttons';
     resetBtn.textContent = resetLabel;
     resetBtn.setAttribute('aria-label', resetLabel);
     controls.appendChild(resetBtn);
@@ -11516,6 +11974,13 @@ ${interactiveSelectors} {
       sizeSlider,
       sizeValue,
       themeName,
+      themeLabels: {
+        default: texts.theme_default_label,
+        grey: texts.theme_grey_label,
+        dark: texts.theme_dark_label,
+        light: texts.theme_light_label,
+        contrast: texts.theme_contrast_label,
+      },
       prevBtn,
       nextBtn,
       resetBtn,
@@ -11544,22 +12009,23 @@ ${interactiveSelectors} {
 
     return article;
   }
+  // END LAZY GROUP: controls-ui
 
   const DEFAULT_PROFILE_PRESET_DEFINITIONS = [
     {
       key: 'reading',
       labelKey: 'profile_reading_label',
       hintKey: 'profile_reading_hint',
-      fallbackLabel: 'Lecture confortable',
-      fallbackHint: 'Guide de lecture, réglages de texte et repères de structure.',
+      fallbackLabel: 'Comfortable reading',
+      fallbackHint: 'Reading guide, spacing, patterns and comfort audio playback.',
       features: ['cognitif-reading-guide', 'cognitif-dyslexie', 'audition-text-to-speech']
     },
     {
       key: 'visual',
       labelKey: 'profile_visual_label',
       hintKey: 'profile_visual_hint',
-      fallbackLabel: 'Contraste renforcé',
-      fallbackHint: 'Luminosité, contraste et atténuation visuelle comme point de départ.',
+      fallbackLabel: 'Enhanced contrast',
+      fallbackHint: 'Brightness, contrast and visual attenuation as a starting point.',
       features: ['luminosite-reglages', 'vision-migraine']
     },
     {
@@ -11567,31 +12033,31 @@ ${interactiveSelectors} {
       labelKey: 'profile_focus_label',
       hintKey: 'profile_focus_hint',
       fallbackLabel: 'Concentration',
-      fallbackHint: 'Réduction des distractions et aide au suivi de lecture.',
+      fallbackHint: 'Fewer distractions and help to follow the text.',
       features: ['cognitif-reading-guide', 'cognitif-reduire-distractions']
     },
     {
       key: 'text',
       labelKey: 'profile_text_label',
       hintKey: 'profile_text_hint',
-      fallbackLabel: 'Texte seul',
-      fallbackHint: 'Page recentrée sur le texte, avec images et médias masqués.',
+      fallbackLabel: 'Text only',
+      fallbackHint: 'Page centered on the text, with images and media hidden.',
       features: ['lecture-texte-seul', 'lecture-masquer-images', 'cognitif-reduire-distractions']
     },
     {
       key: 'motor',
       labelKey: 'profile_motor_label',
       hintKey: 'profile_motor_hint',
-      fallbackLabel: 'Navigation facilitée',
-      fallbackHint: 'Boutons plus visibles et curseur renforcé.',
+      fallbackLabel: 'Easier navigation',
+      fallbackHint: 'More visible buttons and a stronger cursor.',
       features: ['moteur-boutons', 'moteur-curseur']
     },
     {
       key: 'safety',
       labelKey: 'profile_safety_label',
       hintKey: 'profile_safety_hint',
-      fallbackLabel: 'Sécurité visuelle',
-      fallbackHint: 'Réduction des animations, vidéos automatiques et déclencheurs visuels potentiels.',
+      fallbackLabel: 'Visual safety',
+      fallbackHint: 'Reduced animations, automatic videos and potential visual triggers.',
       features: ['epilepsie-protection']
     }
   ];
@@ -11692,9 +12158,9 @@ ${interactiveSelectors} {
   function formatProfileFeatureCount(profile, activeCount){
     const total = profile && Array.isArray(profile.features) ? profile.features.length : 0;
     if(activeCount > 0){
-      return `${activeCount}/${total} actif${activeCount > 1 ? 's' : ''}`;
+      return `${activeCount}/${total} active`;
     }
-    return `${total} réglage${total > 1 ? 's' : ''}`;
+    return `${total} setting${total > 1 ? 's' : ''}`;
   }
 
   function syncProfilePresetInstances(){
@@ -11755,7 +12221,11 @@ ${interactiveSelectors} {
         setReadingGuideSetting('summaryEnabled', true);
         setReadingGuideSetting('syllableEnabled', true);
         setReadingGuideSetting('focusEnabled', false);
-        updateTtsSettings({ mode: 'selection', rate: 0.75 });
+        if(runtimeContext){
+          runtimeContext.ensureGroup('audio')
+            .then(service => service && service.updateSettings({ mode: 'selection', rate: 0.75 }))
+            .catch(() => {});
+        }
         break;
       case 'focus':
         applyReadingGuideModePreset('lightbox');
@@ -11779,7 +12249,7 @@ ${interactiveSelectors} {
 
     const labelEl = document.createElement('span');
     labelEl.className = 'label';
-    labelEl.textContent = feature.label || 'Profils';
+    labelEl.textContent = feature.label || 'Profiles';
     meta.appendChild(labelEl);
 
     if(feature.hint){
@@ -11813,14 +12283,14 @@ ${interactiveSelectors} {
     const last = document.createElement('p');
     last.className = 'a11y-profile__last';
 
-    const applyLabel = getFeatureSetting(feature, 'apply_label', 'Appliquer');
-    const activeProfileLabel = getFeatureSetting(feature, 'active_profile_label', 'Profil appliqué');
-    const partialProfileLabel = getFeatureSetting(feature, 'partial_profile_label', 'Profil partiellement actif');
-    const activeBadgeLabel = getFeatureSetting(feature, 'active_badge_label', 'Actif');
-    const partialBadgeLabel = getFeatureSetting(feature, 'partial_badge_label', 'Partiel');
-    const lastProfileLabel = getFeatureSetting(feature, 'last_profile_label', 'Dernier profil appliqué');
-    const clearLabel = getFeatureSetting(feature, 'clear_label', 'Désactiver ce profil');
-    const clearedStatus = getFeatureSetting(feature, 'cleared_status', 'Profil désactivé.');
+    const applyLabel = getFeatureSetting(feature, 'apply_label', 'Apply');
+    const activeProfileLabel = getFeatureSetting(feature, 'active_profile_label', 'Profile applied');
+    const partialProfileLabel = getFeatureSetting(feature, 'partial_profile_label', 'Partially active profile');
+    const activeBadgeLabel = getFeatureSetting(feature, 'active_badge_label', 'Active');
+    const partialBadgeLabel = getFeatureSetting(feature, 'partial_badge_label', 'Partial');
+    const lastProfileLabel = getFeatureSetting(feature, 'last_profile_label', 'Last profile applied');
+    const clearLabel = getFeatureSetting(feature, 'clear_label', 'Deactivate this profile');
+    const clearedStatus = getFeatureSetting(feature, 'cleared_status', 'Profile disabled.');
     let clearButton = null;
     const profileButtonEntries = [];
 
@@ -11894,7 +12364,7 @@ ${interactiveSelectors} {
 
       const count = document.createElement('span');
       count.className = 'a11y-profile-option__count';
-      count.textContent = `${profile.features.length} réglage${profile.features.length > 1 ? 's' : ''}`;
+      count.textContent = `${profile.features.length} setting${profile.features.length > 1 ? 's' : ''}`;
       profileButton.appendChild(count);
 
       const state = document.createElement('span');
@@ -11918,7 +12388,7 @@ ${interactiveSelectors} {
         currentProfilePresetKey = profile.key;
         persistLastProfileKey(profile.key);
         syncProfilePresetInstances();
-        const appliedStatus = getFeatureSetting(feature, 'applied_status', 'Profil appliqué.');
+        const appliedStatus = getFeatureSetting(feature, 'applied_status', 'Profile applied.');
         status.textContent = `${appliedStatus} ${label}`;
       });
 
@@ -11974,7 +12444,7 @@ ${interactiveSelectors} {
 
     const labelEl = document.createElement('span');
     labelEl.className = 'label';
-    labelEl.textContent = feature.label || 'Retour utilisateur';
+    labelEl.textContent = feature.label || 'User feedback entry';
     meta.appendChild(labelEl);
 
     if(feature.hint){
@@ -12001,15 +12471,15 @@ ${interactiveSelectors} {
 
     const legend = document.createElement('legend');
     legend.className = 'a11y-feedback__legend';
-    legend.textContent = getFeatureSetting(feature, 'rating_label', 'Le réglage vous aide-t-il ?');
+    legend.textContent = getFeatureSetting(feature, 'rating_label', 'Does this setting help you?');
     fieldset.appendChild(legend);
 
     const choices = document.createElement('div');
     choices.className = 'a11y-feedback__choices';
     const ratingOptions = [
-      ['yes', getFeatureSetting(feature, 'rating_yes', 'Oui')],
-      ['partial', getFeatureSetting(feature, 'rating_partial', 'Partiellement')],
-      ['no', getFeatureSetting(feature, 'rating_no', 'Non')]
+      ['yes', getFeatureSetting(feature, 'rating_yes', 'Yes')],
+      ['partial', getFeatureSetting(feature, 'rating_partial', 'Partially')],
+      ['no', getFeatureSetting(feature, 'rating_no', 'No')]
     ];
     const ratingInputs = [];
 
@@ -12037,7 +12507,7 @@ ${interactiveSelectors} {
 
     const commentLabel = document.createElement('label');
     commentLabel.setAttribute('for', commentId);
-    commentLabel.textContent = getFeatureSetting(feature, 'comment_label', 'Commentaire');
+    commentLabel.textContent = getFeatureSetting(feature, 'comment_label', 'Comment');
     commentGroup.appendChild(commentLabel);
 
     const comment = document.createElement('textarea');
@@ -12057,7 +12527,7 @@ ${interactiveSelectors} {
     consent.id = consentId;
     consent.value = '1';
     const consentText = document.createElement('span');
-    consentText.textContent = getFeatureSetting(feature, 'consent_label', 'J’accepte d’envoyer ce retour à l’équipe du site.');
+    consentText.textContent = getFeatureSetting(feature, 'consent_label', 'I agree to send this feedback to the site team.');
     consentLabel.appendChild(consent);
     consentLabel.appendChild(consentText);
     article.appendChild(consentLabel);
@@ -12068,7 +12538,7 @@ ${interactiveSelectors} {
     const honeypotLabel = document.createElement('label');
     const honeypotId = `a11y-feedback-website-${Math.random().toString(36).slice(2)}`;
     honeypotLabel.setAttribute('for', honeypotId);
-    honeypotLabel.textContent = 'Site web';
+    honeypotLabel.textContent = 'Website';
     const honeypot = document.createElement('input');
     honeypot.type = 'text';
     honeypot.id = honeypotId;
@@ -12081,7 +12551,7 @@ ${interactiveSelectors} {
 
     const note = document.createElement('p');
     note.className = 'a11y-feedback__note';
-    note.textContent = getFeatureSetting(feature, 'privacy_note', 'Le retour est transmis à l’équipe du site.');
+    note.textContent = getFeatureSetting(feature, 'privacy_note', 'Feedback is stored in WordPress with the page concerned and the active settings. This module does not record your IP address.');
     article.appendChild(note);
 
     const status = document.createElement('div');
@@ -12102,22 +12572,22 @@ ${interactiveSelectors} {
     const saveButton = document.createElement('button');
     saveButton.type = 'button';
     saveButton.className = 'a11y-btn primary';
-    saveButton.textContent = getFeatureSetting(feature, 'save_label', 'Enregistrer');
+    saveButton.textContent = getFeatureSetting(feature, 'save_label', 'Send');
     saveButton.addEventListener('click', async () => {
       const rating = getRating();
       if(!rating){
-        status.textContent = getFeatureSetting(feature, 'empty_status', 'Choisissez une réponse avant d’enregistrer.');
+        status.textContent = getFeatureSetting(feature, 'empty_status', 'Choose a response before sending.');
         return;
       }
       if(!consent.checked){
-        status.textContent = getFeatureSetting(feature, 'consent_status', 'Confirmez l’envoi du retour avant de continuer.');
+        status.textContent = getFeatureSetting(feature, 'consent_status', 'Confirm that you agree to send this feedback before continuing.');
         return;
       }
       const endpoint = getFeatureSetting(feature, 'submit_endpoint', '');
       const action = getFeatureSetting(feature, 'submit_action', 'a11y_widget_submit_feedback');
       const nonce = getFeatureSetting(feature, 'submit_nonce', '');
       if(!endpoint || !nonce || typeof fetch !== 'function'){
-        status.textContent = getFeatureSetting(feature, 'submit_error_status', 'Impossible d’envoyer le retour pour le moment.');
+        status.textContent = getFeatureSetting(feature, 'submit_error_status', catalogueText('feedback_submit_error', 'Unable to send your feedback at the moment.'));
         return;
       }
       const payload = new URLSearchParams();
@@ -12131,7 +12601,7 @@ ${interactiveSelectors} {
       payload.set('active_features', JSON.stringify(getFeedbackActiveFeatures()));
       payload.set('website', honeypot.value || '');
       saveButton.disabled = true;
-      status.textContent = getFeatureSetting(feature, 'sending_status', 'Envoi du retour…');
+      status.textContent = getFeatureSetting(feature, 'sending_status', catalogueText('feedback_sending', 'Sending feedback…'));
       try {
         const response = await fetch(endpoint, {
           method: 'POST',
@@ -12144,16 +12614,16 @@ ${interactiveSelectors} {
           ? json.data.message
           : '';
         if(!response.ok || !json || json.success !== true){
-          status.textContent = message || getFeatureSetting(feature, 'submit_error_status', 'Impossible d’envoyer le retour pour le moment.');
+          status.textContent = message || getFeatureSetting(feature, 'submit_error_status', catalogueText('feedback_submit_error', 'Unable to send your feedback at the moment.'));
           return;
         }
         ratingInputs.forEach(input => { input.checked = false; });
         comment.value = '';
         consent.checked = false;
         honeypot.value = '';
-        status.textContent = message || getFeatureSetting(feature, 'saved_status', 'Retour transmis.');
+        status.textContent = message || getFeatureSetting(feature, 'saved_status', 'Thank you, your feedback has been sent.');
       } catch(err){
-        status.textContent = getFeatureSetting(feature, 'submit_error_status', 'Impossible d’envoyer le retour pour le moment.');
+        status.textContent = getFeatureSetting(feature, 'submit_error_status', catalogueText('feedback_submit_error', 'Unable to send your feedback at the moment.'));
       } finally {
         saveButton.disabled = false;
       }
@@ -12163,13 +12633,13 @@ ${interactiveSelectors} {
     const clearButton = document.createElement('button');
     clearButton.type = 'button';
     clearButton.className = 'a11y-btn';
-    clearButton.textContent = getFeatureSetting(feature, 'clear_label', 'Effacer');
+    clearButton.textContent = getFeatureSetting(feature, 'clear_label', 'Clear');
     clearButton.addEventListener('click', () => {
       ratingInputs.forEach(input => { input.checked = false; });
       comment.value = '';
       consent.checked = false;
       honeypot.value = '';
-      status.textContent = getFeatureSetting(feature, 'cleared_status', 'Retour effacé.');
+      status.textContent = getFeatureSetting(feature, 'cleared_status', 'Feedback cleared.');
     });
     actions.appendChild(clearButton);
 
@@ -12215,7 +12685,7 @@ ${interactiveSelectors} {
 
     const labelEl = document.createElement('span');
     labelEl.className = 'label';
-    labelEl.textContent = feature.label || 'Déclaration d’accessibilité';
+    labelEl.textContent = feature.label || 'Accessibility statement';
     meta.appendChild(labelEl);
 
     if(feature.hint){
@@ -12245,15 +12715,15 @@ ${interactiveSelectors} {
     if(!isConfigured){
       const empty = document.createElement('p');
       empty.className = 'a11y-statement__empty';
-      empty.textContent = getFeatureSetting(feature, 'not_configured', 'La déclaration d’accessibilité n’est pas encore configurée pour ce site.');
+      empty.textContent = getFeatureSetting(feature, 'not_configured', 'The accessibility statement is not yet configured for this site.');
       article.appendChild(empty);
       return article;
     }
 
     if(statusText && (hasPublicStatus || auditDate)){
-      const statusParts = [`${getFeatureSetting(feature, 'status_label', 'Statut déclaré')} : ${statusText}`];
+      const statusParts = [`${getFeatureSetting(feature, 'status_label', 'Declared status')} : ${statusText}`];
       if(auditDate){
-        statusParts.push(`${getFeatureSetting(feature, 'date_label', 'Date de l’audit')} : ${auditDate}`);
+        statusParts.push(`${getFeatureSetting(feature, 'date_label', 'Audit date')} : ${auditDate}`);
       }
       const status = document.createElement('p');
       status.className = 'a11y-statement__status';
@@ -12270,7 +12740,7 @@ ${interactiveSelectors} {
       declarationLink.href = declarationUrl;
       declarationLink.target = '_blank';
       declarationLink.rel = 'noopener';
-      declarationLink.textContent = getFeatureSetting(feature, 'declaration_label', 'Ouvrir la déclaration');
+      declarationLink.textContent = getFeatureSetting(feature, 'declaration_label', 'Open statement');
       actions.appendChild(declarationLink);
     }
     if(actions.childNodes.length){
@@ -12299,7 +12769,7 @@ ${interactiveSelectors} {
 
     const labelEl = document.createElement('span');
     labelEl.className = 'label';
-    labelEl.textContent = feature.label || getFeatureSetting(feature, 'credits_label', 'Créatrices de l’application');
+    labelEl.textContent = feature.label || getFeatureSetting(feature, 'credits_label', 'Creators of the application');
     meta.appendChild(labelEl);
 
     if(feature.hint){
@@ -12330,7 +12800,7 @@ ${interactiveSelectors} {
     if(names.length){
       const list = document.createElement('ul');
       list.className = 'a11y-project-credits__list';
-      list.setAttribute('aria-label', getFeatureSetting(feature, 'credits_label', 'Créatrices de l’application'));
+      list.setAttribute('aria-label', getFeatureSetting(feature, 'credits_label', 'Creators of the application'));
 
       names.forEach(name => {
         const item = document.createElement('li');
@@ -12345,66 +12815,67 @@ ${interactiveSelectors} {
     return article;
   }
 
+  // BEGIN LAZY GROUP: structure-glossary
   const GLOSSARY_BUILTIN_TERMS = [
     {
       term: 'RGAA',
-      aliases: ['référentiel général amélioration accessibilité'],
-      definition: 'Référentiel français qui décrit comment vérifier l’accessibilité numérique d’un site ou service.'
+      aliases: ['general accessibility improvement framework'],
+      definition: 'French framework which describes how to check the digital accessibility of a site or service.'
     },
     {
       term: 'WCAG',
       aliases: ['web content accessibility guidelines'],
-      definition: 'Règles internationales du W3C qui servent de base à de nombreux référentiels, dont le RGAA.'
+      definition: 'W3C international rules which serve as the basis for numerous standards, including the RGAA.'
     },
     {
       term: 'ARIA',
-      aliases: ['wai aria', 'rôle aria'],
-      definition: 'Ensemble d’attributs qui complètent la sémantique HTML quand un composant personnalisé en a besoin. ARIA ne corrige pas un HTML mal structuré.'
+      aliases: ['wai aria', 'aria role'],
+      definition: 'Attributes that complement HTML semantics when a custom component needs them.'
     },
     {
-      term: 'Lecteur d’écran',
+      term: 'Screen reader',
       aliases: ['screen reader'],
-      definition: 'Technologie d’assistance qui restitue vocalement ou en braille la structure, les rôles, les états et le contenu d’une interface.'
+      definition: 'Assistive technology that renders structure, roles, states and content.'
     },
     {
       term: 'Focus',
-      aliases: ['focus clavier'],
-      definition: 'Emplacement actif du clavier dans la page. Il doit être visible et se déplacer dans un ordre cohérent.'
+      aliases: ['keyboard focus'],
+      definition: 'Active keyboard location on the page, visible and moved in a consistent order.'
     },
     {
-      term: 'Repère',
-      aliases: ['landmark', 'région'],
-      definition: 'Zone structurante de la page, par exemple navigation, contenu principal, recherche ou pied de page.'
+      term: 'Landmark',
+      aliases: ['landmark', 'region'],
+      definition: 'Main area of the page, for example navigation, main content or footer.'
     },
     {
-      term: 'Texte alternatif',
-      aliases: ['alt', 'alternative textuelle'],
-      definition: 'Texte qui remplace une image quand elle ne peut pas être vue ou chargée, notamment avec un lecteur d’écran.'
+      term: 'Alternative text',
+      aliases: ['alt', 'textual alternative'],
+      definition: 'Text that replaces an image when it cannot be viewed or loaded.'
     },
     {
-      term: 'Contraste',
-      aliases: ['ratio de contraste'],
-      definition: 'Différence de luminosité entre le texte et son arrière-plan. Un contraste suffisant améliore la lisibilité.'
+      term: 'Contrast',
+      aliases: ['contrast ratio'],
+      definition: 'Difference in brightness between text and its background.'
     },
     {
       term: 'TTS',
-      aliases: ['text to speech', 'synthèse vocale', 'lecture audio'],
-      definition: 'Lecture vocale de confort. Elle ne remplace pas un lecteur d’écran, car elle ne restitue pas toute la structure interactive.'
+      aliases: ['text to speech', 'speech synthesis', 'audio playback'],
+      definition: 'Comfort read-aloud that does not replace a screen reader.'
     },
     {
       term: 'Braille Unicode',
-      aliases: ['braille visuel'],
-      definition: 'Caractères braille affichés visuellement à l’écran. Cela ne signifie pas qu’une plage braille matérielle est pilotée.'
+      aliases: ['visual braille'],
+      definition: 'Braille characters displayed visually, without controlling a hardware braille display.'
     },
     {
-      term: 'localStorage',
-      aliases: ['stockage local'],
-      definition: 'Stockage local du navigateur. Il garde des préférences sur cet appareil et ce profil, sans envoi automatique au serveur.'
+      term: 'Local storage',
+      aliases: ['localStorage'],
+      definition: 'Browser storage retaining preferences on this device.'
     },
     {
-      term: 'Déclencheur visuel',
+      term: 'Visual trigger',
       aliases: ['flash', 'animation'],
-      definition: 'Effet visuel potentiellement gênant, par exemple clignotement, mouvement rapide, autoplay ou variation lumineuse.'
+      definition: 'Potentially distracting visual effect, such as flashing or rapid movement.'
     }
   ];
 
@@ -12440,24 +12911,24 @@ ${interactiveSelectors} {
   }
 
   function getLandmarkKind(element){
-    if(!element){ return 'Repère'; }
+    if(!element){ return 'Landmark'; }
     const role = (element.getAttribute('role') || '').toLowerCase();
     const tag = element.tagName ? element.tagName.toLowerCase() : '';
     const key = role || tag;
     const labels = {
-      main: 'Contenu principal',
+      main: 'Main content',
       navigation: 'Navigation',
       nav: 'Navigation',
-      banner: 'En-tête',
-      header: 'En-tête',
-      contentinfo: 'Pied de page',
-      footer: 'Pied de page',
-      complementary: 'Complément',
-      aside: 'Complément',
-      search: 'Recherche',
-      form: 'Formulaire'
+      banner: 'Header',
+      header: 'Header',
+      contentinfo: 'Footer',
+      footer: 'Footer',
+      complementary: 'Complementary',
+      aside: 'Complementary',
+      search: 'Search',
+      form: 'Form'
     };
-    return labels[key] || 'Repère';
+    return labels[key] || 'Landmark';
   }
 
   function getLandmarkName(element){
@@ -12474,7 +12945,7 @@ ${interactiveSelectors} {
   function getPageLandmarks(){
     const selector = 'main, [role="main"], nav, [role="navigation"], header, [role="banner"], footer, [role="contentinfo"], aside, [role="complementary"], [role="search"], form[role="search"]';
     const seen = new Set();
-    return Array.from(document.querySelectorAll(selector)).filter(element => {
+    return queryContentAll(selector).filter(element => {
       if(seen.has(element) || !isVisiblePageElement(element)){ return false; }
       seen.add(element);
       return true;
@@ -12486,18 +12957,37 @@ ${interactiveSelectors} {
   }
 
   function getPageHeadings(){
-    return Array.from(document.querySelectorAll('h1, h2, h3, h4, h5, h6')).filter(isVisiblePageElement).slice(0, 40).map(element => ({
+    return queryContentAll('h1, h2, h3, h4, h5, h6').filter(isVisiblePageElement).slice(0, 40).map(element => ({
       element,
       level: Number((element.tagName || 'H0').replace(/\D+/g, '')) || 0,
       text: getCompactText(element, 'Titre sans texte')
     }));
   }
 
+  const temporaryFocusTargets = new Map();
+
+  function restoreTemporaryFocusTarget(element){
+    const state = temporaryFocusTargets.get(element);
+    if(!state){ return; }
+    if(state.hadTabindex){ element.setAttribute('tabindex', state.tabindex); }
+    else { element.removeAttribute('tabindex'); }
+    if(state.hadMarker){ element.setAttribute('data-a11y-temp-focus-target', state.marker); }
+    else { element.removeAttribute('data-a11y-temp-focus-target'); }
+    temporaryFocusTargets.delete(element);
+  }
+
   function focusPageTarget(element){
     if(!element || !document.contains(element)){ return; }
     if(!element.hasAttribute('tabindex')){
+      temporaryFocusTargets.set(element, {
+        hadTabindex: false,
+        tabindex: '',
+        hadMarker: element.hasAttribute('data-a11y-temp-focus-target'),
+        marker: element.getAttribute('data-a11y-temp-focus-target')
+      });
       element.setAttribute('tabindex', '-1');
       element.setAttribute('data-a11y-temp-focus-target', 'true');
+      element.addEventListener('blur', () => restoreTemporaryFocusTarget(element), { once: true });
     }
     try { element.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
     catch(err){ element.scrollIntoView(); }
@@ -12567,7 +13057,7 @@ ${interactiveSelectors} {
 
     const labelEl = document.createElement('span');
     labelEl.className = 'label';
-    labelEl.textContent = feature.label || 'Structure de page';
+    labelEl.textContent = feature.label || catalogueText('structure_title', 'Page structure');
     meta.appendChild(labelEl);
 
     if(feature.hint){
@@ -12599,7 +13089,7 @@ ${interactiveSelectors} {
     const refresh = document.createElement('button');
     refresh.type = 'button';
     refresh.className = 'a11y-btn';
-    refresh.textContent = getFeatureSetting(feature, 'refresh_label', 'Actualiser');
+    refresh.textContent = getFeatureSetting(feature, 'refresh_label', catalogueText('structure_refresh', 'Refresh'));
     actions.appendChild(refresh);
     article.appendChild(actions);
 
@@ -12610,7 +13100,7 @@ ${interactiveSelectors} {
     landmarksSection.className = 'a11y-structure-section';
     const landmarksTitle = document.createElement('h4');
     landmarksTitle.className = 'a11y-structure-section__title';
-    landmarksTitle.textContent = getFeatureSetting(feature, 'landmarks_label', 'Repères');
+    landmarksTitle.textContent = getFeatureSetting(feature, 'landmarks_label', catalogueText('structure_landmarks', 'Landmarks'));
     const landmarksList = document.createElement('ul');
     landmarksList.className = 'a11y-structure-list';
     landmarksSection.appendChild(landmarksTitle);
@@ -12620,7 +13110,7 @@ ${interactiveSelectors} {
     headingsSection.className = 'a11y-structure-section';
     const headingsTitle = document.createElement('h4');
     headingsTitle.className = 'a11y-structure-section__title';
-    headingsTitle.textContent = getFeatureSetting(feature, 'headings_label', 'Titres');
+    headingsTitle.textContent = getFeatureSetting(feature, 'headings_label', catalogueText('structure_headings', 'Securities'));
     const headingsList = document.createElement('ul');
     headingsList.className = 'a11y-structure-list';
     headingsSection.appendChild(headingsTitle);
@@ -12633,28 +13123,45 @@ ${interactiveSelectors} {
     const update = () => {
       const landmarks = getPageLandmarks();
       const headings = getPageHeadings();
-      const headingWord = headings.length > 1 ? 'titres' : 'titre';
-      const landmarkWord = landmarks.length > 1 ? 'repères' : 'repère';
-      const summaryLabel = getFeatureSetting(feature, 'summary_label', 'Résumé de structure');
-      summary.textContent = `${summaryLabel} : ${headings.length} ${headingWord}, ${landmarks.length} ${landmarkWord}.`;
+      const headingWord = headings.length > 1
+        ? catalogueText('structure_heading_many', 'securities')
+        : catalogueText('structure_heading_one', 'title');
+      const landmarkWord = landmarks.length > 1
+        ? catalogueText('structure_landmark_many', 'landmarks')
+        : catalogueText('structure_landmark_one', 'page landmark');
+      const summaryLabel = getFeatureSetting(feature, 'summary_label', catalogueText('structure_summary_label', 'Structure summary'));
+      summary.textContent = catalogueText(
+        'structure_summary',
+        '{label}: {headings_count} {headings_word}, {landmarks_count} {landmarks_word}.',
+        {
+          label: summaryLabel,
+          headings_count: headings.length,
+          headings_word: headingWord,
+          landmarks_count: landmarks.length,
+          landmarks_word: landmarkWord
+        }
+      );
       renderStructureList(
         landmarksList,
         landmarks,
-        getFeatureSetting(feature, 'empty_landmarks', 'Aucun repère principal détecté dans la page.'),
+        getFeatureSetting(feature, 'empty_landmarks', catalogueText('structure_empty_landmarks', 'No main landmarks found on the page.')),
         item => ({
           title: item.name ? `${item.kind} : ${item.name}` : item.kind,
           detail: '',
-          goLabel: getFeatureSetting(feature, 'go_label', 'Aller')
+          goLabel: getFeatureSetting(feature, 'go_label', catalogueText('structure_go', 'Go'))
         })
       );
       renderStructureList(
         headingsList,
         headings,
-        getFeatureSetting(feature, 'empty_headings', 'Aucun titre détecté dans le contenu de la page.'),
+        getFeatureSetting(feature, 'empty_headings', catalogueText('structure_empty_headings', 'No headings found in the page content.')),
         item => ({
           title: item.text,
-          detail: `${getFeatureSetting(feature, 'heading_level_text', 'Niveau')} ${item.level}`,
-          goLabel: getFeatureSetting(feature, 'go_label', 'Aller')
+          detail: catalogueText('structure_level', '{label} {level}', {
+            label: getFeatureSetting(feature, 'heading_level_text', catalogueText('structure_level_label', 'Level')),
+            level: item.level
+          }),
+          goLabel: getFeatureSetting(feature, 'go_label', catalogueText('structure_go', 'Go'))
         })
       );
     };
@@ -12678,19 +13185,19 @@ ${interactiveSelectors} {
       terms.push({ term: cleanTerm, definition: cleanDefinition, source });
     };
 
-    Array.from(document.querySelectorAll('abbr[title]')).forEach(element => {
+    queryContentAll('abbr[title]').forEach(element => {
       if(isVisiblePageElement(element)){
         addTerm(getCompactText(element, ''), element.getAttribute('title') || '', 'page');
       }
     });
 
-    Array.from(document.querySelectorAll('dfn[title]')).forEach(element => {
+    queryContentAll('dfn[title]').forEach(element => {
       if(isVisiblePageElement(element)){
         addTerm(getCompactText(element, ''), element.getAttribute('title') || '', 'page');
       }
     });
 
-    Array.from(document.querySelectorAll('[data-glossary-term][data-definition], [data-term][data-definition]')).forEach(element => {
+    queryContentAll('[data-glossary-term][data-definition], [data-term][data-definition]').forEach(element => {
       if(isVisiblePageElement(element)){
         addTerm(element.getAttribute('data-glossary-term') || element.getAttribute('data-term') || getCompactText(element, ''), element.getAttribute('data-definition') || '', 'page');
       }
@@ -12742,7 +13249,7 @@ ${interactiveSelectors} {
 
     const labelEl = document.createElement('span');
     labelEl.className = 'label';
-    labelEl.textContent = feature.label || 'Dictionnaire / glossaire';
+    labelEl.textContent = feature.label || catalogueText('glossary_title', 'Dictionary/glossary');
     meta.appendChild(labelEl);
 
     if(feature.hint){
@@ -12766,7 +13273,7 @@ ${interactiveSelectors} {
     searchGroup.className = 'a11y-glossary-search';
     const searchLabel = document.createElement('label');
     searchLabel.setAttribute('for', searchId);
-    searchLabel.textContent = getFeatureSetting(feature, 'search_label', 'Terme à chercher');
+    searchLabel.textContent = getFeatureSetting(feature, 'search_label', catalogueText('glossary_search_label', 'Term to search'));
     const searchInputEl = document.createElement('input');
     searchInputEl.id = searchId;
     searchInputEl.type = 'search';
@@ -12781,11 +13288,11 @@ ${interactiveSelectors} {
     const selectionButton = document.createElement('button');
     selectionButton.type = 'button';
     selectionButton.className = 'a11y-btn';
-    selectionButton.textContent = getFeatureSetting(feature, 'selection_label', 'Utiliser la sélection');
+    selectionButton.textContent = getFeatureSetting(feature, 'selection_label', catalogueText('glossary_use_selection', 'Use selection'));
     const clearButton = document.createElement('button');
     clearButton.type = 'button';
     clearButton.className = 'a11y-btn';
-    clearButton.textContent = getFeatureSetting(feature, 'clear_label', 'Effacer');
+    clearButton.textContent = getFeatureSetting(feature, 'clear_label', catalogueText('glossary_clear', 'Clear'));
     actions.appendChild(selectionButton);
     actions.appendChild(clearButton);
     article.appendChild(actions);
@@ -12804,7 +13311,7 @@ ${interactiveSelectors} {
     builtinSection.className = 'a11y-glossary-group';
     const builtinTitle = document.createElement('h4');
     builtinTitle.className = 'a11y-glossary-group__title';
-    builtinTitle.textContent = getFeatureSetting(feature, 'builtin_label', 'Glossaire intégré');
+    builtinTitle.textContent = getFeatureSetting(feature, 'builtin_label', catalogueText('glossary_builtin', 'Built-in glossary'));
     const builtinList = document.createElement('ul');
     builtinList.className = 'a11y-glossary-list';
     builtinSection.appendChild(builtinTitle);
@@ -12814,7 +13321,7 @@ ${interactiveSelectors} {
     pageSection.className = 'a11y-glossary-group';
     const pageTitle = document.createElement('h4');
     pageTitle.className = 'a11y-glossary-group__title';
-    pageTitle.textContent = getFeatureSetting(feature, 'page_label', 'Termes trouvés dans la page');
+    pageTitle.textContent = getFeatureSetting(feature, 'page_label', catalogueText('glossary_page_terms', 'Terms found on the page'));
     const pageList = document.createElement('ul');
     pageList.className = 'a11y-glossary-list';
     pageSection.appendChild(pageTitle);
@@ -12830,17 +13337,17 @@ ${interactiveSelectors} {
       const pageTerms = getPageGlossaryTerms();
       const builtinMatches = GLOSSARY_BUILTIN_TERMS.filter(entry => glossaryTermMatches(entry, query));
       const pageMatches = pageTerms.filter(entry => glossaryTermMatches(entry, query));
-      const emptyText = getFeatureSetting(feature, 'empty_label', 'Aucun terme correspondant pour le moment.');
+      const emptyText = getFeatureSetting(feature, 'empty_label', catalogueText('glossary_empty', 'No matching terms yet.'));
       renderGlossaryGroup(builtinList, builtinMatches, emptyText);
       renderGlossaryGroup(pageList, pageMatches, emptyText);
-      status.textContent = getFeatureSetting(feature, 'results_status', 'Résultats du glossaire mis à jour.');
+      status.textContent = getFeatureSetting(feature, 'results_status', catalogueText('glossary_results_updated', 'Glossary results updated.'));
     };
 
     searchInputEl.addEventListener('input', update);
     selectionButton.addEventListener('click', () => {
       const selected = window.getSelection ? window.getSelection().toString().replace(/\s+/g, ' ').trim() : '';
       if(!selected){
-        status.textContent = getFeatureSetting(feature, 'no_selection_status', 'Sélectionnez un mot dans la page, puis réessayez.');
+        status.textContent = getFeatureSetting(feature, 'no_selection_status', catalogueText('glossary_no_selection', 'Select a word on the page, then try again.'));
         return;
       }
       searchInputEl.value = selected.length > 80 ? selected.slice(0, 80) : selected;
@@ -12858,6 +13365,32 @@ ${interactiveSelectors} {
     return article;
   }
 
+  // END LAZY GROUP: structure-glossary
+
+  function createVisionFeature(template, feature){
+    if(!runtimeContext){ return null; }
+    const instance = runtimeContext.createFeature(template, feature);
+    if(!instance){
+      runtimeContext.ensureGroup('vision').then(() => {
+        if(activeSectionId){ renderSection(activeSectionId); }
+        if(isSearchActive()){ renderSearchResults(searchInput ? searchInput.value : ''); }
+      }).catch(() => {});
+    }
+    return instance;
+  }
+
+  function createMovementFeature(template, feature){
+    if(!runtimeContext){ return null; }
+    const instance = runtimeContext.createFeature(template, feature);
+    if(!instance){
+      runtimeContext.ensureGroup('movement-engine').then(() => {
+        if(activeSectionId){ renderSection(activeSectionId); }
+        if(isSearchActive()){ renderSearchResults(searchInput ? searchInput.value : ''); }
+      }).catch(() => {});
+    }
+    return instance;
+  }
+
   function createCustomFeature(feature){
     const template = typeof feature.template === 'string' ? feature.template : '';
     let instance = null;
@@ -12869,28 +13402,54 @@ ${interactiveSelectors} {
       instance = createAccessibilityStatementCard(feature);
     } else if(template === 'project-credits'){
       instance = createProjectCreditsCard(feature);
-    } else if(template === 'page-structure'){
-      instance = createPageStructureCard(feature);
-    } else if(template === 'dictionary-glossary'){
-      instance = createGlossaryCard(feature);
+    } else if(template === 'page-structure' || template === 'dictionary-glossary'){
+      instance = runtimeContext ? runtimeContext.createFeature(template, feature) : null;
     } else if(template === 'dyslexie-highlighter'){
-      instance = createDyslexiaCard(feature);
+      if(runtimeContext){
+        instance = runtimeContext.createFeature(template, feature);
+        if(!instance){
+          runtimeContext.ensureGroup('reading').then(() => {
+            if(activeSectionId){ renderSection(activeSectionId); }
+          }).catch(() => {});
+        }
+      }
     } else if(template === 'migraine-relief'){
-      instance = createMigraineCard(feature);
+      instance = createVisionFeature(template, feature);
     } else if(template === 'epilepsy-protection'){
-      instance = createEpilepsyCard(feature);
+      instance = createMovementFeature(template, feature);
     } else if(template === 'brightness-settings'){
-      instance = createBrightnessCard(feature);
+      instance = createVisionFeature(template, feature);
     } else if(template === 'button-settings'){
-      instance = createButtonCard(feature);
+      instance = createMovementFeature(template, feature);
     } else if(template === 'cursor-settings'){
-      instance = createCursorCard(feature);
+      instance = createMovementFeature(template, feature);
     } else if(template === 'reading-guide'){
-      instance = createReadingGuideCard(feature);
-    } else if(template === TTS_TEMPLATE_NAME){
-      instance = createTtsCard(feature);
-    } else if(template === BRAILLE_TEMPLATE_NAME){
-      instance = createBrailleCard(feature);
+      if(runtimeContext){
+        instance = runtimeContext.createFeature(template, feature);
+        if(!instance){
+          runtimeContext.ensureGroup('reading').then(() => {
+            if(activeSectionId){ renderSection(activeSectionId); }
+          }).catch(() => {});
+        }
+      }
+    } else if(template === 'text-to-speech'){
+      if(runtimeContext){
+        instance = runtimeContext.createFeature(template, feature);
+        if(!instance){
+          runtimeContext.ensureGroup('audio').then(() => {
+            if(activeSectionId){ renderSection(activeSectionId); }
+          }).catch(() => {});
+        }
+      }
+    } else if(template === 'braille-translator'){
+      if(runtimeContext){
+        instance = runtimeContext.createFeature(template, feature);
+        if(!instance){
+          runtimeContext.ensureGroup('braille').then(() => {
+            if(activeSectionId){ renderSection(activeSectionId); }
+          }).catch(() => {});
+        }
+      }
     } else {
       instance = createFeaturePlaceholder(feature);
     }
@@ -13007,11 +13566,44 @@ ${interactiveSelectors} {
     searchList.appendChild(instance);
   }
 
+  function renderLightweightSearchResults(normalizedQuery){
+    const descriptors = runtimeContext.searchModel.search(normalizedQuery);
+    descriptors.forEach(descriptor => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'a11y-card a11y-search-result';
+      button.dataset.feature = descriptor.key;
+      button.dataset.group = descriptor.group;
+      const label = document.createElement('span');
+      label.className = 'label';
+      label.textContent = descriptor.label;
+      button.appendChild(label);
+      if(descriptor.sectionLabel){
+        const context = document.createElement('span');
+        context.className = 'context';
+        context.textContent = descriptor.sectionLabel;
+        button.appendChild(context);
+      }
+      button.addEventListener('click', () => {
+        runtimeContext.activateResult(descriptor).catch(() => {
+          // Group loading failures are reported by the runtime status channel.
+        });
+      });
+      searchList.appendChild(button);
+    });
+    return descriptors.length;
+  }
+
   function renderSearchResults(normalizedQuery){
     if(!searchList){ return; }
     searchList.innerHTML = '';
     if(searchEmpty){ searchEmpty.hidden = true; }
     if(!normalizedQuery){ return; }
+    if(runtimeContext && runtimeContext.searchModel){
+      const lightweightTotal = renderLightweightSearchResults(normalizedQuery);
+      if(lightweightTotal === 0 && searchEmpty){ searchEmpty.hidden = false; }
+      return;
+    }
     const searchNeedles = getSearchNeedles(normalizedQuery);
     let total = 0;
     sectionsData.forEach(section => {
@@ -13031,12 +13623,12 @@ ${interactiveSelectors} {
           });
           if(featureMatches){
             instance = (typeof feature.slug === 'string' && feature.slug === 'vision-daltonisme')
-              ? createColorblindCard(feature)
+              ? createVisionFeature('vision-colorblind', feature)
               : createFeatureGroup(feature);
           } else if(matchingChildren.length){
             const subset = Object.assign({}, feature, { children: matchingChildren });
             instance = (typeof feature.slug === 'string' && feature.slug === 'vision-daltonisme')
-              ? createColorblindCard(subset)
+              ? createVisionFeature('vision-colorblind', subset)
               : createFeatureGroup(subset);
           }
         } else if(featureMatches){
@@ -13093,9 +13685,7 @@ ${interactiveSelectors} {
     if(searchEmpty){ searchEmpty.hidden = true; }
     if(!keepInput && searchInput){ searchInput.value = ''; }
     pruneDetachedFeatureInputs();
-    pruneEpilepsyInstances();
     pruneDyslexiaInstances();
-    pruneCursorInstances();
     const sectionsToRefresh = Array.from(renderedSections);
     sectionsToRefresh.forEach(sectionId => renderSection(sectionId));
     searchQuery = '';
@@ -13153,7 +13743,7 @@ ${interactiveSelectors} {
 
       if(hasChildren){
         if(typeof feature.slug === 'string' && feature.slug === 'vision-daltonisme'){
-          instance = createColorblindCard(feature);
+          instance = createVisionFeature('vision-colorblind', feature);
         } else {
           instance = createFeatureGroup(feature);
         }
@@ -13190,21 +13780,9 @@ ${interactiveSelectors} {
   function syncFooterUtilityToggleState(){
     if(!footerUtilityToggle || !footerUtilitySectionId){ return; }
     const parts = getPanelParts(footerUtilitySectionId);
-    const isOpen = !!(parts && parts.panel && !parts.panel.hidden && activeSectionId === footerUtilitySectionId);
+    const isOpen = footerUtilityDialogIsOpen || !!(parts && parts.panel && !parts.panel.hidden && activeSectionId === footerUtilitySectionId);
     footerUtilityToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     footerUtilityToggle.classList.toggle('is-active', isOpen);
-  }
-
-  function focusFooterUtilityPanel(){
-    const parts = getPanelParts(footerUtilitySectionId);
-    if(!parts || !parts.panel){ return; }
-    const firstFocusable = getFocusableElements(parts.panel)[0] || parts.panel;
-    if(firstFocusable && typeof firstFocusable.focus === 'function'){
-      try { firstFocusable.focus({ preventScroll: true }); } catch(err){ firstFocusable.focus(); }
-    }
-    if(typeof parts.panel.scrollIntoView === 'function'){
-      parts.panel.scrollIntoView({ block: 'nearest' });
-    }
   }
 
   function focusSectionToggle(toggle){
@@ -13362,6 +13940,7 @@ ${interactiveSelectors} {
   function openShortcutsDialog(){
     if(!tutorialSection || !tutorialToggle || tutorialToggle.disabled || shortcutsDialogIsOpen){ return; }
     closeInfoDialog({ restoreFocus: false, immediate: true });
+    closeFooterUtilityDialog({ restoreFocus: false, immediate: true });
     if(shortcutsDialogHideTimer !== null){
       clearTimeout(shortcutsDialogHideTimer);
       shortcutsDialogHideTimer = null;
@@ -13586,7 +14165,7 @@ ${interactiveSelectors} {
 
   function formatInfoSearchResultCount(count){
     const template = count === 1 ? infoSearchResultSingular : infoSearchResultPlural;
-    return (template || '%d rubriques trouvées dans l’aide.').replace('%d', String(count));
+    return (template || catalogueText('info_search_result_many', '%d topics found in help.')).replace('%d', String(count));
   }
 
   function resetInfoSearch(options = {}){
@@ -13673,6 +14252,9 @@ ${interactiveSelectors} {
   let infoDialogDragState = null;
   let infoDialogMouseDragging = false;
   const infoDialogIsolationState = new Map();
+  let footerUtilityDialogIsOpen = false;
+  let footerUtilityDialogHideTimer = null;
+  let footerUtilityPanelRestore = null;
 
   function showInfoDialogBackdrop(){
     if(root){ root.classList.add('is-info-dialog-open'); }
@@ -13692,6 +14274,7 @@ ${interactiveSelectors} {
     if(!panel || !infoDialog){ return []; }
     return Array.from(panel.children).filter(element => (
       element !== infoDialog
+      && element !== footerUtilityDialog
       && element !== infoBackdrop
       && element.nodeType === 1
     ));
@@ -13829,6 +14412,7 @@ ${interactiveSelectors} {
 
   function openInfoDialog(){
     if(!infoDialog || infoDialogIsOpen){ return; }
+    closeFooterUtilityDialog({ restoreFocus: false, immediate: true });
     closeShortcutsDialog({ restoreFocus: false, immediate: true });
     if(infoDialogHideTimer !== null){
       clearTimeout(infoDialogHideTimer);
@@ -13916,6 +14500,92 @@ ${interactiveSelectors} {
       try { infoTrigger.focus({ preventScroll: true }); } catch(err){ infoTrigger.focus(); }
     }
     return true;
+  }
+
+  function openFooterUtilityDialog(){
+    if(!footerUtilityDialog || !footerUtilityDialogContent || footerUtilityDialogIsOpen || !footerUtilitySectionId){ return; }
+    const parts = getPanelParts(footerUtilitySectionId);
+    if(!parts || !parts.panel){ return; }
+    closeInfoDialog({ restoreFocus: false, immediate: true });
+    closeShortcutsDialog({ restoreFocus: false, immediate: true });
+    if(footerUtilityDialogHideTimer !== null){
+      clearTimeout(footerUtilityDialogHideTimer);
+      footerUtilityDialogHideTimer = null;
+    }
+    if(!parts.grid || !parts.grid.children.length){
+      renderSection(footerUtilitySectionId);
+    }
+    footerUtilityPanelRestore = {
+      panel: parts.panel,
+      parent: parts.panel.parentNode,
+      nextSibling: parts.panel.nextSibling,
+      hidden: parts.panel.hidden,
+      ariaHidden: parts.panel.getAttribute('aria-hidden'),
+    };
+    footerUtilityDialogContent.appendChild(parts.panel);
+    parts.panel.hidden = false;
+    parts.panel.setAttribute('aria-hidden', 'false');
+    footerUtilityDialog.hidden = false;
+    footerUtilityDialog.setAttribute('aria-hidden', 'false');
+    footerUtilityDialogIsOpen = true;
+    showInfoDialogBackdrop();
+    applyInfoDialogIsolation();
+    syncFooterUtilityToggleState();
+    requestAnimationFrame(() => {
+      if(footerUtilityDialog){ footerUtilityDialog.classList.add('is-open'); }
+    });
+    focusElementSafely(footerUtilityDialog);
+  }
+
+  function closeFooterUtilityDialog(options = {}){
+    const { restoreFocus = true, immediate = false } = options;
+    if(!footerUtilityDialog || !footerUtilityDialogIsOpen){ return false; }
+    if(footerUtilityDialogHideTimer !== null){
+      clearTimeout(footerUtilityDialogHideTimer);
+      footerUtilityDialogHideTimer = null;
+    }
+    footerUtilityDialogIsOpen = false;
+    footerUtilityDialog.setAttribute('aria-hidden', 'true');
+    footerUtilityDialog.classList.remove('is-open');
+    if(footerUtilityPanelRestore){
+      const { panel: utilityPanel, parent, nextSibling, hidden, ariaHidden } = footerUtilityPanelRestore;
+      if(parent){ parent.insertBefore(utilityPanel, nextSibling && nextSibling.parentNode === parent ? nextSibling : null); }
+      utilityPanel.hidden = hidden;
+      if(ariaHidden === null){ utilityPanel.removeAttribute('aria-hidden'); }
+      else { utilityPanel.setAttribute('aria-hidden', ariaHidden); }
+      footerUtilityPanelRestore = null;
+    }
+    restoreInfoDialogIsolation();
+    syncFooterUtilityToggleState();
+    if(immediate){
+      footerUtilityDialog.hidden = true;
+    } else {
+      footerUtilityDialogHideTimer = window.setTimeout(() => {
+        if(footerUtilityDialog){ footerUtilityDialog.hidden = true; }
+        footerUtilityDialogHideTimer = null;
+      }, 220);
+    }
+    if(restoreFocus && footerUtilityToggle){ focusElementSafely(footerUtilityToggle); }
+    return true;
+  }
+
+  function trapFooterUtilityDialogFocus(event){
+    if(event.key !== 'Tab' || !footerUtilityDialog || !footerUtilityDialogIsOpen || footerUtilityDialog.hidden){ return; }
+    const focusables = getFocusableElements(footerUtilityDialog);
+    if(!focusables.length){
+      event.preventDefault();
+      focusElementSafely(footerUtilityDialog);
+      return;
+    }
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if(event.shiftKey && document.activeElement === first){
+      event.preventDefault();
+      focusElementSafely(last);
+    } else if(!event.shiftKey && document.activeElement === last){
+      event.preventDefault();
+      focusElementSafely(first);
+    }
   }
 
   function trapInfoDialogFocus(event){
@@ -14202,6 +14872,7 @@ ${interactiveSelectors} {
     disableSearchMode();
     closeShortcutsDialog({ restoreFocus: false, immediate: true });
     closeInfoDialog({ restoreFocus: false, immediate: true });
+    closeFooterUtilityDialog({ restoreFocus: false, immediate: true });
     disableModalFocusGuard();
     if(isModalBackground && overlay){ overlay.setAttribute('aria-hidden','true'); }
     if(panel){
@@ -14222,6 +14893,8 @@ ${interactiveSelectors} {
       if(didCloseShortcuts){ e.preventDefault(); return; }
       const didCloseInfo = closeInfoDialog({ restoreFocus: true });
       if(didCloseInfo){ e.preventDefault(); return; }
+      const didCloseUtility = closeFooterUtilityDialog({ restoreFocus: true });
+      if(didCloseUtility){ e.preventDefault(); return; }
       e.preventDefault();
       closePanel();
       return;
@@ -14229,6 +14902,7 @@ ${interactiveSelectors} {
     if(!isModalBackground){ return; }
     if(e.key !== 'Tab') return;
     if(infoDialogIsOpen && infoDialog && infoDialog.contains(e.target)){ return; }
+    if(footerUtilityDialogIsOpen && footerUtilityDialog && footerUtilityDialog.contains(e.target)){ return; }
     if(shortcutsDialogIsOpen && tutorialSection && tutorialSection.contains(e.target)){ return; }
     if(!panel){ return; }
     const focusables = getFocusableElements(panel);
@@ -14252,10 +14926,18 @@ ${interactiveSelectors} {
   }
 
   function persist(){
+    if(runtimeContext){
+      runtimeContext.persist();
+      return;
+    }
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(featureState)); } catch(err){ /* ignore */ }
   }
 
   function applyStoredState(){
+    if(runtimeContext){
+      runtimeContext.applyStoredState((key, on) => toggleFeature(key, on, { silent: true }));
+      return;
+    }
     for(const key in featureState){
       if(Object.prototype.hasOwnProperty.call(featureState, key)){
         toggleFeature(key, !!featureState[key], { silent: true });
@@ -14266,29 +14948,43 @@ ${interactiveSelectors} {
   // ---------- Core toggle ----------
   function toggleFeature(key, on, opts={}){
     const previous = !!featureState[key];
-    const attr = 'a11y' + dashToCamel(key);
-    if(on) document.documentElement.dataset[attr] = 'on';
-    else delete document.documentElement.dataset[attr];
-
-    const ev = new CustomEvent('a11y:toggle', { detail: { key, on } });
-    window.dispatchEvent(ev);
-
-    const set = listeners.get(key);
-    if(set) for(const fn of set) try { fn(on, key); } catch(e){}
-
-    if(on){
-      featureState[key] = true;
+    if(runtimeContext){
+      runtimeContext.commit(key, on);
     } else {
-      delete featureState[key];
+      const attr = 'a11y' + dashToCamel(key);
+      if(on) document.documentElement.dataset[attr] = 'on';
+      else delete document.documentElement.dataset[attr];
+
+      const ev = new CustomEvent('a11y:toggle', { detail: { key, on } });
+      window.dispatchEvent(ev);
+
+      const set = directListeners.get(key);
+      if(set) for(const fn of set) try { fn(on, key); } catch {
+        // One integration listener must not prevent the remaining listeners from running.
+      }
+
+      if(on){
+        featureState[key] = true;
+      } else {
+        delete featureState[key];
+      }
     }
 
     if(opts.syncInput !== false){
       syncRenderedFeatureControls(key, on);
     }
 
+    if(opts.autoOpenCompact && on && previous !== true){
+      openMobileCompactDisclosureForFeature(key);
+    }
+
     if(!opts.silent && opts.recordUndo !== false && !isApplyingUndo && previous !== !!on){
       lastUndoAction = { key, previous, next: !!on };
       syncUndoButton();
+    }
+
+    if(!opts.silent && opts.recordHistory !== false && previous !== !!on){
+      recordActiveHistory(key, !!on);
     }
 
     updateActiveSummary();
@@ -14298,53 +14994,56 @@ ${interactiveSelectors} {
 
   function resetWidgetPreferences(){
     const keys = new Set([...featureInputs.keys(), ...featureToggleButtons.keys(), ...Object.keys(featureState)]);
-    keys.forEach(key => toggleFeature(key, false, { recordUndo: false }));
+    keys.forEach(key => toggleFeature(key, false, { recordUndo: false, recordHistory: false }));
     lastUndoAction = null;
     featureInputs.forEach(input => {
       input.checked = false;
       syncFeatureControlCardState(input);
     });
     featureToggleButtons.forEach(button => updateFeatureToggleButton(button, false));
-    featureState = {};
+    if(runtimeContext){
+      runtimeContext.reset({ persist: false });
+    } else {
+      Object.keys(featureState).forEach(key => { delete featureState[key]; });
+    }
     document.documentElement.style.removeProperty('--a11y-launcher-x');
     document.documentElement.style.removeProperty('--a11y-launcher-y');
     launcherLastPos = null;
     hasCustomLauncherPosition = false;
     resetInfoDialogPosition({ persist: false });
     closeInfoDialog({ restoreFocus: false, immediate: true });
+    closeFooterUtilityDialog({ restoreFocus: false, immediate: true });
     setPanelView('options');
     applyPanelSide('right');
-    resetEpilepsySettings({ persist: false });
-    resetColorblindSettings({ persist: false });
-    resetBrailleSettings({ persist: false });
-    resetTtsSettings({ persist: false });
-    resetMigraineSettings({ persist: false });
-    resetBrightnessSettings({ persist: false });
-    resetDyslexiaSettings({ persist: false });
-    resetButtonSettings({ persist: false });
-    resetCursorSettings();
-    resetReadingGuideSettings({ persist: false });
-    setCursorActive(false);
+    if(runtimeContext){ runtimeContext.cleanupGroup('movement-engine'); }
+    if(runtimeContext){ runtimeContext.cleanupGroup('vision'); }
+    if(runtimeContext){ runtimeContext.cleanupGroup('braille'); }
+    if(runtimeContext){
+      runtimeContext.cleanupGroup('audio');
+    }
+    if(runtimeContext){ runtimeContext.cleanupGroup('reading'); }
     favoriteKeys = [];
+    activeHistoryItems = [];
     renderFavorites();
     [
       STORAGE_KEY,
       FAVORITES_KEY,
+      ACTIVE_HISTORY_KEY,
       LAUNCHER_POS_KEY,
       PANEL_SIDE_KEY,
       PROFILE_PRESET_KEY,
-      BUTTONS_SETTINGS_KEY,
-      CURSOR_SETTINGS_KEY,
-      BRIGHTNESS_SETTINGS_KEY,
-      READING_GUIDE_SETTINGS_KEY,
-      READING_GUIDE_SUMMARY_POS_KEY,
-      COLORBLIND_SETTINGS_STORAGE_KEY,
+      'a11y-widget-buttons-settings:v1',
+      'a11y-widget-cursor-settings:v1',
+      'a11y-widget-brightness-settings:v1',
+      'a11y-widget-reading-guide-settings:v1',
+      'a11y-widget-reading-guide-summary-pos:v1',
+      'a11y-widget-colorblind-settings:v1',
       INFO_DIALOG_POS_KEY,
-      EPILEPSY_SETTINGS_KEY,
-      BRAILLE_SETTINGS_KEY,
-      TTS_STORAGE_KEY,
-      MIGRAINE_SETTINGS_KEY,
-      DYSLEXIA_SETTINGS_KEY,
+      'a11y-widget-epilepsy-settings:v1',
+      'a11y-widget-braille-settings:v1',
+      'a11y-widget-tts-settings:v1',
+      'a11y-widget-migraine-settings:v1',
+      'a11y-widget-dyslexie-settings:v1',
     ].forEach(storageKey => {
       try { localStorage.removeItem(storageKey); } catch(err){ /* ignore */ }
     });
@@ -14354,26 +15053,33 @@ ${interactiveSelectors} {
   }
 
   // ---------- Wiring ----------
-  Object.keys(COLORBLIND_FILTER_PRESETS).forEach(slug => {
-    A11yAPI.registerFeature(slug, on => {
-      if(on){ ensureVisualFilterStyleElement(); }
-      setColorblindFilterState(slug, on);
+  if(runtimeContext && runtimeContext.searchModel){
+    const activateSearchResult = result => {
+      disableSearchMode();
+      return result;
+    };
+    runtimeContext.registerSectionActivator(sectionId => {
+      const toggle = sectionToggles.find(item => item.dataset.sectionId === sectionId);
+      if(!toggle){ return false; }
+      setActiveSection(toggle);
+      return true;
     });
-  });
-
-  A11yAPI.registerFeature(EPILEPSY_SLUG, on => {
-    setEpilepsyActive(on);
-  });
-
-  A11yAPI.registerFeature(MIGRAINE_SLUG, on => {
-    if(on){ ensureVisualFilterStyleElement(); }
-    setMigraineActive(on);
-  });
-
-  A11yAPI.registerFeature(BRIGHTNESS_SLUG, on => {
-    if(on){ ensureVisualFilterStyleElement(); }
-    setBrightnessActive(on);
-  });
+    const groups = new Set(runtimeContext.searchModel.all().map(result => result.group));
+    groups.forEach(group => {
+      runtimeContext.registerGroupInitializer(group, () => ({ activateResult: activateSearchResult }));
+    });
+    runtimeContext.setShellCallbacks({
+      closeSubdialogs(){
+        closeShortcutsDialog({ restoreFocus: false, immediate: true });
+        closeInfoDialog({ restoreFocus: false, immediate: true });
+        closeFooterUtilityDialog({ restoreFocus: false, immediate: true });
+      },
+      syncUi(){
+        syncAllRenderedCardStates();
+        updateActiveSummary();
+      }
+    });
+  }
 
   A11yAPI.registerFeature(READING_GUIDE_SLUG, on => {
     setReadingGuideActive(on);
@@ -14381,28 +15087,6 @@ ${interactiveSelectors} {
 
   A11yAPI.registerFeature(DYSLEXIA_SLUG, on => {
     setDyslexiaActive(on);
-  });
-
-  A11yAPI.registerFeature(BUTTONS_SLUG, on => {
-    if(on){ ensureButtonStyleElement(); }
-    setButtonActive(on);
-  });
-
-  A11yAPI.registerFeature(TTS_SLUG, on => {
-    setTtsActive(on);
-  });
-
-  A11yAPI.registerFeature(BRAILLE_SLUGS.contracted, on => {
-    setBrailleActive(BRAILLE_SLUGS.contracted, on);
-  });
-
-  A11yAPI.registerFeature(BRAILLE_SLUGS.uncontracted, on => {
-    setBrailleActive(BRAILLE_SLUGS.uncontracted, on);
-  });
-
-  A11yAPI.registerFeature(CURSOR_SLUG, on => {
-    if(on){ ensureCursorStyleElement(); }
-    setCursorActive(on);
   });
 
   applyPanelSide(loadPanelSide());
@@ -14413,12 +15097,12 @@ ${interactiveSelectors} {
   syncAllRenderedCardStates();
   updateActiveSummary();
 
-  if(searchForm){
+  if(searchForm && !(runtimeContext && runtimeContext.hasUiOwnership())){
     searchForm.addEventListener('submit', event => {
       event.preventDefault();
     });
   }
-  if(searchInput){
+  if(searchInput && !(runtimeContext && runtimeContext.hasUiOwnership())){
     const handleSearchInput = () => {
       const rawValue = searchInput.value || '';
       const normalized = normalizeSearchQuery(rawValue);
@@ -14451,7 +15135,7 @@ ${interactiveSelectors} {
     });
   }
 
-  if(structureToggle && structureView){
+  if(structureToggle && structureView && !(runtimeContext && runtimeContext.hasUiOwnership())){
     structureToggle.addEventListener('click', () => {
       closeShortcutsDialog({ restoreFocus: false, immediate: true });
       closeInfoDialog({ restoreFocus: false, immediate: true });
@@ -14459,7 +15143,7 @@ ${interactiveSelectors} {
     });
   }
 
-  if(structureCloseBtn){
+  if(structureCloseBtn && !(runtimeContext && runtimeContext.hasUiOwnership())){
     structureCloseBtn.addEventListener('click', () => {
       closeStructureView({ restoreFocus: true });
     });
@@ -14513,7 +15197,9 @@ ${interactiveSelectors} {
   }
   if(infoBackdrop){
     infoBackdrop.addEventListener('click', () => {
-      closeInfoDialog({ restoreFocus: true });
+      if(!closeInfoDialog({ restoreFocus: true })){
+        closeFooterUtilityDialog({ restoreFocus: true });
+      }
     });
   }
   if(infoDialog){
@@ -14526,6 +15212,22 @@ ${interactiveSelectors} {
         }
       } else {
         trapInfoDialogFocus(event);
+      }
+    });
+  }
+  if(footerUtilityCloseBtn){
+    footerUtilityCloseBtn.addEventListener('click', () => { closeFooterUtilityDialog(); });
+  }
+  if(footerUtilityDialog){
+    footerUtilityDialog.addEventListener('keydown', event => {
+      if(event.key === 'Escape'){
+        const closed = closeFooterUtilityDialog({ restoreFocus: true });
+        if(closed){
+          event.preventDefault();
+          event.stopPropagation();
+        }
+      } else {
+        trapFooterUtilityDialogFocus(event);
       }
     });
   }
@@ -14549,7 +15251,7 @@ ${interactiveSelectors} {
     }
   });
 
-  if(btn){
+  if(btn && !(runtimeContext && runtimeContext.hasUiOwnership())){
     btn.addEventListener('click', (e)=>{
       if(skipNextClick){
         e.preventDefault();
@@ -14573,11 +15275,11 @@ ${interactiveSelectors} {
       window.addEventListener('touchcancel', onTouchEnd);
     }
   }
-  if(overlay){
+  if(overlay && !(runtimeContext && runtimeContext.hasUiOwnership())){
     overlay.addEventListener('click', (e)=>{ if(e.target === overlay) closePanel(); });
   }
-  if(closeBtn){ closeBtn.addEventListener('click', closePanel); }
-  if(closeBtn2){ closeBtn2.addEventListener('click', closePanel); }
+  if(closeBtn && !(runtimeContext && runtimeContext.hasUiOwnership())){ closeBtn.addEventListener('click', closePanel); }
+  if(closeBtn2 && !(runtimeContext && runtimeContext.hasUiOwnership())){ closeBtn2.addEventListener('click', closePanel); }
   if(sideToggleBtn){
     sideToggleBtn.addEventListener('click', () => {
       const next = panelSide === 'left' ? 'right' : 'left';
@@ -14588,10 +15290,11 @@ ${interactiveSelectors} {
   if(footerUtilityToggle && footerUtilitySectionId){
     footerUtilityToggle.addEventListener('click', () => {
       disableSearchMode();
-      const toggle = sectionToggles.find(item => (item.dataset.sectionId || '') === footerUtilitySectionId);
-      if(!toggle){ return; }
-      setActiveSection(toggle);
-      focusFooterUtilityPanel();
+      if(footerUtilityDialogIsOpen){
+        closeFooterUtilityDialog();
+      } else {
+        openFooterUtilityDialog();
+      }
     });
   }
   if(resetBtn){

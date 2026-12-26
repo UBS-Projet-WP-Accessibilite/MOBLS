@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "campaign_id": "C2026-001",
+  "protocol_version": "M11-2026-07-29",
+  "candidate_version": "1.9.1",
+  "synthetic_only": true,
+  "status": "synthetic-exercise",
+  "scopes": [
+    {
+      "cohort": "reading-dyslexia",
+      "feature": "reading-layout",
+      "task_ids": ["read-instructions"],
+      "prototype_authorized": true
+    },
+    {
+      "cohort": "low-vision",
+      "feature": "reader-view",
+      "task_ids": ["find-form-help"],
+      "prototype_authorized": true
+    },
+    {
+      "cohort": "motion-sensitivity",
+      "feature": "motion-reduction",
+      "task_ids": ["navigate-safe-motion"],
+      "prototype_authorized": true
+    },
+    {
+      "cohort": "motor",
+      "feature": "control-sizing",
+      "task_ids": ["activate-controls"],
+      "prototype_authorized": true
+    }
+  ],
+  "gates": {
+    "technical_review": true,
+    "privacy_legal_review": true,
+    "safety_review": true,
+    "accessible_consent_materials": true,
+    "analysis_plan_frozen": true
+  },
+  "retention": {
+    "analytical_delete_after": "2026-08-31",
+    "contact_mapping_separate": true
+  },
+  "human_roles": {
+    "facilitator_assigned": true,
+    "decision_owner_assigned": true,
+    "incident_owner_assigned": true,
+    "data_owner_assigned": true
+  }
+}

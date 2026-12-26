@@ -1,0 +1,22 @@
+# Dépendances et sorties générées
+node_modules/
+vendor/
+build/
+dist/
+artifacts/
+.cache/
+.phpunit.result.cache
+.phpunit.cache/
+
+# Journaux
+*.log
+playground.pid
+
+# La vérification se fait en local : aucun workflow GitHub Actions
+.github/workflows/
+
+# Systèmes et éditeurs
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

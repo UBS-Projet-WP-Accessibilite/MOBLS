@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "plugin_version": "1.9.1",
+  "artifact": {
+    "filename": "a11y-widget-1.9.1.zip",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "cases": {
+    "zoom_200": {
+      "status": "PASS",
+      "environment": "Windows 11 24H2; Firefox 140; browser zoom 200%",
+      "tester": "Full name",
+      "tested_at": "2026-07-11T08:30:00.000Z",
+      "evidence": [
+        "evidence/G4-Z200-firefox.png"
+      ]
+    },
+    "zoom_400": {
+      "status": "PASS",
+      "environment": "Windows 11 24H2; Firefox 140; browser zoom 400%",
+      "tester": "Full name",
+      "tested_at": "2026-07-11T08:45:00.000Z",
+      "evidence": [
+        "evidence/G4-Z400-firefox.png"
+      ]
+    },
+    "nvda_firefox": {
+      "status": "PASS",
+      "environment": "Windows 11 24H2; NVDA 2026.1; Firefox 140",
+      "tester": "Full name",
+      "tested_at": "2026-07-11T09:15:00.000Z",
+      "evidence": [
+        "evidence/G4-NVDA-session.mp4"
+      ]
+    },
+    "voiceover_safari": {
+      "status": "PASS",
+      "environment": "macOS 16; VoiceOver; Safari 20",
+      "tester": "Full name",
+      "tested_at": "2026-07-11T10:00:00.000Z",
+      "evidence": [
+        "evidence/G4-VO-session.mp4"
+      ]
+    },
+    "forced_colors_firefox": {
+      "status": "PASS",
+      "environment": "Windows 11 24H2; Firefox 140; native Contrast Theme enabled",
+      "tester": "Full name",
+      "tested_at": "2026-07-11T10:30:00.000Z",
+      "evidence": [
+        "evidence/G4-FC-firefox.png"
+      ]
+    }
+  },
+  "decision": {
+    "status": "GO",
+    "signature": "Release approver full name",
+    "reference": "G4-1.9.1-YYYYMMDD"
+  }
+}

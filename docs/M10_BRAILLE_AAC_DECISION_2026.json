@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "decisionDate": "2026-07-29",
+  "scope": "M10 feasibility only; no public runtime integration",
+  "runtimeMutationAllowed": false,
+  "braille": {
+    "productDecision": "external-tool",
+    "currentHandwrittenMapping": "reject-as-authoritative-translation",
+    "currentPublicLabelBoundary": "visual-demo-only",
+    "candidateEngine": "Liblouis 3.38.0",
+    "candidateTables": [
+      "fr-bfu-comp6.utb",
+      "fr-bfu-g2.ctb"
+    ],
+    "prototypeDecision": "defer-until-wrapper-license-budget-and-human-gates",
+    "requiredHumanRoles": [
+      "qualified French braille transcriber",
+      "blind braille reader using a refreshable display"
+    ]
+  },
+  "aac": {
+    "productDecision": "defer",
+    "authoringDirection": "author-supplied WAI-Adapt concept metadata only",
+    "automaticTextToSymbolMapping": "reject",
+    "publicRenderingPrototype": "not-authorized",
+    "requiredHumanRoles": [
+      "AAC user",
+      "AAC practitioner"
+    ]
+  },
+  "promotionGate": "M11 human evidence and an explicit product decision"
+}

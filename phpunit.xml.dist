@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/10.5/phpunit.xsd"
+         cacheDirectory=".cache/phpunit"
+         colors="true"
+         failOnRisky="true"
+         failOnWarning="true">
+    <testsuites>
+        <testsuite name="A11y Widget PHP tests">
+            <file>tests/OnboardingLifecycleTest.php</file>
+            <file>tests/ProductionTest.php</file>
+            <file>tests/PublicLocaleTest.php</file>
+            <file>tests/ScopeAssistantTest.php</file>
+            <file>tests/ScopeRulesTest.php</file>
+            <file>tests/FeedbackAdminTest.php</file>
+            <file>tests/AdminImportClaimTest.php</file>
+        </testsuite>
+    </testsuites>
+</phpunit>

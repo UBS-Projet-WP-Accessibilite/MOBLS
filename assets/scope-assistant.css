@@ -1,0 +1,111 @@
+.a11y-scope-assistant__picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.a11y-scope-assistant__picker label {
+  width: 100%;
+  font-weight: 600;
+}
+
+.a11y-scope-assistant__picker input[type="search"] {
+  width: min(420px, 100%);
+  min-height: 44px;
+}
+
+.a11y-scope-assistant__picker select {
+  min-width: min(420px, 100%);
+  min-height: 44px;
+}
+
+.a11y-scope-assistant__pagination {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.a11y-scope-assistant__pagination .button,
+.a11y-scope-assistant__picker > .button,
+.a11y-scope-assistant__controls .button {
+  min-height: 44px;
+}
+
+.a11y-scope-assistant__picker-status {
+  width: 100%;
+  min-height: 1.5em;
+  margin: 0;
+}
+
+.a11y-scope-assistant__workspace {
+  display: grid;
+  grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
+  gap: 16px;
+  max-width: 1180px;
+}
+
+.a11y-scope-assistant__controls,
+.a11y-scope-assistant__preview {
+  box-sizing: border-box;
+  padding: 16px;
+  border: 1px solid #dcdcde;
+  border-radius: 4px;
+  background: #fff;
+}
+
+.a11y-scope-assistant__controls > * + * {
+  margin-top: 12px;
+}
+
+.a11y-scope-assistant__mode {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.a11y-scope-assistant__rules {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.a11y-scope-assistant__rules li {
+  display: grid;
+  gap: 6px;
+  padding: 10px;
+  border: 1px solid #dcdcde;
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+}
+
+.a11y-scope-assistant__preview iframe {
+  width: 100%;
+  min-height: 680px;
+  border: 1px solid #8c8f94;
+  background: #fff;
+}
+
+.a11y-scope-preview-highlight {
+  position: absolute;
+  z-index: 2147483000;
+  display: none;
+  box-sizing: border-box;
+  border: 3px solid #3858e9;
+  background: rgb(56 88 233 / 12%);
+  pointer-events: none;
+}
+
+@media (max-width: 900px) {
+  .a11y-scope-assistant__workspace {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (forced-colors: active) {
+  .a11y-scope-preview-highlight {
+    border-color: Highlight;
+    background: transparent;
+  }
+}
