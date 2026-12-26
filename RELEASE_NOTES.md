@@ -29,6 +29,7 @@ Version contrôlée sur de vrais WordPress jetables (6.6 et 7.2). La recette hum
 
 ### Outils
 
+- **Licence.** Le dépôt passe de MIT à GPL 2.0 ou ultérieure, comme l'extension. Le ZIP contient maintenant le texte de la licence.
 - Les contrôles tournent uniquement en local. Le dépôt ne contient aucun workflow GitHub Actions.
 - Le test WordPress réel installe maintenant le vrai pack de langue français.
 

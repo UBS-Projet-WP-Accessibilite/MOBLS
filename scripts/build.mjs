@@ -10,8 +10,7 @@ export const buildDirectory = path.join(root, 'build');
 export const releaseDirectory = path.join(buildDirectory, pluginSlug);
 
 const requiredFiles = ['a11y-widget.php', 'readme.txt', 'THIRD_PARTY_LICENSES.txt'];
-// The repository LICENSE file does not match the GPL header of the plugin: do not ship it.
-const optionalFiles = ['uninstall.php'];
+const optionalFiles = ['LICENSE', 'uninstall.php'];
 const requiredDirectories = ['assets', 'features', 'includes', 'logo', 'templates'];
 const optionalDirectories = ['languages'];
 

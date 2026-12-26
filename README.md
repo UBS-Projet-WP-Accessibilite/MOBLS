@@ -14,7 +14,7 @@ Pour favoriser l’accessibilité des sites web, Miranda Oger, Marie Le Bout, No
 | WordPress | 6.6 à 7.2 |
 | PHP | 8.1 ou plus |
 | Langues | français, anglais |
-| Licence de l’extension | GPL 2.0 ou ultérieure |
+| Licence | [GPL 2.0 ou ultérieure](LICENSE) |
 
 MOBLS ajoute un panneau de réglages sur le site. Chaque visiteur adapte la page à ses besoins :
 
@@ -87,3 +87,11 @@ Un fichier Markdown placé dans `features/` ajoute une section sans écrire de c
 - [Démonstration WordPress](docs/DEMO_WORDPRESS.md)
 - [Lien avec RGAA_Audit](docs/ARCHITECTURE_COMBO_RGAA_AUDIT.md)
 - [Notes de version](RELEASE_NOTES.md) et [historique 1.1 à 1.5](docs/HISTORIQUE_1.1_A_1.5.md)
+
+## Licence
+
+Copyright (c) 2026 UBS - Projet WP-Accessibilité.
+
+MOBLS est distribué sous licence [GPL version 2 ou ultérieure](LICENSE), comme WordPress. Les icônes gardent leur propre licence, décrite dans [THIRD_PARTY_LICENSES.txt](THIRD_PARTY_LICENSES.txt).
+
+Avant la version 1.9.2, ce dépôt était publié sous licence MIT. Les copies déjà reçues sous licence MIT gardent cette licence.
