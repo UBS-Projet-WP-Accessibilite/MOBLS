@@ -130,6 +130,8 @@ context.setShellCallbacks({
   },
 });
 
+void featureController.restoreStoredFeatures();
+
 installRuntimePreload({
   window,
   navigator,

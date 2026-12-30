@@ -241,6 +241,11 @@ try {
     await searchResults.locator('[data-role="search-list"] button').first().click();
     const searchBack = searchResults.locator('[data-role="search-back"]');
     await searchBack.waitFor({ state: 'visible' });
+    await page.waitForFunction(() => (
+      document.activeElement?.matches('[data-role="feature-input"]')
+      && document.activeElement.checkVisibility()
+      && document.activeElement.closest('[data-feature-key="vision-daltonisme"]')
+    ));
     assert.equal(await search.inputValue(), fuzzyQuery, 'Activating a result must preserve the current query.');
     const daltonismeCard = page.locator(
       '[data-role="feature-card"][data-feature-key="vision-daltonisme"]',
@@ -320,6 +325,14 @@ try {
         readingResources.some(url => /\/assets\/modules\/reading\.js(?:\?|$)/.test(url)),
         'A reading transformation must use its dedicated ESM group.',
       );
+
+      await page.evaluate(() => window.A11yWidget.set('lecture-masquer-images', true));
+      await page.reload();
+      await page.waitForFunction(() => (
+        document.documentElement.dataset.a11yLectureMasquerImages === 'on'
+        && document.querySelector('#a11y-regular-image').classList.contains('a11y-reader-media-hidden')
+      ));
+      await page.evaluate(() => window.A11yWidget.set('lecture-masquer-images', false));
 
       await launcher.click();
       await panel.waitFor({ state: 'visible' });

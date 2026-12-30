@@ -228,7 +228,7 @@ test('search result cards expose category, effect, state and count', () => {
   assert.equal(texts.includes('Inactive'), true);
 });
 
-test('search result activation keeps the query and offers a back path', async () => {
+test('search result activation shows the setting, keeps the focus in the panel and offers a back path', async () => {
   const item = fixture();
   item.search.value = 'daltonime';
   item.search.dispatch('input');
@@ -237,25 +237,31 @@ test('search result activation keeps the query and offers a back path', async ()
   await Promise.resolve();
   assert.equal(item.search.value, 'daltonime');
   assert.equal(item.results.hidden, false);
-  assert.equal(item.accordion.hidden, true);
+  assert.equal(item.accordion.hidden, false);
+  assert.equal(item.list.hidden, true);
   assert.equal(item.back.hidden, false);
+  assert.equal(item.document.activeElement, item.back);
   assert.deepEqual(item.activations[0], { result: { key: 'daltonisme', label: 'Daltonisme' }, query: 'daltonime', resultsHidden: false });
   const texts = [];
   const walk = (node) => {
     if (node.textContent) texts.push(node.textContent);
     (node.children || []).forEach(walk);
   };
-  walk(item.list.children[0]);
-  assert.equal(texts.includes('Active'), true);
   item.back.dispatch('click');
   assert.equal(item.search.value, 'daltonime');
   assert.equal(item.results.hidden, false);
+  assert.equal(item.list.hidden, false);
+  assert.equal(item.accordion.hidden, true);
   assert.equal(item.back.hidden, true);
+  assert.equal(item.document.activeElement, item.search);
+  walk(item.list.children[0]);
+  assert.equal(texts.includes('Active'), true);
 });
 
 test('activation failures use the existing runtime status', async () => {
   const item = fixture({ activationError: true }); item.search.value = 'daltonime'; item.search.dispatch('input'); item.list.children[0].dispatch('click');
   await Promise.resolve(); await Promise.resolve(); assert.equal(item.status.textContent, 'Erreur de chargement');
+  assert.equal(item.list.hidden, false); assert.equal(item.accordion.hidden, true); assert.equal(item.document.activeElement, item.search);
 });
 
 test('modal focus wrapping excludes controls inside hidden ancestors', () => {

@@ -10,7 +10,7 @@ Pour favoriser l’accessibilité des sites web, Miranda Oger, Marie Le Bout, No
 
 | | |
 |---|---|
-| Version | 1.9.2 |
+| Version | 1.9.3 |
 | WordPress | 6.6 à 7.2 |
 | PHP | 8.1 ou plus |
 | Langues | français, anglais |

@@ -329,7 +329,7 @@ Le résultat final doit reprendre [`docs/QA_G4_RESULT.example.json`](docs/QA_G4_
 
 Tous les contrôles tournent en local : le dépôt ne contient aucun workflow GitHub Actions. Pour préparer un dossier `release-ready`, réunir le ZIP de `dist/`, son checksum, le fichier `g4-result.json` et le dossier `evidence/`, sans reconstruire le ZIP.
 
-Exécuter ensuite `npm run release:preflight -- <repertoire-release-ready>`. Ce contrôle en lecture seule exige le ZIP `a11y-widget-1.9.2.zip`, son checksum, `g4-result.json` et `evidence/`, recalcule l'identité SHA-256 commune aux canaux privé et WordPress.org, réapplique le gate G4 et compare les preuves embarquées octet par octet. Il ne reconstruit ni ne modifie le ZIP, n'écrit aucun fichier, n'accède pas au réseau et ne publie rien ; un résumé JSON n'est émis qu'en cas de succès.
+Exécuter ensuite `npm run release:preflight -- <repertoire-release-ready>`. Ce contrôle en lecture seule exige le ZIP `a11y-widget-1.9.3.zip`, son checksum, `g4-result.json` et `evidence/`, recalcule l'identité SHA-256 commune aux canaux privé et WordPress.org, réapplique le gate G4 et compare les preuves embarquées octet par octet. Il ne reconstruit ni ne modifie le ZIP, n'écrit aucun fichier, n'accède pas au réseau et ne publie rien ; un résumé JSON n'est émis qu'en cas de succès.
 
 La passation macOS réelle est détaillée dans [`docs/QA_G4_MACOS.md`](docs/QA_G4_MACOS.md). Sur le Mac, `npm run g4:macos-preflight -- --url <url-wordpress> --output <environnement.json>` vérifie l'artefact, Safari, VoiceOver, `safaridriver` et la page WordPress sans activer ni piloter VoiceOver.
 

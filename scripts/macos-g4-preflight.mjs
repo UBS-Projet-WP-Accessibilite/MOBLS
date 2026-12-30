@@ -8,7 +8,7 @@ import path from 'node:path';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
 
-const EXPECTED_VERSION = '1.9.2';
+const EXPECTED_VERSION = '1.9.3';
 const EXPECTED_ZIP = `a11y-widget-${EXPECTED_VERSION}.zip`;
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -117,7 +117,7 @@ async function main() {
   const archive = await readFile(options.zip);
   const sha256 = createHash('sha256').update(archive).digest('hex');
   const checksum = await readFile(options.checksum, 'utf8');
-  const checksumMatch = /^([a-f0-9]{64}) {2}(a11y-widget-1\.9\.2\.zip)\r?\n$/.exec(checksum);
+  const checksumMatch = /^([a-f0-9]{64}) {2}(a11y-widget-1\.9\.3\.zip)\r?\n$/.exec(checksum);
   if (!checksumMatch) {
     throw new Error(`Checksum file must identify ${EXPECTED_ZIP} with a lowercase SHA-256.`);
   }
