@@ -483,7 +483,6 @@ test('modal isolation preserves both the widget and its containing theme ancesto
 
 test('search shell exposes the CSS state that makes fuzzy results visible', () => {
   const shellSource = fs.readFileSync(new URL('../src/js/runtime/shell.mjs', import.meta.url), 'utf8');
-  assert.match(shellSource, /classList\.toggle\('is-searching', searching\)/);
-  assert.match(shellSource, /searchResults\.hidden = !searching/);
-  assert.match(shellSource, /accordion\.hidden = searching/);
+  assert.match(shellSource, /classList\.toggle\('is-searching', view === 'list'\)/);
+  assert.match(shellSource, /showSearchView\(searching \? 'list' : 'none'\)/);
 });

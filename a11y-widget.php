@@ -2,7 +2,7 @@
 /**
  * Plugin Name: MOBLS A11Y Widget — Personnalisation et confort de lecture
  * Description: Display personalization, reading comfort, and orientation aids. Does not replace an RGAA/WCAG audit or assistive technologies.
- * Version: 1.9.2
+ * Version: 1.9.3
  * Requires at least: 6.6
  * Requires PHP: 8.1
  * Author: Amandine Bouteloup, Marie Le Bout, Noémie Masclef, Miranda Oger, Gaëlle Sing Ling
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'A11Y_WIDGET_VERSION', '1.9.2' );
+define( 'A11Y_WIDGET_VERSION', '1.9.3' );
 define( 'A11Y_WIDGET_URL', plugin_dir_url( __FILE__ ) );
 define( 'A11Y_WIDGET_PATH', plugin_dir_path( __FILE__ ) );
 define( 'A11Y_WIDGET_FEEDBACK_RETENTION_HOOK', 'a11y_widget_daily_feedback_retention' );

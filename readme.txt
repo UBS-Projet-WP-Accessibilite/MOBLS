@@ -3,7 +3,7 @@ Tags: accessibility, a11y, widget, reading, usability
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.9.2
+Stable tag: 1.9.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -76,6 +76,12 @@ The integration with `RGAA_Audit` remains read-only and separate. The widget doe
 Third-party adapted icon paths, their provenance, and their applicable licences are documented in `THIRD_PARTY_LICENSES.txt`, which is included in every release archive.
 
 == Changelog ==
+
+= 1.9.3 =
+* Fixed: saved settings were not applied again on the next page until the visitor opened their section in the panel.
+* Fixed: choosing a search result did not open the setting, and the keyboard focus was lost. The Escape key then no longer closed the panel.
+* Fixed: with some themes, such as Astra, search results and the reading-guide reset button were unreadable.
+* Fixed: the round button at the bottom of the panel showed cropped text.
 
 = 1.9.2 =
 * Fixed: hidden features, feature and section order, logo size, quick profiles, and reading-guide targets set in the administration were ignored on the public site.

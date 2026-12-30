@@ -129,6 +129,18 @@ export function initializeShell({ window, document, context, featureController =
     }
   }
 
+  // Either the result list or the setting opened from it is visible, never both.
+  function showSearchView(view) {
+    panel?.classList.toggle('is-searching', view === 'list');
+    panel?.classList.toggle('is-search-target', view === 'target');
+    if (searchResults) {
+      searchResults.hidden = view === 'none';
+      searchResults.setAttribute('aria-hidden', view === 'none' ? 'true' : 'false');
+    }
+    if (searchList) searchList.hidden = view === 'target';
+    if (accordion) accordion.hidden = view === 'list';
+  }
+
   function renderSearchResults(results, { showBack = false } = {}) {
     if (!searchList) return;
     searchList.innerHTML = '';
@@ -186,12 +198,7 @@ export function initializeShell({ window, document, context, featureController =
       lastSearchResults = [];
     }
     renderSearchResults(results, { showBack: false });
-    panel?.classList.toggle('is-searching', searching);
-    if (searchResults) {
-      searchResults.hidden = !searching;
-      searchResults.setAttribute('aria-hidden', searching ? 'false' : 'true');
-    }
-    if (accordion) accordion.hidden = searching;
+    showSearchView(searching ? 'list' : 'none');
   }
 
   function leaveSearch({ clearQuery = true } = {}) {
@@ -206,13 +213,8 @@ export function initializeShell({ window, document, context, featureController =
     }
     if (searchInput) searchInput.value = lastSearchQuery;
     renderSearchResults(lastSearchResults, { showBack: false });
-    panel?.classList.toggle('is-searching', true);
-    if (searchResults) {
-      searchResults.hidden = false;
-      searchResults.setAttribute('aria-hidden', 'false');
-    }
-    if (accordion) accordion.hidden = true;
-    focusSafely(searchBack?.hidden === false ? searchBack : (searchInput ?? panel));
+    showSearchView('list');
+    focusSafely(searchInput ?? panel);
   }
 
   function announceError() {
@@ -222,19 +224,15 @@ export function initializeShell({ window, document, context, featureController =
 
   async function activateSearchResult(result) {
     // Keep the query so the user can return to the same result set.
-    renderSearchResults(lastSearchResults.length ? lastSearchResults : [result], { showBack: true });
-    panel?.classList.toggle('is-searching', true);
-    if (searchResults) {
-      searchResults.hidden = false;
-      searchResults.setAttribute('aria-hidden', 'false');
-    }
-    if (accordion) accordion.hidden = true;
+    updateSearchMeta(lastSearchResults.length ? lastSearchResults : [result], { showBack: true });
+    showSearchView('target');
+    // The clicked result is now hidden: keep the focus in the panel while the setting loads.
+    focusSafely(searchBack ?? panel);
     try {
       await featureController?.activateResult?.(result);
-      // Refresh active/inactive badges after activation.
-      renderSearchResults(lastSearchResults.length ? lastSearchResults : [result], { showBack: true });
     } catch {
       announceError();
+      restoreLastSearch();
     }
   }
 

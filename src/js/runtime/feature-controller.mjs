@@ -319,7 +319,9 @@ export function createFeatureController({ document, context, sections = [], user
     const record = sectionById.get(sectionId);
     const selector = key ? `[data-feature-key="${escapeSelector(document.defaultView, key)}"]` : '[data-role="feature-card"]';
     const card = record?.grid?.querySelector?.(selector) || null;
-    const target = card?.querySelector?.('[data-role="feature-input"], [data-role="feature-toggle-button"], button, input, select, textarea') || card;
+    // The main control first: the favorite button comes earlier in the card.
+    const target = card?.querySelector?.('[data-role="feature-input"], [data-role="feature-toggle-button"]')
+      || card?.querySelector?.('button, input, select, textarea') || card;
     if (target && typeof target.focus === 'function') {
       if (target === card && !card.hasAttribute?.('tabindex')) card.setAttribute?.('tabindex', '-1');
       target.focus({ preventScroll: true });
@@ -342,6 +344,19 @@ export function createFeatureController({ document, context, sections = [], user
     const groups = new Set(keys.map(groupForKey).filter(Boolean));
     commands.forEach(command => { if (command?.group) groups.add(command.group); });
     return new Map(await Promise.all([...groups].map(async group => [group, await ensureGroup(group)])));
+  }
+
+  /**
+   * Apply the settings saved on a previous page. Loading a group replays its saved features.
+   * Features that the site no longer offers are ignored: the visitor could not turn them off.
+   */
+  async function restoreStoredFeatures() {
+    const keys = Object.keys(context.state ?? {}).filter(key => context.state[key] && descriptorByKey.has(key));
+    keys.filter(key => !groupForKey(key)).forEach(key => context.replayFeature?.(key, true));
+    const groups = [...new Set(keys.map(groupForKey).filter(Boolean))];
+    // One broken group must not block the other saved settings.
+    await Promise.allSettled(groups.map(group => ensureGroup(group)));
+    return keys;
   }
 
   async function runProfileTransaction(callback) {
@@ -524,7 +539,7 @@ export function createFeatureController({ document, context, sections = [], user
     renderedNodes.clear();
   }
 
-  return Object.freeze({ renderSection, openSection, activateResult, applyProfile, deactivateProfile, resetActiveFeatures, resetAllPreferences, resetFeatures, restoreTransactionSnapshot, clearUndo, syncControl, cleanup });
+  return Object.freeze({ renderSection, openSection, activateResult, applyProfile, deactivateProfile, resetActiveFeatures, resetAllPreferences, resetFeatures, restoreStoredFeatures, restoreTransactionSnapshot, clearUndo, syncControl, cleanup });
 }
 
 export default createFeatureController;

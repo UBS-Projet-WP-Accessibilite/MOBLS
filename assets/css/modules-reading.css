@@ -482,6 +482,26 @@ html[data-a11y-cognitif-reduire-distractions="on"] [data-a11y-content-root] :whe
   background: var(--a11y-primary);
   color: var(--a11y-primary-contrast);
 }
+.a11y-reading-guide__reset {
+  min-height: var(--a11y-touch-target);
+  padding: 9px 12px;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+#a11y-widget-root .a11y-reading-guide__reset {
+  border: 1px solid var(--a11y-border);
+  background: var(--a11y-surface);
+  color: var(--a11y-text);
+}
+#a11y-widget-root .a11y-reading-guide__reset:hover:not(:disabled) {
+  border-color: var(--a11y-primary-border-strong);
+}
+.a11y-reading-guide__reset:disabled {
+  cursor: not-allowed;
+  opacity: .55;
+}
 .a11y-reading-guide__mode:disabled {
   cursor: not-allowed;
   opacity: .55;

@@ -1,5 +1,14 @@
 # Release notes — A11y Widget MOBLS 2025-2026
 
+## Version 1.9.3 - Recherche et thème Astra (30 décembre 2026)
+
+Défauts trouvés en installant la 1.9.2 sur un site réel (Astra, 22 extensions).
+
+- **Réglages perdus à chaque page.** Depuis la refonte en modules, un réglage activé était enregistré, mais il n'était pas réappliqué sur la page suivante. Il fallait rouvrir sa section dans le panneau. Il s'applique maintenant dès le chargement.
+- **Recherche.** Choisir un résultat n'ouvrait pas le réglage. Le focus clavier était aussi perdu, et Échap ne fermait plus le panneau. Le réglage s'ouvre maintenant, reçoit le focus, et « Retour aux résultats » ramène à la liste.
+- **Thème Astra.** Les résultats de recherche et le bouton de réinitialisation du guide de lecture prenaient les couleurs du thème et devenaient illisibles.
+- **Bas du panneau.** Le bouton rond affichait un texte coupé. Il montre de nouveau seulement son icône, comme dans la 1.5.0. Son nom reste lu par les lecteurs d'écran.
+
 ## Version 1.9.2 - Corrections (26 décembre 2026)
 
 Version contrôlée sur de vrais WordPress jetables (6.6 et 7.2). La recette humaine reste à faire.
